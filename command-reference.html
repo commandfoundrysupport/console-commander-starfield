@@ -1,0 +1,5696 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Complete command reference | CommandFoundry</title><link rel="stylesheet" href="style.css"></head><body><header><nav aria-label="Main navigation"><strong>CommandFoundry</strong><a href="index.html">Support home</a><a href="user-guide.html">User guide</a><a href="command-reference.html">Command reference</a><a href="THIRD-PARTY-NOTICES.txt">Licenses</a></nav></header><main><article class="guide"><h1>Console Commander for Starfield — Complete Command Reference</h1>
+<p><strong>CommandFoundry | Windows PC | Release 1.0.0.3 staging (same command functionality as validated 1.0.0.2)</strong></p>
+<p>This reference documents every built-in operation in the 29 registered Stream Deck actions. It is not a list of every command supported by Starfield. Braces denote parameters supplied by the user or a catalog, not literal console text; <code>[optional]</code> indicates optional syntax. Batch commands are issued in the order shown. Repeated operations are described rather than expanded hundreds of times. The appendices include the actual catalog names and identifiers, including all inventory entries, for searching.</p>
+<p><strong>Safety:</strong> Make a separate save before changing game state. Some commands toggle existing state, affect quests, persist in saves or configuration, or affect achievements. The plugin reports input submission, not verified game results. Catalog presence does not establish that every record has been individually tested. Use current runtime IDs for mods and expansions. Base FormIDs and placed reference IDs are not interchangeable. See the user guide for confirmation, foreground and console-state requirements.</p>
+<details open=""><summary><strong>Contents</strong></summary><ul><li><a href="#section-1">1. Custom Command</a></li><li><a href="#section-2">2. Console Command — general library</a></li><li><a href="#section-3">3–14. Inventory and resource actions</a></li><li><a href="#section-4">15. Camera &amp; Visuals</a></li><li><a href="#section-5">16. Gameplay</a></li><li><a href="#section-6">17. Character</a></li><li><a href="#section-7">18. Environment</a></li><li><a href="#section-8">19. Travel &amp; Exploration</a></li><li><a href="#section-9">20. Ships &amp; Shipbuilding</a></li><li><a href="#section-10">21. Skills</a></li><li><a href="#section-11">22. Starborn Powers</a></li><li><a href="#section-12">23. Advanced Commands</a></li><li><a href="#section-13">24. Native BAT File</a></li><li><a href="#section-14">25. System Check</a></li><li><a href="#section-15">26. Actors &amp; Objects</a></li><li><a href="#section-16">27. Quest Management</a></li><li><a href="#section-17">28. Game Management</a></li><li><a href="#section-18">29. Research</a></li><li><a href="#section-19">Appendix A — Inventory catalog (all entries)</a></li><li><a href="#section-20">Appendix B — Weather catalog</a></li><li><a href="#section-21">Appendix C — Travel and crew catalogs</a></li><li><a href="#section-22">Appendix D — Skill catalog</a></li><li><a href="#section-23">Appendix E — Starborn power catalog</a></li><li><a href="#section-24">Appendix F — Research catalog</a></li><li><a href="#section-25">Appendix G — Starter quest catalog (spoilers)</a></li><li><a href="#section-26">Legal notice</a></li></ul></details><p><a href="CommandFoundry-Complete-Command-Reference.md">Download the reference (Markdown)</a></p><h2 id="section-1">1. Custom Command</h2>
+<p>Submits one or more user-entered console commands (one per line). There is no finite list of user-defined commands. Only use syntax supported by the running game.</p>
+<h2 id="section-2">2. Console Command — general library</h2>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Console syntax / behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Add Credits</td>
+<td><code>player.additem 0000000F {amount}</code></td>
+</tr>
+<tr>
+<td>Add Item</td>
+<td><code>player.additem {formId} {amount}</code></td>
+</tr>
+<tr>
+<td>God Mode</td>
+<td><code>tgm</code></td>
+</tr>
+<tr>
+<td>Free Camera</td>
+<td><code>tfc</code></td>
+</tr>
+<tr>
+<td>Inspect Health</td>
+<td><code>player.getavinfo health</code></td>
+</tr>
+<tr>
+<td>Add Resource</td>
+<td><code>player.additem {resource} {amount}</code></td>
+</tr>
+<tr>
+<td>Add Manufactured Component</td>
+<td><code>player.additem {item} {amount}</code></td>
+</tr>
+<tr>
+<td>Add Ammunition</td>
+<td><code>player.additem {item} {amount}</code></td>
+</tr>
+<tr>
+<td>Add Medication</td>
+<td><code>player.additem {item} {amount}</code></td>
+</tr>
+<tr>
+<td>Add Chem</td>
+<td><code>player.additem {item} {amount}</code></td>
+</tr>
+<tr>
+<td>Add Food or Beverage</td>
+<td><code>player.additem {item} {amount}</code></td>
+</tr>
+<tr>
+<td>Add Throwable</td>
+<td><code>player.additem {item} {amount}</code></td>
+</tr>
+<tr>
+<td>Add Contraband</td>
+<td><code>player.additem {item} {amount}</code></td>
+</tr>
+<tr>
+<td>Spawn Skill Magazine</td>
+<td><code>player.placeatme {item}</code></td>
+</tr>
+<tr>
+<td>Add Currency</td>
+<td><code>player.additem {item} {amount}</code></td>
+</tr>
+<tr>
+<td>Add Utility Item</td>
+<td><code>player.additem {item} {amount}</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="section-3">3–14. Inventory and resource actions</h2>
+<p>Single item, custom selection and entire group use the same add-item syntax; selections and groups submit one line per item. Magazines are single-item spawns, not inventory grants. Example: <code>player.additem 0000000F 1000</code> (credits). All catalog IDs are in Appendix A.</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Console syntax / behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Resources</td>
+<td><code>player.additem {itemFormID} {quantity}</code></td>
+</tr>
+<tr>
+<td>Manufactured Components</td>
+<td><code>player.additem {itemFormID} {quantity}</code></td>
+</tr>
+<tr>
+<td>Ammo &amp; Explosives</td>
+<td><code>player.additem {itemFormID} {quantity}</code></td>
+</tr>
+<tr>
+<td>Ammunition</td>
+<td><code>player.additem {itemFormID} {quantity}</code></td>
+</tr>
+<tr>
+<td>Meds &amp; Chems</td>
+<td><code>player.additem {itemFormID} {quantity}</code></td>
+</tr>
+<tr>
+<td>Medications</td>
+<td><code>player.additem {itemFormID} {quantity}</code></td>
+</tr>
+<tr>
+<td>Chems</td>
+<td><code>player.additem {itemFormID} {quantity}</code></td>
+</tr>
+<tr>
+<td>Food &amp; Drink</td>
+<td><code>player.additem {itemFormID} {quantity}</code></td>
+</tr>
+<tr>
+<td>Throwables</td>
+<td><code>player.additem {itemFormID} {quantity}</code></td>
+</tr>
+<tr>
+<td>Magazines</td>
+<td><code>player.placeatme {magazineFormID}</code></td>
+</tr>
+<tr>
+<td>Currency &amp; Utility</td>
+<td><code>player.additem {itemFormID} {quantity}</code></td>
+</tr>
+<tr>
+<td>Contraband</td>
+<td><code>player.additem {itemFormID} {quantity}</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="section-4">15. Camera &amp; Visuals</h2>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Console syntax / behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Clear Screen Blood</td>
+<td><code>csb</code></td>
+</tr>
+<tr>
+<td>Toggle Free Camera</td>
+<td><code>tfc</code></td>
+</tr>
+<tr>
+<td>Enter Free Camera + Freeze</td>
+<td><code>tfc 1</code></td>
+</tr>
+<tr>
+<td>Exit Free Camera (when active)</td>
+<td><code>tfc</code></td>
+</tr>
+<tr>
+<td>Set Free Camera Speed</td>
+<td><code>sucsm {value}</code></td>
+</tr>
+<tr>
+<td>Toggle HUD / Interface</td>
+<td><code>tm</code></td>
+</tr>
+<tr>
+<td>Toggle Game Pause</td>
+<td><code>tgp</code></td>
+</tr>
+<tr>
+<td>Set Game Speed</td>
+<td><code>sgtm {value}</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="section-5">16. Gameplay</h2>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Console syntax / behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>God Mode</td>
+<td><code>tgm</code></td>
+</tr>
+<tr>
+<td>Immortal Mode</td>
+<td><code>tim</code></td>
+</tr>
+<tr>
+<td>Kill Nearby Hostiles</td>
+<td><code>kah</code></td>
+</tr>
+<tr>
+<td>Toggle All AI</td>
+<td><code>tai</code></td>
+</tr>
+<tr>
+<td>Toggle Collision</td>
+<td><code>tcl</code></td>
+</tr>
+<tr>
+<td>Toggle Combat AI</td>
+<td><code>tcai</code></td>
+</tr>
+<tr>
+<td>Toggle Detection</td>
+<td><code>tdetect</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="section-6">17. Character</h2>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Console syntax / behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Add Experience</td>
+<td><code>player.modav experience {value}</code></td>
+</tr>
+<tr>
+<td>Set Player Level</td>
+<td><code>player.setlevel {value}</code></td>
+</tr>
+<tr>
+<td>Adjust Carry Weight</td>
+<td><code>player.modav carryweight {value}</code></td>
+</tr>
+<tr>
+<td>Set Carry Weight (Base)</td>
+<td><code>player.setav carryweight {value}</code></td>
+</tr>
+<tr>
+<td>Restore Health</td>
+<td><code>player.resethealth</code></td>
+</tr>
+<tr>
+<td>Set Maximum Health (Base)</td>
+<td><code>player.setav health {value}</code></td>
+</tr>
+<tr>
+<td>Set Movement Speed</td>
+<td><code>player.setav speedmult {value}</code></td>
+</tr>
+<tr>
+<td>Change Player Size</td>
+<td><code>player.setscale {value}</code></td>
+</tr>
+<tr>
+<td>Open Appearance Editor</td>
+<td><code>slm player 2</code></td>
+</tr>
+<tr>
+<td>Open Full Character Creator</td>
+<td><code>slm player 1</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="section-7">18. Environment</h2>
+<p>Optional <code>1</code> holds forced weather. Hour is 0 to less than 24; gravity scale is 0 to 3. See Appendix B for the weather catalog.</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Console syntax / behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Set Weather Immediately</td>
+<td><code>forceweather {weatherID} [1]</code></td>
+</tr>
+<tr>
+<td>Release Weather Override</td>
+<td><code>ReleaseWeatherOverride</code></td>
+</tr>
+<tr>
+<td>Set Local Time</td>
+<td><code>SetLocalTime {hour}</code></td>
+</tr>
+<tr>
+<td>Set Interior Gravity</td>
+<td><code>setgravityscale {scale}</code></td>
+</tr>
+<tr>
+<td>Faster Sleep / Wait</td>
+<td><code>setgs iSecondsToSleepPerUpdate 3599</code></td>
+</tr>
+<tr>
+<td>Restore Vanilla Wait Speed</td>
+<td><code>setgs iSecondsToSleepPerUpdate 1800</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="section-8">19. Travel &amp; Exploration</h2>
+<p>Revealing markers does not guarantee unlocked fast travel. See Appendix C for destination and crew IDs. The five additional presets below are exact ordered batches.</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Console syntax / behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reveal Planet Map Markers</td>
+<td><code>tmm 1</code></td>
+</tr>
+<tr>
+<td>Teleport to Location</td>
+<td><code>coc {catalogCellEditorID}</code></td>
+</tr>
+<tr>
+<td>Teleport to Custom Cell</td>
+<td><code>coc {cellEditorID}</code></td>
+</tr>
+<tr>
+<td>Teleport to Reference</td>
+<td><code>player.moveto {referenceID}</code></td>
+</tr>
+<tr>
+<td>Travel to Crew Member</td>
+<td><code>player.moveto {crewReferenceID}</code></td>
+</tr>
+</tbody>
+</table>
+<h3>Enhanced Star Map Zoom</h3>
+<pre><code class="language-text">setgs "fStarMapInspectCameraDistanceScaleZoomMin:StarMap" 0.24
+setgs "fStarMapInspectCameraDistanceScaleZoomMinMoon:StarMap" 0.169
+setgs "fStarMapInspectCameraDistanceScaleZoomMax:StarMap" 3.0
+</code></pre>
+<h3>Restore Default Star Map Zoom</h3>
+<pre><code class="language-text">setgs "fStarMapInspectCameraDistanceScaleZoomMin:StarMap" 0.40
+setgs "fStarMapInspectCameraDistanceScaleZoomMinMoon:StarMap" 0.25
+setgs "fStarMapInspectCameraDistanceScaleZoomMax:StarMap" 1.04
+</code></pre>
+<h3>Resource Explorer – Enhanced (ON)</h3>
+<pre><code class="language-text">forceweather 0002B07E
+Setini "bUsePressAndHoldControls:Boostpack" "1"
+setini "fResourceDecalRenderRadiusFalloffPct:ResourceVeins" "10"
+setini "fResourceDecalRenderRadiusPct:ResourceVeins" "2.6"
+setini "fScanHighlightDotAngle:Interface" ".59"
+player.setav speedmult 500
+setgs fHandScannerBaseRange 5000
+tgm
+</code></pre>
+<h3>Resource Explorer – Restore Defaults (OFF)</h3>
+<pre><code class="language-text">Setini "bUsePressAndHoldControls:Boostpack" "0"
+setini "fResourceDecalRenderRadiusFalloffPct:ResourceVeins" ".25"
+setini "fResourceDecalRenderRadiusPct:ResourceVeins" "0.8"
+setini "fScanHighlightDotAngle:Interface" "0.92"
+player.setav speedmult 100
+setgs fHandScannerBaseRange 50
+tgm
+</code></pre>
+<h3>Resource Explorer – Extended Visibility (Optional)</h3>
+<pre><code class="language-text">Setini "bUsePressAndHoldControls:Boostpack" "1"
+setini "fResourceDecalRenderRadiusFalloffPct:ResourceVeins" ".25"
+setini "fResourceDecalRenderRadiusPct:ResourceVeins" "1.6"
+setini "fScanHighlightDotAngle:Interface" "0.82"
+player.setav speedmult 120
+setgs fHandScannerBaseRange 200
+</code></pre>
+<p>Enhanced and Restore Defaults both include <code>tgm</code>, which <strong>toggles</strong> God Mode rather than setting a known state. Restore Defaults is a predefined preset, not a backup of your previous settings.</p>
+<h2 id="section-9">20. Ships &amp; Shipbuilding</h2>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Console syntax / behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Maximum Owned Ships</td>
+<td><code>setgs uSpaceshipMaximumOwnedSpaceships {value}</code></td>
+</tr>
+<tr>
+<td>Landable Ship Size X</td>
+<td><code>setgs fSpaceshipLandableMaxSizeX {value}</code></td>
+</tr>
+<tr>
+<td>Landable Ship Size Y</td>
+<td><code>setgs fSpaceshipLandableMaxSizeY {value}</code></td>
+</tr>
+<tr>
+<td>Landable Ship Size Z</td>
+<td><code>setgs fSpaceshipLandableMaxSizeZ {value}</code></td>
+</tr>
+<tr>
+<td>Shipbuilder Size X</td>
+<td><code>setgs fSpaceshipBuilderMaxSizeX {value}</code></td>
+</tr>
+<tr>
+<td>Shipbuilder Size Y</td>
+<td><code>setgs fSpaceshipBuilderMaxSizeY {value}</code></td>
+</tr>
+<tr>
+<td>Shipbuilder Height</td>
+<td><code>setgs fSpaceshipBuilderMaxSizeZ {value}</code></td>
+</tr>
+<tr>
+<td>Shipbuilder Module Limit</td>
+<td><code>setgs uSpaceshipBuilderMaxModules {value}</code></td>
+</tr>
+<tr>
+<td>Maximum Docking Distance</td>
+<td><code>setgs fSpaceshipMaxDockingDistance {value}</code></td>
+</tr>
+<tr>
+<td>Base Looting Distance</td>
+<td><code>setgs fSpaceshipLootingDistanceDefault {value}</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="section-10">21. Skills</h2>
+<p>Maximize operations repeat addperk four times per chosen skill. They do not calculate current rank. Category and all select multiple skills from Appendix D.</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Console syntax / behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Add Skill Points</td>
+<td><code>cgf "Game.AddPerkPoints" {points}</code></td>
+</tr>
+<tr>
+<td>Add One Skill Rank</td>
+<td><code>player.addperk {perkID}</code></td>
+</tr>
+<tr>
+<td>Maximize Individual Skill (Rank 4)</td>
+<td><code>player.addperk {perkID}</code></td>
+</tr>
+<tr>
+<td>Maximize Skill Category</td>
+<td><code>player.addperk {perkID}</code></td>
+</tr>
+<tr>
+<td>Maximize All Skills</td>
+<td><code>player.addperk {perkID}</code></td>
+</tr>
+<tr>
+<td>Remove Individual Skill (Experimental)</td>
+<td><code>player.removeperk {perkID}</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="section-11">22. Starborn Powers</h2>
+<p>Every unlock or maximize operation also sends <code>player.addperk {powerPerkID}</code> after addspell: once for unlock, ten times for maximize, per power selected. See Appendix E for paired spell and perk IDs.</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Console syntax / behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unlock Individual Power (Rank I)</td>
+<td><code>player.addspell {spellID}</code></td>
+</tr>
+<tr>
+<td>Maximize Individual Power (Rank X)</td>
+<td><code>player.addspell {spellID}</code></td>
+</tr>
+<tr>
+<td>Unlock All 24 Powers (Rank I)</td>
+<td><code>player.addspell {spellID}</code></td>
+</tr>
+<tr>
+<td>Maximize All 24 Powers (Rank X)</td>
+<td><code>player.addspell {spellID}</code></td>
+</tr>
+<tr>
+<td>Set Starborn Power Capacity</td>
+<td><code>player.setav starpower {value}</code></td>
+</tr>
+<tr>
+<td>Set Starborn Power Recharge Rate</td>
+<td><code>player.setav starpowerrecoverrate {value}</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="section-12">23. Advanced Commands</h2>
+<p>For actor values, target defaults to player, or a placed reference ID. For Reset NPC / Object, use a selected reference or <code>{referenceID}.recycleactor</code>; confirm before resetting. Record original values before changing settings.</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Console syntax / behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Search Records / FormIDs</td>
+<td><code>help "{searchText}" 4 [{recordType}]</code></td>
+</tr>
+<tr>
+<td>Read Game Setting</td>
+<td><code>getgs {setting}</code></td>
+</tr>
+<tr>
+<td>Set Game Setting</td>
+<td><code>setgs {setting} {value}</code></td>
+</tr>
+<tr>
+<td>Read INI Setting</td>
+<td><code>getini "{setting:section}"</code></td>
+</tr>
+<tr>
+<td>Set INI Setting</td>
+<td><code>setini "{setting:section}" "{value}"</code></td>
+</tr>
+<tr>
+<td>Read Global Variable</td>
+<td><code>getglobalvalue {globalEditorID}</code></td>
+</tr>
+<tr>
+<td>Set Global Variable</td>
+<td><code>set {globalEditorID} to {value}</code></td>
+</tr>
+<tr>
+<td>Read Actor Value</td>
+<td><code>{target}.getav {actorValue}</code></td>
+</tr>
+<tr>
+<td>Inspect Actor Value</td>
+<td><code>{target}.getavinfo {actorValue}</code></td>
+</tr>
+<tr>
+<td>Set Actor Value</td>
+<td><code>{target}.setav {actorValue} {value}</code></td>
+</tr>
+<tr>
+<td>Adjust Actor Value</td>
+<td><code>{target}.modav {actorValue} {delta}</code></td>
+</tr>
+<tr>
+<td>Reset NPC / Object</td>
+<td><code>recycleactor</code></td>
+</tr>
+</tbody>
+</table>
+<h3>Advanced — Quest Management</h3>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Console syntax</th>
+<th>Second press</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>List Quests</td>
+<td><code>sq</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>Get Quest Running</td>
+<td><code>getquestrunning {questID}</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>Show Quest Stages</td>
+<td><code>sqs {questID}</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>Show Quest Objectives</td>
+<td><code>sqo {questID}</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>Show Current Quest Targets</td>
+<td><code>sqt</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>Read Current Quest Stage</td>
+<td><code>getstage {questID}</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>Set Quest Stage</td>
+<td><code>setstage {questID} {stage}</code></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Start Quest</td>
+<td><code>startquest {questID}</code></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Stop Quest</td>
+<td><code>stopquest {questID}</code></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Reset Quest</td>
+<td><code>resetquest {questID}</code></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Complete Quest</td>
+<td><code>completequest {questID}</code></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Complete All Quest Objectives</td>
+<td><code>completeallobjectives {questID}</code></td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<h3>Advanced — Papyrus &amp; Diagnostics</h3>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Console syntax</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Show Object Script Variables</td>
+<td><code>[target.]sv ["{filter}"]</code></td>
+</tr>
+<tr>
+<td>Show Quest Script Variables</td>
+<td><code>sqv {questID} ["{filter}"]</code></td>
+</tr>
+<tr>
+<td>Call Reference Papyrus Function</td>
+<td><code>[target.]cf "{functionName}" [{arguments}]</code></td>
+</tr>
+<tr>
+<td>Call Quest Papyrus Function</td>
+<td><code>cqf {questID} "{functionName}" [{arguments}]</code></td>
+</tr>
+<tr>
+<td>Dump Papyrus Stacks</td>
+<td><code>dps</code></td>
+</tr>
+<tr>
+<td>Dump Papyrus Timers</td>
+<td><code>dpt</code></td>
+</tr>
+</tbody>
+</table>
+<p>Reference Papyrus operations can use selected reference (no prefix), <code>player.</code> or a placed reference ID followed by a period. Function arguments are entered one per line; nonnumeric arguments are quoted automatically. Diagnostic output may appear only in game logs.</p>
+<h2 id="section-13">24. Native BAT File</h2>
+<p>Select an existing nonempty .txt file located directly beside the running Starfield.exe. Automatically generated internal batches use a separate quoted absolute path under LocalAppData; the user-selected BAT action is not the same storage mechanism.</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Console syntax / behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Run existing console text file</td>
+<td><code>bat {filenameWithoutExtension}</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="section-14">25. System Check</h2>
+<p>Read-only Windows diagnostics; sends no Starfield console command.</p>
+<h2 id="section-15">26. Actors &amp; Objects</h2>
+<p>The optional <code>[referenceID.]</code> prefix is omitted when using the manually selected console reference. Delete Permanently is two separate lines, not a semicolon command. Recruit, Enable Crew Member, Kill All and Delete Permanently require a second press. Enable Crew Member is restricted to Rafael and Hadrian.</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Console syntax / behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Select Reference</td>
+<td><code>prid {referenceID}</code></td>
+</tr>
+<tr>
+<td>Kill Actor</td>
+<td><code>[referenceID.]kill</code></td>
+</tr>
+<tr>
+<td>Kill All Actors</td>
+<td><code>killall</code></td>
+</tr>
+<tr>
+<td>Resurrect Actor</td>
+<td><code>[referenceID.]resurrect</code></td>
+</tr>
+<tr>
+<td>Unlock Object</td>
+<td><code>[referenceID.]unlock</code></td>
+</tr>
+<tr>
+<td>Lock Object</td>
+<td><code>[referenceID.]lock {difficulty}</code></td>
+</tr>
+<tr>
+<td>Enable Reference</td>
+<td><code>[referenceID.]enable</code></td>
+</tr>
+<tr>
+<td>Disable Reference</td>
+<td><code>[referenceID.]disable</code></td>
+</tr>
+<tr>
+<td>Place At Me</td>
+<td><code>player.placeatme {baseFormID} {count}</code></td>
+</tr>
+<tr>
+<td>Summon Crew Member</td>
+<td><code>{crewReferenceID}.moveto player</code></td>
+</tr>
+<tr>
+<td>Recruit Crew Member</td>
+<td><code>cgf "Game.AddToAvailableCrew" "{crewReferenceID}"</code></td>
+</tr>
+<tr>
+<td>Enable Crew Member</td>
+<td><code>{crewReferenceID}.enable 1</code></td>
+</tr>
+<tr>
+<td>Delete Permanently</td>
+<td><code>[referenceID.]disable; then [referenceID.]markfordelete</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="section-16">27. Quest Management</h2>
+<p>Quest identifiers may be valid FormIDs or exact EditorIDs. The same operations also appear in Advanced Commands (which adds Get Quest Running and uses an additional confirmation for Start Quest). Quest changes can break progression.</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Console syntax</th>
+<th>Second press</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>List Quests</td>
+<td><code>sq</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>Show Quest Stages</td>
+<td><code>sqs {questID}</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>Show Quest Objectives</td>
+<td><code>sqo {questID}</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>Show Current Quest Targets</td>
+<td><code>sqt</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>Read Current Quest Stage</td>
+<td><code>getstage {questID}</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>Set Quest Stage</td>
+<td><code>setstage {questID} {stage}</code></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Start Quest</td>
+<td><code>startquest {questID}</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>Stop Quest</td>
+<td><code>stopquest {questID}</code></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Reset Quest</td>
+<td><code>resetquest {questID}</code></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Complete Quest</td>
+<td><code>completequest {questID}</code></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Complete All Quest Objectives</td>
+<td><code>completeallobjectives {questID}</code></td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<h2 id="section-17">28. Game Management</h2>
+<p>Names containing spaces are quoted automatically. Load Latest selects the most recently modified compatible named save from the active save directory. Load, Load Latest, Quick Load and Exit require confirmation.</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Console syntax / behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Named Save</td>
+<td><code>save {name}</code></td>
+</tr>
+<tr>
+<td>Load Named Save</td>
+<td><code>load {name}</code></td>
+</tr>
+<tr>
+<td>Load Latest Named Save</td>
+<td><code>load {latestNamedSave}</code></td>
+</tr>
+<tr>
+<td>Quick Save</td>
+<td><code>qsave</code></td>
+</tr>
+<tr>
+<td>Quick Load</td>
+<td><code>qload</code></td>
+</tr>
+<tr>
+<td>Exit Starfield</td>
+<td><code>qqq</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="section-18">29. Research</h2>
+<p>Branch, category and all operations submit one command per matching project. Complete All requires confirmation. See Appendix F.</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Console syntax / behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Check Research Status</td>
+<td><code>isresearchcomplete {projectID}</code></td>
+</tr>
+<tr>
+<td>Complete Individual Project</td>
+<td><code>completeresearch {projectID}</code></td>
+</tr>
+<tr>
+<td>Complete Research Branch</td>
+<td><code>completeresearch {projectID}</code></td>
+</tr>
+<tr>
+<td>Complete Research Category</td>
+<td><code>completeresearch {projectID}</code></td>
+</tr>
+<tr>
+<td>Complete All Research</td>
+<td><code>completeresearch {projectID}</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="section-19">Appendix A — Inventory catalog (all entries)</h2>
+<p>Use the FormID column with the shared inventory command in actions 3–14. The combined actions reuse entries; each underlying catalog is listed once. Magazines use placeatme.</p>
+<h3>Resources (80)</h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>FormID</th>
+<th>Group</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Adhesive</td>
+<td><code>000055B1</code></td>
+<td>Organics</td>
+</tr>
+<tr>
+<td>Aldumite</td>
+<td><code>00005DEC</code></td>
+<td>Solids</td>
+</tr>
+<tr>
+<td>Alkanes</td>
+<td><code>00005570</code></td>
+<td>Gases</td>
+</tr>
+<tr>
+<td>Aluminum</td>
+<td><code>0000557D</code></td>
+<td>Solids</td>
+</tr>
+<tr>
+<td>Amino Acids</td>
+<td><code>000055CD</code></td>
+<td>Organics</td>
+</tr>
+<tr>
+<td>Analgesic</td>
+<td><code>000055A9</code></td>
+<td>Organics</td>
+</tr>
+<tr>
+<td>Antimicrobial</td>
+<td><code>000055AB</code></td>
+<td>Organics</td>
+</tr>
+<tr>
+<td>Antimony</td>
+<td><code>0000557B</code></td>
+<td>Solids</td>
+</tr>
+<tr>
+<td>Aqueous Hematite</td>
+<td><code>0029D022</code></td>
+<td>Solids</td>
+</tr>
+<tr>
+<td>Argon</td>
+<td><code>00005588</code></td>
+<td>Gases</td>
+</tr>
+<tr>
+<td>Aromatic</td>
+<td><code>000055B8</code></td>
+<td>Organics</td>
+</tr>
+<tr>
+<td>Aurora</td>
+<td><code>002C5884</code></td>
+<td>Organics</td>
+</tr>
+<tr>
+<td>Benzene</td>
+<td><code>00005585</code></td>
+<td>Gases</td>
+</tr>
+<tr>
+<td>Beryllium</td>
+<td><code>000057D9</code></td>
+<td>Solids</td>
+</tr>
+<tr>
+<td>Biosuppressant</td>
+<td><code>000055B2</code></td>
+<td>Organics</td>
+</tr>
+<tr>
+<td>Caelumite</td>
+<td><code>000788D6</code></td>
+<td>Solids</td>
+</tr>
+<tr>
+<td>Caesium</td>
+<td><code>000057DF</code></td>
+<td>Liquids</td>
+</tr>
+<tr>
+<td>Carboxylic Acids</td>
+<td><code>00005586</code></td>
+<td>Liquids</td>
+</tr>
+<tr>
+<td>Chasmbass Oil</td>
+<td><code>0013BD9C</code></td>
+<td>Organics</td>
+</tr>
+<tr>
+<td>Chlorine</td>
+<td><code>0000557C</code></td>
+<td>Gases</td>
+</tr>
+<tr>
+<td>Chlorosilanes</td>
+<td><code>0000557E</code></td>
+<td>Liquids</td>
+</tr>
+<tr>
+<td>Cobalt</td>
+<td><code>00005575</code></td>
+<td>Solids</td>
+</tr>
+<tr>
+<td>Copper</td>
+<td><code>00005576</code></td>
+<td>Solids</td>
+</tr>
+<tr>
+<td>Cosmetic</td>
+<td><code>000055A8</code></td>
+<td>Organics</td>
+</tr>
+<tr>
+<td>Dysprosium</td>
+<td><code>00005569</code></td>
+<td>Solids</td>
+</tr>
+<tr>
+<td>Europium</td>
+<td><code>000057E1</code></td>
+<td>Solids</td>
+</tr>
+<tr>
+<td>Fiber</td>
+<td><code>000055AF</code></td>
+<td>Organics</td>
+</tr>
+<tr>
+<td>Fluorine</td>
+<td><code>00005577</code></td>
+<td>Gases</td>
+</tr>
+<tr>
+<td>Gastronomic Delight</td>
+<td><code>0000559D</code></td>
+<td>Organics</td>
+</tr>
+<tr>
+<td>Gold</td>
+<td><code>00005579</code></td>
+<td>Solids</td>
+</tr>
+<tr>
+<td>Hallucinogen</td>
+<td><code>0029F405</code></td>
+<td>Organics</td>
+</tr>
+<tr>
+<td>Helium-3</td>
+<td><code>0000558E</code></td>
+<td>Gases</td>
+</tr>
+<tr>
+<td>High-Tensile Spidroin</td>
+<td><code>000055AA</code></td>
+<td>Organics</td>
+</tr>
+<tr>
+<td>Hypercatalyst</td>
+<td><code>0029F40D</code></td>
+<td>Organics</td>
+</tr>
+<tr>
+<td>Immunostimulant</td>
+<td><code>000055B3</code></td>
+<td>Organics</td>
+</tr>
+<tr>
+<td>Indicite</td>
+<td><code>0004BA37</code></td>
+<td>Solids</td>
+</tr>
+<tr>
+<td>Ionic Liquids</td>
+<td><code>0000557A</code></td>
+<td>Liquids</td>
+</tr>
+<tr>
+<td>Iridium</td>
+<td><code>0000558A</code></td>
+<td>Solids</td>
+</tr>
+<tr>
+<td>Iron</td>
+<td><code>0000556E</code></td>
+<td>Solids</td>
+</tr>
+<tr>
+<td>Lead</td>
+<td><code>00005568</code></td>
+<td>Solids</td>
+</tr>
+<tr>
+<td>Lithium</td>
+<td><code>0000557F</code></td>
+<td>Solids</td>
+</tr>
+<tr>
+<td>Lubricant</td>
+<td><code>000055BA</code></td>
+<td>Organics</td>
+</tr>
+<tr>
+<td>Luxury Textile</td>
+<td><code>0000559E</code></td>
+<td>Organics</td>
+</tr>
+<tr>
+<td>Membrane</td>
+<td><code>000055B0</code></td>
+<td>Organics</td>
+</tr>
+<tr>
+<td>Memory Substrate</td>
+<td><code>0000559B</code></td>
+<td>Organics</td>
+</tr>
+<tr>
+<td>Mercury</td>
+<td><code>0027C4A1</code></td>
+<td>Liquids</td>
+</tr>
+<tr>
+<td>Metabolic Agent</td>
+<td><code>0029F3FC</code></td>
+<td>Organics</td>
+</tr>
+<tr>
+<td>Neodymium</td>
+<td><code>00005580</code></td>
+<td>Solids</td>
+</tr>
+<tr>
+<td>Neon</td>
+<td><code>00005587</code></td>
+<td>Gases</td>
+</tr>
+<tr>
+<td>Neurologic</td>
+<td><code>0029F409</code></td>
+<td>Organics</td>
+</tr>
+<tr>
+<td>Nickel</td>
+<td><code>00005572</code></td>
+<td>Solids</td>
+</tr>
+<tr>
+<td>Nutrient</td>
+<td><code>000777FD</code></td>
+<td>Organics</td>
+</tr>
+<tr>
+<td>Ornamental Material</td>
+<td><code>000055A7</code></td>
+<td>Organics</td>
+</tr>
+<tr>
+<td>Palladium</td>
+<td><code>00005574</code></td>
+<td>Solids</td>
+</tr>
+<tr>
+<td>Pigment</td>
+<td><code>0029F400</code></td>
+<td>Organics</td>
+</tr>
+<tr>
+<td>Platinum</td>
+<td><code>00005573</code></td>
+<td>Solids</td>
+</tr>
+<tr>
+<td>Plutonium</td>
+<td><code>0000558C</code></td>
+<td>Solids</td>
+</tr>
+<tr>
+<td>Polymer</td>
+<td><code>000055A6</code></td>
+<td>Organics</td>
+</tr>
+<tr>
+<td>Quark-Degenerate Tissues</td>
+<td><code>00122EB8</code></td>
+<td>Organics</td>
+</tr>
+<tr>
+<td>Rothicite</td>
+<td><code>000028DF</code></td>
+<td>Solids</td>
+</tr>
+<tr>
+<td>Sealant</td>
+<td><code>000055CC</code></td>
+<td>Organics</td>
+</tr>
+<tr>
+<td>Sedative</td>
+<td><code>000055AD</code></td>
+<td>Organics</td>
+</tr>
+<tr>
+<td>Silver</td>
+<td><code>0000556A</code></td>
+<td>Solids</td>
+</tr>
+<tr>
+<td>Solvent</td>
+<td><code>000055CE</code></td>
+<td>Organics</td>
+</tr>
+<tr>
+<td>Spice</td>
+<td><code>000055AC</code></td>
+<td>Organics</td>
+</tr>
+<tr>
+<td>Stimulant</td>
+<td><code>000055AE</code></td>
+<td>Organics</td>
+</tr>
+<tr>
+<td>Structural Material</td>
+<td><code>000055B9</code></td>
+<td>Organics</td>
+</tr>
+<tr>
+<td>Tantalum</td>
+<td><code>0000556F</code></td>
+<td>Solids</td>
+</tr>
+<tr>
+<td>Tasine</td>
+<td><code>00005DED</code></td>
+<td>Liquids</td>
+</tr>
+<tr>
+<td>Tetrafluorides</td>
+<td><code>00005578</code></td>
+<td>Gases</td>
+</tr>
+<tr>
+<td>Titanium</td>
+<td><code>0000556D</code></td>
+<td>Solids</td>
+</tr>
+<tr>
+<td>Toxin</td>
+<td><code>000055CB</code></td>
+<td>Organics</td>
+</tr>
+<tr>
+<td>Tungsten</td>
+<td><code>0000556B</code></td>
+<td>Solids</td>
+</tr>
+<tr>
+<td>Uranium</td>
+<td><code>00005589</code></td>
+<td>Solids</td>
+</tr>
+<tr>
+<td>Vanadium</td>
+<td><code>0000558B</code></td>
+<td>Solids</td>
+</tr>
+<tr>
+<td>Veryl</td>
+<td><code>00005DEE</code></td>
+<td>Gases</td>
+</tr>
+<tr>
+<td>Vytinium</td>
+<td><code>00005DEF</code></td>
+<td>Solids</td>
+</tr>
+<tr>
+<td>Water</td>
+<td><code>00005591</code></td>
+<td>Liquids</td>
+</tr>
+<tr>
+<td>Xenon</td>
+<td><code>000057DD</code></td>
+<td>Gases</td>
+</tr>
+<tr>
+<td>Ytterbium</td>
+<td><code>00005571</code></td>
+<td>Solids</td>
+</tr>
+</tbody>
+</table>
+<h3>Manufactured Components (36)</h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>FormID</th>
+<th>Group</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Adaptive Frame</td>
+<td><code>00246B6A</code></td>
+<td>Standard</td>
+</tr>
+<tr>
+<td>Aldumite Drilling Rig</td>
+<td><code>00202F5A</code></td>
+<td>Standard</td>
+</tr>
+<tr>
+<td>Austenitic Manifold</td>
+<td><code>00246B7C</code></td>
+<td>Standard</td>
+</tr>
+<tr>
+<td>Charged Diode</td>
+<td><code>002C0D6D</code></td>
+<td>Ammunition Components</td>
+</tr>
+<tr>
+<td>Comm Relay</td>
+<td><code>00246B64</code></td>
+<td>Standard</td>
+</tr>
+<tr>
+<td>Control Rod</td>
+<td><code>00246B7B</code></td>
+<td>Standard</td>
+</tr>
+<tr>
+<td>Drilling Rig</td>
+<td><code>0020A02F</code></td>
+<td>Standard</td>
+</tr>
+<tr>
+<td>Indicite Wafer</td>
+<td><code>00203EB4</code></td>
+<td>Standard</td>
+</tr>
+<tr>
+<td>Isocentered Magnet</td>
+<td><code>00246B77</code></td>
+<td>Standard</td>
+</tr>
+<tr>
+<td>Isotopic Coolant</td>
+<td><code>00246B76</code></td>
+<td>Standard</td>
+</tr>
+<tr>
+<td>Large Round Primer</td>
+<td><code>002C0D6C</code></td>
+<td>Ammunition Components</td>
+</tr>
+<tr>
+<td>Mag Pressure Tank</td>
+<td><code>00246B70</code></td>
+<td>Standard</td>
+</tr>
+<tr>
+<td>Magnetic Diode</td>
+<td><code>002C0D6F</code></td>
+<td>Ammunition Components</td>
+</tr>
+<tr>
+<td>Microsecond Regulator</td>
+<td><code>00246B5F</code></td>
+<td>Standard</td>
+</tr>
+<tr>
+<td>Molecular Sieve</td>
+<td><code>00246B75</code></td>
+<td>Standard</td>
+</tr>
+<tr>
+<td>Monopropellant</td>
+<td><code>00246B74</code></td>
+<td>Standard</td>
+</tr>
+<tr>
+<td>Nuclear Fuel Rod</td>
+<td><code>00246B79</code></td>
+<td>Standard</td>
+</tr>
+<tr>
+<td>Paramagnon Conductor</td>
+<td><code>00246B73</code></td>
+<td>Standard</td>
+</tr>
+<tr>
+<td>Polytextile</td>
+<td><code>00246B72</code></td>
+<td>Standard</td>
+</tr>
+<tr>
+<td>Positron Battery</td>
+<td><code>00246B71</code></td>
+<td>Standard</td>
+</tr>
+<tr>
+<td>Power Circuit</td>
+<td><code>00246B5C</code></td>
+<td>Standard</td>
+</tr>
+<tr>
+<td>Reactive Gauge</td>
+<td><code>00246B6F</code></td>
+<td>Standard</td>
+</tr>
+<tr>
+<td>Rothicite Magnet</td>
+<td><code>00203EB2</code></td>
+<td>Standard</td>
+</tr>
+<tr>
+<td>Semimetal Wafer</td>
+<td><code>00246B6D</code></td>
+<td>Standard</td>
+</tr>
+<tr>
+<td>Small Round Primer</td>
+<td><code>002C0D71</code></td>
+<td>Ammunition Components</td>
+</tr>
+<tr>
+<td>Sterile Nanotubes</td>
+<td><code>00246B6C</code></td>
+<td>Standard</td>
+</tr>
+<tr>
+<td>Substrate Molecule Sieve</td>
+<td><code>00202782</code></td>
+<td>Standard</td>
+</tr>
+<tr>
+<td>Supercooled Magnet</td>
+<td><code>00246B69</code></td>
+<td>Standard</td>
+</tr>
+<tr>
+<td>Tasine Superconductor</td>
+<td><code>00203EAF</code></td>
+<td>Standard</td>
+</tr>
+<tr>
+<td>Tau Grade Rheostat</td>
+<td><code>00246B68</code></td>
+<td>Standard</td>
+</tr>
+<tr>
+<td>Vac Grade Explosive</td>
+<td><code>00246B67</code></td>
+<td>Ammunition Components</td>
+</tr>
+<tr>
+<td>Veryl Based Explosive</td>
+<td><code>00203EBD</code></td>
+<td>Ammunition Components</td>
+</tr>
+<tr>
+<td>Veryl-Treated Manifold</td>
+<td><code>00203EB0</code></td>
+<td>Standard</td>
+</tr>
+<tr>
+<td>Vytinium Fuel Rod</td>
+<td><code>00203EB3</code></td>
+<td>Standard</td>
+</tr>
+<tr>
+<td>Zero Wire</td>
+<td><code>00246B65</code></td>
+<td>Standard</td>
+</tr>
+<tr>
+<td>Zero-G Gimbal</td>
+<td><code>00246B66</code></td>
+<td>Standard</td>
+</tr>
+</tbody>
+</table>
+<h3>Ammunition (22)</h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>FormID</th>
+<th>Group</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>.27 Caliber</td>
+<td><code>002B559C</code></td>
+<td>Ammunition</td>
+</tr>
+<tr>
+<td>.43 Mi Array</td>
+<td><code>002B559A</code></td>
+<td>Ammunition</td>
+</tr>
+<tr>
+<td>.43 Ultramag</td>
+<td><code>002B5599</code></td>
+<td>Ammunition</td>
+</tr>
+<tr>
+<td>.45 Caliber Acp</td>
+<td><code>002B5598</code></td>
+<td>Ammunition</td>
+</tr>
+<tr>
+<td>.50 Caliber Caseless</td>
+<td><code>002B5597</code></td>
+<td>Ammunition</td>
+</tr>
+<tr>
+<td>.50 Mi Array</td>
+<td><code>002B5596</code></td>
+<td>Ammunition</td>
+</tr>
+<tr>
+<td>1.5Kv Lzr Cartridges</td>
+<td><code>002BAE3F</code></td>
+<td>Ammunition</td>
+</tr>
+<tr>
+<td>11Mm Caseless</td>
+<td><code>002B5595</code></td>
+<td>Ammunition</td>
+</tr>
+<tr>
+<td>12.5Mm St Rivet</td>
+<td><code>002B5594</code></td>
+<td>Ammunition</td>
+</tr>
+<tr>
+<td>12G Shotgun Shell</td>
+<td><code>000547A1</code></td>
+<td>Ammunition</td>
+</tr>
+<tr>
+<td>15X25 Cll Shotgun Shell</td>
+<td><code>002B4AFC</code></td>
+<td>Ammunition</td>
+</tr>
+<tr>
+<td>3Kv Lzr Cartridge</td>
+<td><code>0000E8EC</code></td>
+<td>Ammunition</td>
+</tr>
+<tr>
+<td>40Mm Xpl</td>
+<td><code>002B5592</code></td>
+<td>Ammunition</td>
+</tr>
+<tr>
+<td>6.5Mm Ct</td>
+<td><code>002B5590</code></td>
+<td>Ammunition</td>
+</tr>
+<tr>
+<td>6.5Mm Mi Array</td>
+<td><code>002B558F</code></td>
+<td>Ammunition</td>
+</tr>
+<tr>
+<td>7.5Mm Whitehot</td>
+<td><code>002B558E</code></td>
+<td>Ammunition</td>
+</tr>
+<tr>
+<td>7.62X39Mm</td>
+<td><code>002B558D</code></td>
+<td>Ammunition</td>
+</tr>
+<tr>
+<td>7.77Mm Caseless</td>
+<td><code>0004AD3E</code></td>
+<td>Ammunition</td>
+</tr>
+<tr>
+<td>9X39Mm</td>
+<td><code>002B559B</code></td>
+<td>Ammunition</td>
+</tr>
+<tr>
+<td>Caseless Shotgun Shell</td>
+<td><code>002B4AFB</code></td>
+<td>Ammunition</td>
+</tr>
+<tr>
+<td>Heavy Particle Fuse</td>
+<td><code>002B558B</code></td>
+<td>Ammunition</td>
+</tr>
+<tr>
+<td>Light Particle Fuse</td>
+<td><code>002B558A</code></td>
+<td>Ammunition</td>
+</tr>
+</tbody>
+</table>
+<h3>Medications (22)</h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>FormID</th>
+<th>Group</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Analgesic Poultice</td>
+<td><code>0003D3B2</code></td>
+<td>Medications</td>
+</tr>
+<tr>
+<td>Anchored Immobilizer</td>
+<td><code>0003D3AD</code></td>
+<td>Medications</td>
+</tr>
+<tr>
+<td>Antibiotic Cocktail</td>
+<td><code>0003D3A9</code></td>
+<td>Medications</td>
+</tr>
+<tr>
+<td>Antibiotic Injector</td>
+<td><code>0003D3AF</code></td>
+<td>Medications</td>
+</tr>
+<tr>
+<td>Antibiotic Paste</td>
+<td><code>0003D3AE</code></td>
+<td>Medications</td>
+</tr>
+<tr>
+<td>Antibiotics</td>
+<td><code>002F4436</code></td>
+<td>Medications</td>
+</tr>
+<tr>
+<td>Bandages</td>
+<td><code>002F4459</code></td>
+<td>Medications</td>
+</tr>
+<tr>
+<td>Boosted Injector</td>
+<td><code>0003D3AC</code></td>
+<td>Medications</td>
+</tr>
+<tr>
+<td>Boudicca</td>
+<td><code>0029A849</code></td>
+<td>Medications</td>
+</tr>
+<tr>
+<td>Emergency Kit</td>
+<td><code>002A9DE8</code></td>
+<td>Medications</td>
+</tr>
+<tr>
+<td>Heal Gel</td>
+<td><code>0003D3AB</code></td>
+<td>Medications</td>
+</tr>
+<tr>
+<td>Heal Paste</td>
+<td><code>002F445C</code></td>
+<td>Medications</td>
+</tr>
+<tr>
+<td>Heart+</td>
+<td><code>0029CAD9</code></td>
+<td>Medications</td>
+</tr>
+<tr>
+<td>Immobilizer</td>
+<td><code>002F445B</code></td>
+<td>Medications</td>
+</tr>
+<tr>
+<td>Infused Bandages</td>
+<td><code>0003D3B0</code></td>
+<td>Medications</td>
+</tr>
+<tr>
+<td>Injector</td>
+<td><code>002F445A</code></td>
+<td>Medications</td>
+</tr>
+<tr>
+<td>Junk Flush</td>
+<td><code>00143CB1</code></td>
+<td>Medications</td>
+</tr>
+<tr>
+<td>Med Pack</td>
+<td><code>0000ABF9</code></td>
+<td>Medications</td>
+</tr>
+<tr>
+<td>Panacea</td>
+<td><code>002995A3</code></td>
+<td>Medications</td>
+</tr>
+<tr>
+<td>Penicillin X</td>
+<td><code>0029A84F</code></td>
+<td>Medications</td>
+</tr>
+<tr>
+<td>Repairing Immobilizer</td>
+<td><code>0003D3B1</code></td>
+<td>Medications</td>
+</tr>
+<tr>
+<td>Snake Oil</td>
+<td><code>0029A850</code></td>
+<td>Medications</td>
+</tr>
+</tbody>
+</table>
+<h3>Chems (29)</h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>FormID</th>
+<th>Group</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Addichrone</td>
+<td><code>0029A851</code></td>
+<td>Chems</td>
+</tr>
+<tr>
+<td>Addijack</td>
+<td><code>001F3E85</code></td>
+<td>Chems</td>
+</tr>
+<tr>
+<td>Alien Genetic Material</td>
+<td><code>000C1F57</code></td>
+<td>Chems</td>
+</tr>
+<tr>
+<td>AMP</td>
+<td><code>0029A856</code></td>
+<td>Chems</td>
+</tr>
+<tr>
+<td>Aurora</td>
+<td><code>002C5884</code></td>
+<td>Chems</td>
+</tr>
+<tr>
+<td>Battle Up</td>
+<td><code>001F3E87</code></td>
+<td>Chems</td>
+</tr>
+<tr>
+<td>Battlestim</td>
+<td><code>002A5024</code></td>
+<td>Chems</td>
+</tr>
+<tr>
+<td>Black Hole Heart</td>
+<td><code>00122EA8</code></td>
+<td>Chems</td>
+</tr>
+<tr>
+<td>CQB-X</td>
+<td><code>0029A85E</code></td>
+<td>Chems</td>
+</tr>
+<tr>
+<td>Dwarf Star Heart</td>
+<td><code>00122EB6</code></td>
+<td>Chems</td>
+</tr>
+<tr>
+<td>Frostwolf</td>
+<td><code>002995A1</code></td>
+<td>Chems</td>
+</tr>
+<tr>
+<td>Giant Heart</td>
+<td><code>00122EA3</code></td>
+<td>Chems</td>
+</tr>
+<tr>
+<td>Hippolyta</td>
+<td><code>002C5883</code></td>
+<td>Chems</td>
+</tr>
+<tr>
+<td>Hypergiant Heart</td>
+<td><code>00122E9C</code></td>
+<td>Chems</td>
+</tr>
+<tr>
+<td>Infantry Alpha</td>
+<td><code>0029A85C</code></td>
+<td>Chems</td>
+</tr>
+<tr>
+<td>Neurajack</td>
+<td><code>002C5882</code></td>
+<td>Chems</td>
+</tr>
+<tr>
+<td>O2 Shot</td>
+<td><code>001F3E84</code></td>
+<td>Chems</td>
+</tr>
+<tr>
+<td>Panopticon</td>
+<td><code>002A5025</code></td>
+<td>Chems</td>
+</tr>
+<tr>
+<td>Paramour</td>
+<td><code>002C5881</code></td>
+<td>Chems</td>
+</tr>
+<tr>
+<td>Pick-Me-Up</td>
+<td><code>00255DCB</code></td>
+<td>Chems</td>
+</tr>
+<tr>
+<td>Reconstim</td>
+<td><code>0029A855</code></td>
+<td>Chems</td>
+</tr>
+<tr>
+<td>Red AMP</td>
+<td><code>001F3E86</code></td>
+<td>Chems</td>
+</tr>
+<tr>
+<td>Red Trench</td>
+<td><code>002C587F</code></td>
+<td>Chems</td>
+</tr>
+<tr>
+<td>S.T.E.V.E</td>
+<td><code>00139E4B</code></td>
+<td>Chems</td>
+</tr>
+<tr>
+<td>Squall</td>
+<td><code>002A9DE7</code></td>
+<td>Chems</td>
+</tr>
+<tr>
+<td>Subgiant Heart</td>
+<td><code>00122EB1</code></td>
+<td>Chems</td>
+</tr>
+<tr>
+<td>Supermassive Black Heart</td>
+<td><code>00122EAD</code></td>
+<td>Chems</td>
+</tr>
+<tr>
+<td>Synapse Alpha</td>
+<td><code>002C5880</code></td>
+<td>Chems</td>
+</tr>
+<tr>
+<td>Whiteout</td>
+<td><code>00143CB2</code></td>
+<td>Chems</td>
+</tr>
+</tbody>
+</table>
+<h3>Food &amp; Beverages (280)</h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>FormID</th>
+<th>Group</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cabernet Chunkignon</td>
+<td><code>00249C51</code></td>
+<td>Chunks</td>
+</tr>
+<tr>
+<td>Chunks Apple</td>
+<td><code>00206770</code></td>
+<td>Chunks</td>
+</tr>
+<tr>
+<td>Chunks Apple - Packaged</td>
+<td><code>00206771</code></td>
+<td>Chunks</td>
+</tr>
+<tr>
+<td>Chunks Beef</td>
+<td><code>00206763</code></td>
+<td>Chunks</td>
+</tr>
+<tr>
+<td>Chunks Beef - Packaged</td>
+<td><code>0020676F</code></td>
+<td>Chunks</td>
+</tr>
+<tr>
+<td>Chunks Cake</td>
+<td><code>0020676D</code></td>
+<td>Chunks</td>
+</tr>
+<tr>
+<td>Chunks Cake - Packaged</td>
+<td><code>0020676E</code></td>
+<td>Chunks</td>
+</tr>
+<tr>
+<td>Chunks Cheesesteak</td>
+<td><code>0020676B</code></td>
+<td>Chunks</td>
+</tr>
+<tr>
+<td>Chunks Cheesesteak - Packaged</td>
+<td><code>0020676C</code></td>
+<td>Chunks</td>
+</tr>
+<tr>
+<td>Chunks Chick - Packaged</td>
+<td><code>0020676A</code></td>
+<td>Chunks</td>
+</tr>
+<tr>
+<td>Chunks Chicken</td>
+<td><code>00206764</code></td>
+<td>Chunks</td>
+</tr>
+<tr>
+<td>Chunks Choco</td>
+<td><code>00206769</code></td>
+<td>Chunks</td>
+</tr>
+<tr>
+<td>Chunks Choco - Packaged</td>
+<td><code>00206768</code></td>
+<td>Chunks</td>
+</tr>
+<tr>
+<td>Chunks Cola</td>
+<td><code>00249C52</code></td>
+<td>Chunks</td>
+</tr>
+<tr>
+<td>Chunks Cola - Packaged</td>
+<td><code>00206767</code></td>
+<td>Chunks</td>
+</tr>
+<tr>
+<td>Chunks Egg</td>
+<td><code>00206765</code></td>
+<td>Chunks</td>
+</tr>
+<tr>
+<td>Chunks Egg - Packaged</td>
+<td><code>001E29A8</code></td>
+<td>Chunks</td>
+</tr>
+<tr>
+<td>Chunks Pie</td>
+<td><code>0020675F</code></td>
+<td>Chunks</td>
+</tr>
+<tr>
+<td>Chunks Pie - Packaged</td>
+<td><code>00206760</code></td>
+<td>Chunks</td>
+</tr>
+<tr>
+<td>Chunks Potato</td>
+<td><code>00206761</code></td>
+<td>Chunks</td>
+</tr>
+<tr>
+<td>Chunks Potato - Packaged</td>
+<td><code>00206762</code></td>
+<td>Chunks</td>
+</tr>
+<tr>
+<td>Chunks Wine</td>
+<td><code>0020675D</code></td>
+<td>Chunks</td>
+</tr>
+<tr>
+<td>Chunks Wine - Packaged</td>
+<td><code>0020675E</code></td>
+<td>Chunks</td>
+</tr>
+<tr>
+<td>Butcher's Best Chicken</td>
+<td><code>002C7242</code></td>
+<td>Commercial Foods</td>
+</tr>
+<tr>
+<td>Butcher's Best Ham</td>
+<td><code>002C7246</code></td>
+<td>Commercial Foods</td>
+</tr>
+<tr>
+<td>Butcher's Best Hamburger</td>
+<td><code>002C7243</code></td>
+<td>Commercial Foods</td>
+</tr>
+<tr>
+<td>Butcher's Best Multi Meat</td>
+<td><code>000304D0</code></td>
+<td>Commercial Foods</td>
+</tr>
+<tr>
+<td>Butcher's Best Steak</td>
+<td><code>002C7244</code></td>
+<td>Commercial Foods</td>
+</tr>
+<tr>
+<td>Butcher's Best Turkey</td>
+<td><code>0029A861</code></td>
+<td>Commercial Foods</td>
+</tr>
+<tr>
+<td>Butcher's Best Veal</td>
+<td><code>002C7245</code></td>
+<td>Commercial Foods</td>
+</tr>
+<tr>
+<td>Can-uck! Bacon</td>
+<td><code>002C722D</code></td>
+<td>Commercial Foods</td>
+</tr>
+<tr>
+<td>Can-uck! Double Double</td>
+<td><code>00249C49</code></td>
+<td>Commercial Foods</td>
+</tr>
+<tr>
+<td>Can-uck! Edmontonian</td>
+<td><code>00249C4A</code></td>
+<td>Commercial Foods</td>
+</tr>
+<tr>
+<td>Can-uck! Haligonian</td>
+<td><code>00249C4D</code></td>
+<td>Commercial Foods</td>
+</tr>
+<tr>
+<td>Can-uck! Ham Boys</td>
+<td><code>00249C4C</code></td>
+<td>Commercial Foods</td>
+</tr>
+<tr>
+<td>Can-uck! Maple Cola</td>
+<td><code>00249C48</code></td>
+<td>Commercial Foods</td>
+</tr>
+<tr>
+<td>Can-uck! Pancake Syrup</td>
+<td><code>002C7230</code></td>
+<td>Commercial Foods</td>
+</tr>
+<tr>
+<td>Can-uck! Pilsner</td>
+<td><code>002C720D</code></td>
+<td>Commercial Foods</td>
+</tr>
+<tr>
+<td>Can-uck! Poutine</td>
+<td><code>002C7231</code></td>
+<td>Commercial Foods</td>
+</tr>
+<tr>
+<td>Can-uck! Shepherd's Pie</td>
+<td><code>00249C4B</code></td>
+<td>Commercial Foods</td>
+</tr>
+<tr>
+<td>Can-uck! Tourtiere</td>
+<td><code>002C7232</code></td>
+<td>Commercial Foods</td>
+</tr>
+<tr>
+<td>Cereal Box</td>
+<td><code>00287D76</code></td>
+<td>Commercial Foods</td>
+</tr>
+<tr>
+<td>Cheddar Snack Crackers</td>
+<td><code>002C7236</code></td>
+<td>Commercial Foods</td>
+</tr>
+<tr>
+<td>Choco Labs</td>
+<td><code>002C723B</code></td>
+<td>Commercial Foods</td>
+</tr>
+<tr>
+<td>Granola Mix</td>
+<td><code>002C7235</code></td>
+<td>Commercial Foods</td>
+</tr>
+<tr>
+<td>Marshmallow Treat Cereal</td>
+<td><code>002C7238</code></td>
+<td>Commercial Foods</td>
+</tr>
+<tr>
+<td>Meal Kit</td>
+<td><code>00191214</code></td>
+<td>Commercial Foods</td>
+</tr>
+<tr>
+<td>Meal Pack - Cereal</td>
+<td><code>002C7221</code></td>
+<td>Commercial Foods</td>
+</tr>
+<tr>
+<td>Meal Pack - Chicken</td>
+<td><code>002C721C</code></td>
+<td>Commercial Foods</td>
+</tr>
+<tr>
+<td>Meal Pack - Eggs</td>
+<td><code>002C7222</code></td>
+<td>Commercial Foods</td>
+</tr>
+<tr>
+<td>Meal Pack - Ramen</td>
+<td><code>002C721F</code></td>
+<td>Commercial Foods</td>
+</tr>
+<tr>
+<td>Meal Pack - Shrimp</td>
+<td><code>002C721D</code></td>
+<td>Commercial Foods</td>
+</tr>
+<tr>
+<td>Meal Pack - Sushi</td>
+<td><code>002C7220</code></td>
+<td>Commercial Foods</td>
+</tr>
+<tr>
+<td>Meal Pack - Tofu</td>
+<td><code>002C721E</code></td>
+<td>Commercial Foods</td>
+</tr>
+<tr>
+<td>Midnight Delight</td>
+<td><code>002C722C</code></td>
+<td>Commercial Foods</td>
+</tr>
+<tr>
+<td>Miso Soup</td>
+<td><code>001EE5C5</code></td>
+<td>Commercial Foods</td>
+</tr>
+<tr>
+<td>Miso Soup Minibite</td>
+<td><code>001EE5C4</code></td>
+<td>Commercial Foods</td>
+</tr>
+<tr>
+<td>Miso Soup Multipack</td>
+<td><code>001EE5C7</code></td>
+<td>Commercial Foods</td>
+</tr>
+<tr>
+<td>Mochi</td>
+<td><code>001EDDDF</code></td>
+<td>Commercial Foods</td>
+</tr>
+<tr>
+<td>Mochi Minibite</td>
+<td><code>001EDDDE</code></td>
+<td>Commercial Foods</td>
+</tr>
+<tr>
+<td>Mochi Multipack</td>
+<td><code>001EDDE0</code></td>
+<td>Commercial Foods</td>
+</tr>
+<tr>
+<td>Oat Clusters</td>
+<td><code>002C723A</code></td>
+<td>Commercial Foods</td>
+</tr>
+<tr>
+<td>Oatmeal</td>
+<td><code>002C7234</code></td>
+<td>Commercial Foods</td>
+</tr>
+<tr>
+<td>Pizza</td>
+<td><code>002C7233</code></td>
+<td>Commercial Foods</td>
+</tr>
+<tr>
+<td>Raisin Bran Cereal</td>
+<td><code>002C7237</code></td>
+<td>Commercial Foods</td>
+</tr>
+<tr>
+<td>Ramen</td>
+<td><code>001EE441</code></td>
+<td>Commercial Foods</td>
+</tr>
+<tr>
+<td>Ramen Minibite</td>
+<td><code>001EE442</code></td>
+<td>Commercial Foods</td>
+</tr>
+<tr>
+<td>Ramen Multipack</td>
+<td><code>001EE440</code></td>
+<td>Commercial Foods</td>
+</tr>
+<tr>
+<td>Seaweed</td>
+<td><code>0030283C</code></td>
+<td>Commercial Foods</td>
+</tr>
+<tr>
+<td>Seaweed Minibite</td>
+<td><code>002C724D</code></td>
+<td>Commercial Foods</td>
+</tr>
+<tr>
+<td>Seaweed Snacks Multipack</td>
+<td><code>0030283B</code></td>
+<td>Commercial Foods</td>
+</tr>
+<tr>
+<td>Ships O Line</td>
+<td><code>002C7239</code></td>
+<td>Commercial Foods</td>
+</tr>
+<tr>
+<td>Smoked Fillet</td>
+<td><code>0029A860</code></td>
+<td>Commercial Foods</td>
+</tr>
+<tr>
+<td>Snack Pack - Apple Bites</td>
+<td><code>002C7223</code></td>
+<td>Commercial Foods</td>
+</tr>
+<tr>
+<td>Snack Pack - Choco Bites</td>
+<td><code>002C7225</code></td>
+<td>Commercial Foods</td>
+</tr>
+<tr>
+<td>Snack Pack - Gummi Bugs</td>
+<td><code>002C7226</code></td>
+<td>Commercial Foods</td>
+</tr>
+<tr>
+<td>Snack Pack - Protein Bar</td>
+<td><code>002C7224</code></td>
+<td>Commercial Foods</td>
+</tr>
+<tr>
+<td>Soba</td>
+<td><code>001EDDE5</code></td>
+<td>Commercial Foods</td>
+</tr>
+<tr>
+<td>Soba Minibite</td>
+<td><code>001EDDE4</code></td>
+<td>Commercial Foods</td>
+</tr>
+<tr>
+<td>Soba Multipack</td>
+<td><code>001EDDE6</code></td>
+<td>Commercial Foods</td>
+</tr>
+<tr>
+<td>Superfood Paste Kit (Opened)</td>
+<td><code>001DFCB5</code></td>
+<td>Commercial Foods</td>
+</tr>
+<tr>
+<td>Superfood Paste Kit (Sealed)</td>
+<td><code>001DFCB2</code></td>
+<td>Commercial Foods</td>
+</tr>
+<tr>
+<td>Superfood Paste Set</td>
+<td><code>001DFCB3</code></td>
+<td>Commercial Foods</td>
+</tr>
+<tr>
+<td>Sushi</td>
+<td><code>001DFCAA</code></td>
+<td>Commercial Foods</td>
+</tr>
+<tr>
+<td>Sushi Minibite</td>
+<td><code>001DFCAB</code></td>
+<td>Commercial Foods</td>
+</tr>
+<tr>
+<td>Sushi Multipack</td>
+<td><code>001DFCAC</code></td>
+<td>Commercial Foods</td>
+</tr>
+<tr>
+<td>UC BattleMeal (Tin Stack)</td>
+<td><code>0030283E</code></td>
+<td>Commercial Foods</td>
+</tr>
+<tr>
+<td>UC BattleMeal - Pork, Spinach &amp; Fruitcake</td>
+<td><code>0029A893</code></td>
+<td>Commercial Foods</td>
+</tr>
+<tr>
+<td>UC BattleMeal Multipack</td>
+<td><code>001EDDF0</code></td>
+<td>Commercial Foods</td>
+</tr>
+<tr>
+<td>Udon</td>
+<td><code>001EDF0F</code></td>
+<td>Commercial Foods</td>
+</tr>
+<tr>
+<td>Udon (Legacy FormID)</td>
+<td><code>001EDDF1</code></td>
+<td>Commercial Foods</td>
+</tr>
+<tr>
+<td>Udon Minibite</td>
+<td><code>001EDF10</code></td>
+<td>Commercial Foods</td>
+</tr>
+<tr>
+<td>Udon Minibite (Legacy FormID)</td>
+<td><code>001EDDF2</code></td>
+<td>Commercial Foods</td>
+</tr>
+<tr>
+<td>Udon Multipack</td>
+<td><code>001EDF11</code></td>
+<td>Commercial Foods</td>
+</tr>
+<tr>
+<td>Butter</td>
+<td><code>002C7C0A</code></td>
+<td>Produce &amp; Ingredients</td>
+</tr>
+<tr>
+<td>Carrot</td>
+<td><code>00092B98</code></td>
+<td>Produce &amp; Ingredients</td>
+</tr>
+<tr>
+<td>Celery</td>
+<td><code>00092B99</code></td>
+<td>Produce &amp; Ingredients</td>
+</tr>
+<tr>
+<td>Cheese</td>
+<td><code>001FC9C1</code></td>
+<td>Produce &amp; Ingredients</td>
+</tr>
+<tr>
+<td>Grapes</td>
+<td><code>00092B9A</code></td>
+<td>Produce &amp; Ingredients</td>
+</tr>
+<tr>
+<td>Lemon</td>
+<td><code>0004B1D8</code></td>
+<td>Produce &amp; Ingredients</td>
+</tr>
+<tr>
+<td>Lettuce</td>
+<td><code>00092B9B</code></td>
+<td>Produce &amp; Ingredients</td>
+</tr>
+<tr>
+<td>Lime</td>
+<td><code>0004B1D7</code></td>
+<td>Produce &amp; Ingredients</td>
+</tr>
+<tr>
+<td>Milk</td>
+<td><code>0019121F</code></td>
+<td>Produce &amp; Ingredients</td>
+</tr>
+<tr>
+<td>Onion</td>
+<td><code>00003A1F</code></td>
+<td>Produce &amp; Ingredients</td>
+</tr>
+<tr>
+<td>Orange</td>
+<td><code>00003A22</code></td>
+<td>Produce &amp; Ingredients</td>
+</tr>
+<tr>
+<td>Peach</td>
+<td><code>00003A23</code></td>
+<td>Produce &amp; Ingredients</td>
+</tr>
+<tr>
+<td>Pear</td>
+<td><code>00003A21</code></td>
+<td>Produce &amp; Ingredients</td>
+</tr>
+<tr>
+<td>Plum</td>
+<td><code>00003A27</code></td>
+<td>Produce &amp; Ingredients</td>
+</tr>
+<tr>
+<td>Potato</td>
+<td><code>00003A26</code></td>
+<td>Produce &amp; Ingredients</td>
+</tr>
+<tr>
+<td>Red Harvest Lentils</td>
+<td><code>002C7241</code></td>
+<td>Produce &amp; Ingredients</td>
+</tr>
+<tr>
+<td>Red Harvest Naan Bread</td>
+<td><code>002C723F</code></td>
+<td>Produce &amp; Ingredients</td>
+</tr>
+<tr>
+<td>Red Harvest Rice</td>
+<td><code>0029B013</code></td>
+<td>Produce &amp; Ingredients</td>
+</tr>
+<tr>
+<td>Red Harvest Rye</td>
+<td><code>002C723C</code></td>
+<td>Produce &amp; Ingredients</td>
+</tr>
+<tr>
+<td>Red Harvest Spaghetti</td>
+<td><code>002C7240</code></td>
+<td>Produce &amp; Ingredients</td>
+</tr>
+<tr>
+<td>Red Harvest Wheat</td>
+<td><code>002C723D</code></td>
+<td>Produce &amp; Ingredients</td>
+</tr>
+<tr>
+<td>Red Harvest White</td>
+<td><code>002C723E</code></td>
+<td>Produce &amp; Ingredients</td>
+</tr>
+<tr>
+<td>Tomato</td>
+<td><code>00092B96</code></td>
+<td>Produce &amp; Ingredients</td>
+</tr>
+<tr>
+<td>Watermelon</td>
+<td><code>00092B97</code></td>
+<td>Produce &amp; Ingredients</td>
+</tr>
+<tr>
+<td>Yogurt</td>
+<td><code>002C7C09</code></td>
+<td>Produce &amp; Ingredients</td>
+</tr>
+<tr>
+<td>Alien Broth</td>
+<td><code>0029B046</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Alien Energy Drink</td>
+<td><code>0029B047</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Alien Liquor</td>
+<td><code>0029B04F</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Alien Tea</td>
+<td><code>0029B052</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Alien Tonic</td>
+<td><code>0029B048</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Astral Lounge Special Sangria</td>
+<td><code>00249C2C</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Bayu's Private Reserve</td>
+<td><code>00249C2B</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Beertini</td>
+<td><code>00249C0D</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Big Bloody Mary</td>
+<td><code>0029B03F</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Blend</td>
+<td><code>00249C2A</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Boba Alien Tea</td>
+<td><code>0029B050</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Boom Dynamite</td>
+<td><code>0029B040</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Boom Pop! Cherry</td>
+<td><code>0029A863</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Boom Pop! Cola</td>
+<td><code>002C71F5</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Boom Pop! Licorice</td>
+<td><code>002C71F8</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Boom Pop! Orange</td>
+<td><code>002C71F6</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Boom Pop! Reactor</td>
+<td><code>003038FE</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Boom Pop! Rhubarb</td>
+<td><code>002C71F7</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Boom Pop! Root Beer</td>
+<td><code>002C71F4</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Bourbon</td>
+<td><code>002C7211</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Bullet Coffee</td>
+<td><code>0029B04B</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Cafe et the Prime</td>
+<td><code>0003D3A8</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Chandra Cabernet Sauvignon</td>
+<td><code>002C7202</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Chandra Chardonnay</td>
+<td><code>002C7204</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Chandra Malbec</td>
+<td><code>002C7203</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Chandra Merlot</td>
+<td><code>002C7208</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Chandra Pinot Noir</td>
+<td><code>002C7206</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Chandra Port</td>
+<td><code>002C7209</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Chandra Riesling</td>
+<td><code>002C7205</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Chandra Sauvignon Blanc</td>
+<td><code>002C7207</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Chimera</td>
+<td><code>00249C28</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Codos Crater</td>
+<td><code>00249C1A</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Colonel's Choice</td>
+<td><code>0029B04E</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Dark Lager</td>
+<td><code>00139E45</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Departure Time</td>
+<td><code>00249C0F</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Disastrous Shipwreck</td>
+<td><code>0029B042</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Distilled Water</td>
+<td><code>0029B053</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Drink Pack: Beer</td>
+<td><code>002C7217</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Drink Pack: Milk</td>
+<td><code>002C7216</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Drink Pack: Orange Juice</td>
+<td><code>002C721A</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Drink Pack: Red Wine</td>
+<td><code>002C7215</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Drink Pack: Vodka</td>
+<td><code>0029B00E</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Drink Pack: Water</td>
+<td><code>002C7218</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Drink Pack: Whiskey</td>
+<td><code>002C7219</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Drink Pack: White Wine</td>
+<td><code>002C7214</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Erdebrau Dark Can</td>
+<td><code>001FF69C</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Erdebrau Lager Can</td>
+<td><code>001FF69E</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Erdebrau Light Can</td>
+<td><code>001FF6A0</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Erdebrau Pils Can</td>
+<td><code>001FF69A</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Grog</td>
+<td><code>002C7210</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Jake's Stout</td>
+<td><code>00249C0E</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Kefir</td>
+<td><code>002C7213</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Lumberjack Julep</td>
+<td><code>0029B04D</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Masala Chai Latte</td>
+<td><code>0029B03E</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>New Arrival</td>
+<td><code>00249C11</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Orange Juice (SE_JM03 variant)</td>
+<td><code>002DFB0B</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Pale Ale</td>
+<td><code>00139E44</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Red Ale</td>
+<td><code>00139E43</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Red Harvest Amber Ale</td>
+<td><code>0001BBAB</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Red Harvest Double Malt Whiskey</td>
+<td><code>0003614B</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Red Harvest Milk Stout</td>
+<td><code>0001BBAC</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Red Harvest Pale Ale</td>
+<td><code>0001BBAA</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Red Harvest Single Malt Whiskey</td>
+<td><code>0003614C</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Runaway Whiskey</td>
+<td><code>0016EC2D</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Runner's Rush</td>
+<td><code>00249C1E</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Solomon's Reserve</td>
+<td><code>00249C1B</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Solomon's Reserve High Proof</td>
+<td><code>0037CEF7</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Space Wine</td>
+<td><code>001DFCB4</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Sparkling Water</td>
+<td><code>000304CC</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Sunray Tonic</td>
+<td><code>0029B04C</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Supernova</td>
+<td><code>00243FA5</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>TerraBrew Classic</td>
+<td><code>00249C50</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>TerraBrew Espresso</td>
+<td><code>0029A894</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>TerraBrew Latte</td>
+<td><code>00249C4F</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>TerraBrew Macchiato</td>
+<td><code>003E3408</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>TerraCino</td>
+<td><code>00249C4E</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>TerraCortado</td>
+<td><code>003E3407</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>The Top Shelf</td>
+<td><code>00249C3A</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Tranquilitea Black</td>
+<td><code>00002449</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Tranquilitea Chamomile</td>
+<td><code>0009F549</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Tranquilitea Dynastic</td>
+<td><code>0010FA08</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Tranquilitea Earl Gray</td>
+<td><code>0010FA09</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Tranquilitea English</td>
+<td><code>0010FA0A</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Tranquilitea Lemon</td>
+<td><code>0010FA0C</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Tranquilitea Lotus</td>
+<td><code>0010FA0F</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Tranquilitea Sleep</td>
+<td><code>003B7115</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Tranquilitea Sunray</td>
+<td><code>003B7117</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Velocity Blue</td>
+<td><code>003BF793</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Velocity Green</td>
+<td><code>003BF792</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Velocity Orange</td>
+<td><code>00249C26</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Velocity Red</td>
+<td><code>00249C27</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Velocity Violet</td>
+<td><code>00249C25</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Velocity Yellow</td>
+<td><code>001EBE9E</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Very Heavy Water</td>
+<td><code>0029B041</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Viewport Original</td>
+<td><code>00249C10</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Yellow Giant Splash</td>
+<td><code>0029B051</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Yuko's Coffee</td>
+<td><code>0014098A</code></td>
+<td>Beverages</td>
+</tr>
+<tr>
+<td>Alien Jerky</td>
+<td><code>002C7C0C</code></td>
+<td>Prepared Meals</td>
+</tr>
+<tr>
+<td>Alien Kebabs</td>
+<td><code>0029B061</code></td>
+<td>Prepared Meals</td>
+</tr>
+<tr>
+<td>Alien Pie</td>
+<td><code>0029B063</code></td>
+<td>Prepared Meals</td>
+</tr>
+<tr>
+<td>Alien Sandwich</td>
+<td><code>0029B062</code></td>
+<td>Prepared Meals</td>
+</tr>
+<tr>
+<td>Alien Scramble</td>
+<td><code>0029B065</code></td>
+<td>Prepared Meals</td>
+</tr>
+<tr>
+<td>Alien Stew</td>
+<td><code>0029B066</code></td>
+<td>Prepared Meals</td>
+</tr>
+<tr>
+<td>Alien Stir Fry</td>
+<td><code>0029B064</code></td>
+<td>Prepared Meals</td>
+</tr>
+<tr>
+<td>Astral Sliders</td>
+<td><code>00249C31</code></td>
+<td>Prepared Meals</td>
+</tr>
+<tr>
+<td>Baguette</td>
+<td><code>002543B9</code></td>
+<td>Prepared Meals</td>
+</tr>
+<tr>
+<td>Barbacoa Wrap</td>
+<td><code>0029B054</code></td>
+<td>Prepared Meals</td>
+</tr>
+<tr>
+<td>Bart's Chili</td>
+<td><code>00249C46</code></td>
+<td>Prepared Meals</td>
+</tr>
+<tr>
+<td>Beer Brat Platter</td>
+<td><code>00249C22</code></td>
+<td>Prepared Meals</td>
+</tr>
+<tr>
+<td>Bolognese</td>
+<td><code>0029B057</code></td>
+<td>Prepared Meals</td>
+</tr>
+<tr>
+<td>Carbonara</td>
+<td><code>0029B058</code></td>
+<td>Prepared Meals</td>
+</tr>
+<tr>
+<td>Chapaguri</td>
+<td><code>002C7C0D</code></td>
+<td>Prepared Meals</td>
+</tr>
+<tr>
+<td>Chicken Marsala</td>
+<td><code>0029B05C</code></td>
+<td>Prepared Meals</td>
+</tr>
+<tr>
+<td>Chicken Tikka</td>
+<td><code>0029B05A</code></td>
+<td>Prepared Meals</td>
+</tr>
+<tr>
+<td>Cluster Marsala</td>
+<td><code>00122E95</code></td>
+<td>Prepared Meals</td>
+</tr>
+<tr>
+<td>Crawler Bisque</td>
+<td><code>00249C32</code></td>
+<td>Prepared Meals</td>
+</tr>
+<tr>
+<td>Creature Jam</td>
+<td><code>0029B05E</code></td>
+<td>Prepared Meals</td>
+</tr>
+<tr>
+<td>Crispy Nuggets</td>
+<td><code>0029B060</code></td>
+<td>Prepared Meals</td>
+</tr>
+<tr>
+<td>Doro Wat</td>
+<td><code>0029B059</code></td>
+<td>Prepared Meals</td>
+</tr>
+<tr>
+<td>Fried Pickles</td>
+<td><code>00249C20</code></td>
+<td>Prepared Meals</td>
+</tr>
+<tr>
+<td>FullFood Spiced Worms</td>
+<td><code>000304CE</code></td>
+<td>Prepared Meals</td>
+</tr>
+<tr>
+<td>Galaxy Mein</td>
+<td><code>00122E94</code></td>
+<td>Prepared Meals</td>
+</tr>
+<tr>
+<td>Grilled Cheese Sandwich</td>
+<td><code>0029B05D</code></td>
+<td>Prepared Meals</td>
+</tr>
+<tr>
+<td>Ham &amp; Cheese Sandwich</td>
+<td><code>002C722B</code></td>
+<td>Prepared Meals</td>
+</tr>
+<tr>
+<td>Jemison Wellington</td>
+<td><code>00249C35</code></td>
+<td>Prepared Meals</td>
+</tr>
+<tr>
+<td>Kiffles</td>
+<td><code>00249C14</code></td>
+<td>Prepared Meals</td>
+</tr>
+<tr>
+<td>Latkes</td>
+<td><code>002383E9</code></td>
+<td>Prepared Meals</td>
+</tr>
+<tr>
+<td>Madras Lentils</td>
+<td><code>0029B056</code></td>
+<td>Prepared Meals</td>
+</tr>
+<tr>
+<td>Meal Tray</td>
+<td><code>00240220</code></td>
+<td>Prepared Meals</td>
+</tr>
+<tr>
+<td>Meatloaf</td>
+<td><code>0029B05B</code></td>
+<td>Prepared Meals</td>
+</tr>
+<tr>
+<td>Meatloaf (Kid Stuff)</td>
+<td><code>00165073</code></td>
+<td>Prepared Meals</td>
+</tr>
+<tr>
+<td>Melon Caviar</td>
+<td><code>00249C2E</code></td>
+<td>Prepared Meals</td>
+</tr>
+<tr>
+<td>Midnight Special</td>
+<td><code>00249C44</code></td>
+<td>Prepared Meals</td>
+</tr>
+<tr>
+<td>Nebula Wat</td>
+<td><code>00122E96</code></td>
+<td>Prepared Meals</td>
+</tr>
+<tr>
+<td>Panache</td>
+<td><code>00249C38</code></td>
+<td>Prepared Meals</td>
+</tr>
+<tr>
+<td>Patty Melt</td>
+<td><code>00249C21</code></td>
+<td>Prepared Meals</td>
+</tr>
+<tr>
+<td>Pepper Steak Sandwich</td>
+<td><code>001944E4</code></td>
+<td>Prepared Meals</td>
+</tr>
+<tr>
+<td>Pierogis</td>
+<td><code>00249C13</code></td>
+<td>Prepared Meals</td>
+</tr>
+<tr>
+<td>Pit Chops</td>
+<td><code>00249C45</code></td>
+<td>Prepared Meals</td>
+</tr>
+<tr>
+<td>Reuben Sandwich</td>
+<td><code>0029B055</code></td>
+<td>Prepared Meals</td>
+</tr>
+<tr>
+<td>Sandwich</td>
+<td><code>002543B7</code></td>
+<td>Prepared Meals</td>
+</tr>
+<tr>
+<td>Sandwich (Variant 02)</td>
+<td><code>002543B8</code></td>
+<td>Prepared Meals</td>
+</tr>
+<tr>
+<td>Shepherd's Pie (Kay's Place)</td>
+<td><code>00249C23</code></td>
+<td>Prepared Meals</td>
+</tr>
+<tr>
+<td>Sour Gazpacho</td>
+<td><code>00249C33</code></td>
+<td>Prepared Meals</td>
+</tr>
+<tr>
+<td>Star Kebabs</td>
+<td><code>00122E98</code></td>
+<td>Prepared Meals</td>
+</tr>
+<tr>
+<td>Strip (Astral Lounge)</td>
+<td><code>00249C2D</code></td>
+<td>Prepared Meals</td>
+</tr>
+<tr>
+<td>Strip (Dawn's Roost)</td>
+<td><code>00249C30</code></td>
+<td>Prepared Meals</td>
+</tr>
+<tr>
+<td>Sweet Rolls</td>
+<td><code>00137524</code></td>
+<td>Prepared Meals</td>
+</tr>
+<tr>
+<td>Synthliver Pate</td>
+<td><code>00249C36</code></td>
+<td>Prepared Meals</td>
+</tr>
+<tr>
+<td>Taameya Pita</td>
+<td><code>00249C15</code></td>
+<td>Prepared Meals</td>
+</tr>
+<tr>
+<td>The Filet</td>
+<td><code>00249C3D</code></td>
+<td>Prepared Meals</td>
+</tr>
+<tr>
+<td>The Rack</td>
+<td><code>001F36F2</code></td>
+<td>Prepared Meals</td>
+</tr>
+<tr>
+<td>The Saint</td>
+<td><code>00249C37</code></td>
+<td>Prepared Meals</td>
+</tr>
+<tr>
+<td>The Strip</td>
+<td><code>00249C3C</code></td>
+<td>Prepared Meals</td>
+</tr>
+<tr>
+<td>Toast</td>
+<td><code>001DFCAE</code></td>
+<td>Prepared Meals</td>
+</tr>
+<tr>
+<td>Trawl</td>
+<td><code>00249C3F</code></td>
+<td>Prepared Meals</td>
+</tr>
+<tr>
+<td>Veggie Grinder</td>
+<td><code>00249C1F</code></td>
+<td>Prepared Meals</td>
+</tr>
+<tr>
+<td>Xenofresh Paella</td>
+<td><code>00249C42</code></td>
+<td>Prepared Meals</td>
+</tr>
+<tr>
+<td>Xenofresh Ramen</td>
+<td><code>00249C41</code></td>
+<td>Prepared Meals</td>
+</tr>
+<tr>
+<td>Xenowurst</td>
+<td><code>0029B05F</code></td>
+<td>Prepared Meals</td>
+</tr>
+<tr>
+<td>Xenoyaki</td>
+<td><code>00249C40</code></td>
+<td>Prepared Meals</td>
+</tr>
+</tbody>
+</table>
+<h3>Throwables (11)</h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>FormID</th>
+<th>Group</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cryo Mine</td>
+<td><code>00389F34</code></td>
+<td>Throwables</td>
+</tr>
+<tr>
+<td>Frag Grenade</td>
+<td><code>000115EF</code></td>
+<td>Throwables</td>
+</tr>
+<tr>
+<td>Fragmentation Mine</td>
+<td><code>0004A41A</code></td>
+<td>Throwables</td>
+</tr>
+<tr>
+<td>Impact Grenade</td>
+<td><code>0026D89F</code></td>
+<td>Throwables</td>
+</tr>
+<tr>
+<td>Incendiary Grenade</td>
+<td><code>0026F180</code></td>
+<td>Throwables</td>
+</tr>
+<tr>
+<td>Inferno Mine</td>
+<td><code>00389F33</code></td>
+<td>Throwables</td>
+</tr>
+<tr>
+<td>Particle Grenade</td>
+<td><code>0026D89E</code></td>
+<td>Throwables</td>
+</tr>
+<tr>
+<td>Shrapnel Grenade</td>
+<td><code>0026D89D</code></td>
+<td>Throwables</td>
+</tr>
+<tr>
+<td>Stun Mine (Sleep Gas Mine)</td>
+<td><code>003C23E3</code></td>
+<td>Throwables</td>
+</tr>
+<tr>
+<td>Tesla Pylon</td>
+<td><code>00389F37</code></td>
+<td>Throwables</td>
+</tr>
+<tr>
+<td>Toxic Gas Mine</td>
+<td><code>003C23E4</code></td>
+<td>Throwables</td>
+</tr>
+</tbody>
+</table>
+<h3>Skill Magazines (104)</h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>FormID</th>
+<th>Group</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CombaTech Catalog 01</td>
+<td><code>00212940</code></td>
+<td>CombaTech Catalog</td>
+</tr>
+<tr>
+<td>CombaTech Catalog 02</td>
+<td><code>0021293E</code></td>
+<td>CombaTech Catalog</td>
+</tr>
+<tr>
+<td>CombaTech Catalog 03</td>
+<td><code>0021293D</code></td>
+<td>CombaTech Catalog</td>
+</tr>
+<tr>
+<td>CombaTech Catalog 04</td>
+<td><code>0021293C</code></td>
+<td>CombaTech Catalog</td>
+</tr>
+<tr>
+<td>CombaTech Catalog 05</td>
+<td><code>0021293B</code></td>
+<td>CombaTech Catalog</td>
+</tr>
+<tr>
+<td>Constellation Guide 01</td>
+<td><code>00208E91</code></td>
+<td>Constellation Guide</td>
+</tr>
+<tr>
+<td>Constellation Guide 02</td>
+<td><code>00208E90</code></td>
+<td>Constellation Guide</td>
+</tr>
+<tr>
+<td>Constellation Guide 03</td>
+<td><code>00208E8F</code></td>
+<td>Constellation Guide</td>
+</tr>
+<tr>
+<td>Constellation Guide 04</td>
+<td><code>00208E8E</code></td>
+<td>Constellation Guide</td>
+</tr>
+<tr>
+<td>Constellation Guide 05</td>
+<td><code>00208E8D</code></td>
+<td>Constellation Guide</td>
+</tr>
+<tr>
+<td>Cyber Runner's Cipher 01</td>
+<td><code>00208D8E</code></td>
+<td>Cyber Runner's Cipher</td>
+</tr>
+<tr>
+<td>Cyber Runner's Cipher 02</td>
+<td><code>00208D8D</code></td>
+<td>Cyber Runner's Cipher</td>
+</tr>
+<tr>
+<td>Cyber Runner's Cipher 03</td>
+<td><code>00208D8C</code></td>
+<td>Cyber Runner's Cipher</td>
+</tr>
+<tr>
+<td>Cyber Runner's Cipher 04</td>
+<td><code>00208D8B</code></td>
+<td>Cyber Runner's Cipher</td>
+</tr>
+<tr>
+<td>Cyber Runner's Cipher 05</td>
+<td><code>00208D8A</code></td>
+<td>Cyber Runner's Cipher</td>
+</tr>
+<tr>
+<td>Freestar Captain's Log 01</td>
+<td><code>00201BD7</code></td>
+<td>Freestar Captain's Log</td>
+</tr>
+<tr>
+<td>Freestar Captain's Log 02</td>
+<td><code>00201BD6</code></td>
+<td>Freestar Captain's Log</td>
+</tr>
+<tr>
+<td>Freestar Captain's Log 03</td>
+<td><code>00201BD5</code></td>
+<td>Freestar Captain's Log</td>
+</tr>
+<tr>
+<td>Freestar Captain's Log 04</td>
+<td><code>00201BD4</code></td>
+<td>Freestar Captain's Log</td>
+</tr>
+<tr>
+<td>Freestar Captain's Log 05</td>
+<td><code>00201BD3</code></td>
+<td>Freestar Captain's Log</td>
+</tr>
+<tr>
+<td>GRUNT 02</td>
+<td><code>0021B050</code></td>
+<td>GRUNT</td>
+</tr>
+<tr>
+<td>GRUNT 03</td>
+<td><code>0021B04F</code></td>
+<td>GRUNT</td>
+</tr>
+<tr>
+<td>GRUNT 04</td>
+<td><code>0021B04E</code></td>
+<td>GRUNT</td>
+</tr>
+<tr>
+<td>GRUNT 05</td>
+<td><code>0021B04D</code></td>
+<td>GRUNT</td>
+</tr>
+<tr>
+<td>GRUNT 06</td>
+<td><code>0021B04C</code></td>
+<td>GRUNT</td>
+</tr>
+<tr>
+<td>GRUNT 07</td>
+<td><code>0021B04B</code></td>
+<td>GRUNT</td>
+</tr>
+<tr>
+<td>GRUNT 08</td>
+<td><code>0021B04A</code></td>
+<td>GRUNT</td>
+</tr>
+<tr>
+<td>GRUNT 09</td>
+<td><code>0021B049</code></td>
+<td>GRUNT</td>
+</tr>
+<tr>
+<td>GRUNT 10</td>
+<td><code>0021B048</code></td>
+<td>GRUNT</td>
+</tr>
+<tr>
+<td>Gunslinger's Guide 01</td>
+<td><code>0020BB30</code></td>
+<td>Gunslinger's Guide</td>
+</tr>
+<tr>
+<td>Gunslinger's Guide 02</td>
+<td><code>0020BB2F</code></td>
+<td>Gunslinger's Guide</td>
+</tr>
+<tr>
+<td>Gunslinger's Guide 03</td>
+<td><code>0020BB2E</code></td>
+<td>Gunslinger's Guide</td>
+</tr>
+<tr>
+<td>Gunslinger's Guide 04</td>
+<td><code>0020BB2D</code></td>
+<td>Gunslinger's Guide</td>
+</tr>
+<tr>
+<td>Gunslinger's Guide 05</td>
+<td><code>0020BB2C</code></td>
+<td>Gunslinger's Guide</td>
+</tr>
+<tr>
+<td>Kryx's Journal Entry 01</td>
+<td><code>00209093</code></td>
+<td>Kryx's Journal Entry</td>
+</tr>
+<tr>
+<td>Kryx's Journal Entry 02</td>
+<td><code>00209092</code></td>
+<td>Kryx's Journal Entry</td>
+</tr>
+<tr>
+<td>Kryx's Journal Entry 03</td>
+<td><code>00209091</code></td>
+<td>Kryx's Journal Entry</td>
+</tr>
+<tr>
+<td>Kryx's Journal Entry 04</td>
+<td><code>00209090</code></td>
+<td>Kryx's Journal Entry</td>
+</tr>
+<tr>
+<td>Kryx's Journal Entry 05</td>
+<td><code>0020908F</code></td>
+<td>Kryx's Journal Entry</td>
+</tr>
+<tr>
+<td>Mining Monthly 01</td>
+<td><code>0020B4B5</code></td>
+<td>Mining Monthly</td>
+</tr>
+<tr>
+<td>Mining Monthly 02</td>
+<td><code>0020B4B4</code></td>
+<td>Mining Monthly</td>
+</tr>
+<tr>
+<td>Mining Monthly 03</td>
+<td><code>0020B4B3</code></td>
+<td>Mining Monthly</td>
+</tr>
+<tr>
+<td>Mining Monthly 04</td>
+<td><code>0020B4B2</code></td>
+<td>Mining Monthly</td>
+</tr>
+<tr>
+<td>Mining Monthly 05</td>
+<td><code>0020B4B1</code></td>
+<td>Mining Monthly</td>
+</tr>
+<tr>
+<td>Mining Monthly 06</td>
+<td><code>0020B4B0</code></td>
+<td>Mining Monthly</td>
+</tr>
+<tr>
+<td>Mining Monthly 07</td>
+<td><code>0020B4AF</code></td>
+<td>Mining Monthly</td>
+</tr>
+<tr>
+<td>Mining Monthly 08</td>
+<td><code>0020B4AE</code></td>
+<td>Mining Monthly</td>
+</tr>
+<tr>
+<td>Mining Monthly 09</td>
+<td><code>0020B4AD</code></td>
+<td>Mining Monthly</td>
+</tr>
+<tr>
+<td>Mining Monthly 10</td>
+<td><code>0020B4AC</code></td>
+<td>Mining Monthly</td>
+</tr>
+<tr>
+<td>Neon Nights 01</td>
+<td><code>00200A88</code></td>
+<td>Neon Nights</td>
+</tr>
+<tr>
+<td>Neon Nights 02</td>
+<td><code>00200A87</code></td>
+<td>Neon Nights</td>
+</tr>
+<tr>
+<td>Neon Nights 03</td>
+<td><code>00200A86</code></td>
+<td>Neon Nights</td>
+</tr>
+<tr>
+<td>Neon Nights 04</td>
+<td><code>00200A85</code></td>
+<td>Neon Nights</td>
+</tr>
+<tr>
+<td>Neon Nights 05</td>
+<td><code>00200A84</code></td>
+<td>Neon Nights</td>
+</tr>
+<tr>
+<td>Nova Galactic Manual 01</td>
+<td><code>002009B6</code></td>
+<td>Nova Galactic Manual</td>
+</tr>
+<tr>
+<td>Nova Galactic Manual 02</td>
+<td><code>002009B5</code></td>
+<td>Nova Galactic Manual</td>
+</tr>
+<tr>
+<td>Nova Galactic Manual 03</td>
+<td><code>002009B4</code></td>
+<td>Nova Galactic Manual</td>
+</tr>
+<tr>
+<td>Nova Galactic Manual 04</td>
+<td><code>002009B3</code></td>
+<td>Nova Galactic Manual</td>
+</tr>
+<tr>
+<td>Nova Galactic Manual 05</td>
+<td><code>002009B2</code></td>
+<td>Nova Galactic Manual</td>
+</tr>
+<tr>
+<td>Nova Galactic Manual 06</td>
+<td><code>002009B1</code></td>
+<td>Nova Galactic Manual</td>
+</tr>
+<tr>
+<td>Nova Galactic Manual 07</td>
+<td><code>002009B0</code></td>
+<td>Nova Galactic Manual</td>
+</tr>
+<tr>
+<td>Nova Galactic Manual 08</td>
+<td><code>002009AF</code></td>
+<td>Nova Galactic Manual</td>
+</tr>
+<tr>
+<td>Nova Galactic Manual 09</td>
+<td><code>002009AE</code></td>
+<td>Nova Galactic Manual</td>
+</tr>
+<tr>
+<td>Nova Galactic Manual 10</td>
+<td><code>002009AD</code></td>
+<td>Nova Galactic Manual</td>
+</tr>
+<tr>
+<td>Peak Performance 01</td>
+<td><code>00202D9E</code></td>
+<td>Peak Performance</td>
+</tr>
+<tr>
+<td>Peak Performance 02</td>
+<td><code>00202D9D</code></td>
+<td>Peak Performance</td>
+</tr>
+<tr>
+<td>Peak Performance 03</td>
+<td><code>00202D9C</code></td>
+<td>Peak Performance</td>
+</tr>
+<tr>
+<td>Peak Performance 04</td>
+<td><code>00202D9B</code></td>
+<td>Peak Performance</td>
+</tr>
+<tr>
+<td>Peak Performance 05</td>
+<td><code>00202D9A</code></td>
+<td>Peak Performance</td>
+</tr>
+<tr>
+<td>Solomon's Adventures 01</td>
+<td><code>00208D89</code></td>
+<td>Solomon's Adventures</td>
+</tr>
+<tr>
+<td>Solomon's Adventures 02</td>
+<td><code>00208D88</code></td>
+<td>Solomon's Adventures</td>
+</tr>
+<tr>
+<td>Solomon's Adventures 03</td>
+<td><code>00208D87</code></td>
+<td>Solomon's Adventures</td>
+</tr>
+<tr>
+<td>Solomon's Adventures 04</td>
+<td><code>00208D86</code></td>
+<td>Solomon's Adventures</td>
+</tr>
+<tr>
+<td>Solomon's Adventures 05</td>
+<td><code>00208D85</code></td>
+<td>Solomon's Adventures</td>
+</tr>
+<tr>
+<td>The New Atlantian 01</td>
+<td><code>001FF726</code></td>
+<td>The New Atlantian</td>
+</tr>
+<tr>
+<td>The New Atlantian 02</td>
+<td><code>001FF725</code></td>
+<td>The New Atlantian</td>
+</tr>
+<tr>
+<td>The New Atlantian 03</td>
+<td><code>001FF724</code></td>
+<td>The New Atlantian</td>
+</tr>
+<tr>
+<td>The New Atlantian 04</td>
+<td><code>001FF723</code></td>
+<td>The New Atlantian</td>
+</tr>
+<tr>
+<td>The New Atlantian 05</td>
+<td><code>001FF722</code></td>
+<td>The New Atlantian</td>
+</tr>
+<tr>
+<td>Trackers Primer 01</td>
+<td><code>0020909B</code></td>
+<td>Trackers Primer</td>
+</tr>
+<tr>
+<td>Trackers Primer 02</td>
+<td><code>0020909A</code></td>
+<td>Trackers Primer</td>
+</tr>
+<tr>
+<td>Trackers Primer 03</td>
+<td><code>00209099</code></td>
+<td>Trackers Primer</td>
+</tr>
+<tr>
+<td>Trackers Primer 04</td>
+<td><code>00209098</code></td>
+<td>Trackers Primer</td>
+</tr>
+<tr>
+<td>Trackers Primer 05</td>
+<td><code>00209097</code></td>
+<td>Trackers Primer</td>
+</tr>
+<tr>
+<td>UC Defense Manual 01</td>
+<td><code>00209FBA</code></td>
+<td>UC Defense Manual</td>
+</tr>
+<tr>
+<td>UC Defense Manual 02</td>
+<td><code>00209FB9</code></td>
+<td>UC Defense Manual</td>
+</tr>
+<tr>
+<td>UC Defense Manual 03</td>
+<td><code>00209FB8</code></td>
+<td>UC Defense Manual</td>
+</tr>
+<tr>
+<td>UC Defense Manual 04</td>
+<td><code>00209FB7</code></td>
+<td>UC Defense Manual</td>
+</tr>
+<tr>
+<td>UC Defense Manual 05</td>
+<td><code>00209FB6</code></td>
+<td>UC Defense Manual</td>
+</tr>
+<tr>
+<td>Va'ruun Scripture 01</td>
+<td><code>0020A924</code></td>
+<td>Va'ruun Scripture</td>
+</tr>
+<tr>
+<td>Va'ruun Scripture 02</td>
+<td><code>0020A923</code></td>
+<td>Va'ruun Scripture</td>
+</tr>
+<tr>
+<td>Va'ruun Scripture 03</td>
+<td><code>0020A922</code></td>
+<td>Va'ruun Scripture</td>
+</tr>
+<tr>
+<td>Va'ruun Scripture 04</td>
+<td><code>0020A921</code></td>
+<td>Va'ruun Scripture</td>
+</tr>
+<tr>
+<td>Va'ruun Scripture 05</td>
+<td><code>0020A920</code></td>
+<td>Va'ruun Scripture</td>
+</tr>
+<tr>
+<td>Va'ruun Scripture 06</td>
+<td><code>0020A91F</code></td>
+<td>Va'ruun Scripture</td>
+</tr>
+<tr>
+<td>Va'ruun Scripture 07</td>
+<td><code>0020A91E</code></td>
+<td>Va'ruun Scripture</td>
+</tr>
+<tr>
+<td>Va'ruun Scripture 08</td>
+<td><code>0020A91D</code></td>
+<td>Va'ruun Scripture</td>
+</tr>
+<tr>
+<td>Va'ruun Scripture 09</td>
+<td><code>0020A91C</code></td>
+<td>Va'ruun Scripture</td>
+</tr>
+<tr>
+<td>Va'ruun Scripture 10</td>
+<td><code>0020A91B</code></td>
+<td>Va'ruun Scripture</td>
+</tr>
+<tr>
+<td>Vanguard Space Tactics 01</td>
+<td><code>002009D8</code></td>
+<td>Vanguard Space Tactics</td>
+</tr>
+<tr>
+<td>Vanguard Space Tactics 02</td>
+<td><code>002009D7</code></td>
+<td>Vanguard Space Tactics</td>
+</tr>
+<tr>
+<td>Vanguard Space Tactics 03</td>
+<td><code>002009D6</code></td>
+<td>Vanguard Space Tactics</td>
+</tr>
+<tr>
+<td>Vanguard Space Tactics 04</td>
+<td><code>002009D5</code></td>
+<td>Vanguard Space Tactics</td>
+</tr>
+<tr>
+<td>Vanguard Space Tactics 05</td>
+<td><code>002009D4</code></td>
+<td>Vanguard Space Tactics</td>
+</tr>
+</tbody>
+</table>
+<h3>Currency (2)</h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>FormID</th>
+<th>Group</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Astra</td>
+<td><code>002EE741</code></td>
+<td>Currency</td>
+</tr>
+<tr>
+<td>Credits</td>
+<td><code>0000000F</code></td>
+<td>Currency</td>
+</tr>
+</tbody>
+</table>
+<h3>Utility Items (3)</h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>FormID</th>
+<th>Group</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Digipicks</td>
+<td><code>0000000A</code></td>
+<td>Utility Items</td>
+</tr>
+<tr>
+<td>Ship Parts</td>
+<td><code>0003FB19</code></td>
+<td>Utility Items</td>
+</tr>
+<tr>
+<td>X-Tech</td>
+<td><code>00033E3D</code></td>
+<td>Utility Items</td>
+</tr>
+</tbody>
+</table>
+<h3>Contraband (16)</h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>FormID</th>
+<th>Group</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aurora</td>
+<td><code>002C5884</code></td>
+<td>Individual Items</td>
+</tr>
+<tr>
+<td>Black Market Antiquities</td>
+<td><code>00155682</code></td>
+<td>Individual Items</td>
+</tr>
+<tr>
+<td>Mech Components</td>
+<td><code>00155681</code></td>
+<td>Individual Items</td>
+</tr>
+<tr>
+<td>Sentient AI Adapters</td>
+<td><code>00155680</code></td>
+<td>Individual Items</td>
+</tr>
+<tr>
+<td>Stolen Artwork</td>
+<td><code>0015567F</code></td>
+<td>Individual Items</td>
+</tr>
+<tr>
+<td>Unethically Harvested Organs</td>
+<td><code>0015567E</code></td>
+<td>Individual Items</td>
+</tr>
+<tr>
+<td>Va'ruun Heretic Pamphlets</td>
+<td><code>0015567D</code></td>
+<td>Individual Items</td>
+</tr>
+<tr>
+<td>Xenowarfare Tech</td>
+<td><code>0015567C</code></td>
+<td>Individual Items</td>
+</tr>
+<tr>
+<td>Aurora (Mission Crate)</td>
+<td><code>001B1DCD</code></td>
+<td>Mission Contraband</td>
+</tr>
+<tr>
+<td>Mech Components (Mission Crate)</td>
+<td><code>001B170D</code></td>
+<td>Mission Contraband</td>
+</tr>
+<tr>
+<td>Va'ruun Heretic Pamphlets (Mission Crate)</td>
+<td><code>001B170C</code></td>
+<td>Mission Contraband</td>
+</tr>
+<tr>
+<td>Unethically Harvested Organs (Mission Crate)</td>
+<td><code>001B170B</code></td>
+<td>Mission Contraband</td>
+</tr>
+<tr>
+<td>Xenowarfare Tech (Mission Crate)</td>
+<td><code>001B170A</code></td>
+<td>Mission Contraband</td>
+</tr>
+<tr>
+<td>Sentient AI Adapters (Mission Crate)</td>
+<td><code>001B0682</code></td>
+<td>Mission Contraband</td>
+</tr>
+<tr>
+<td>Black Market Antiquities (Mission Crate)</td>
+<td><code>001B0681</code></td>
+<td>Mission Contraband</td>
+</tr>
+<tr>
+<td>Stolen Artwork (Mission Crate)</td>
+<td><code>001B0680</code></td>
+<td>Mission Contraband</td>
+</tr>
+</tbody>
+</table>
+<h2 id="section-20">Appendix B — Weather catalog</h2>
+<table>
+<thead>
+<tr>
+<th>Weather</th>
+<th>FormID</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Clear</td>
+<td><code>0002B07E</code></td>
+</tr>
+<tr>
+<td>Clear - light haze</td>
+<td><code>0002B085</code></td>
+</tr>
+<tr>
+<td>Clear - light mist</td>
+<td><code>0002B087</code></td>
+</tr>
+<tr>
+<td>Clear - dense mist</td>
+<td><code>0002B084</code></td>
+</tr>
+<tr>
+<td>Partly cloudy 1</td>
+<td><code>0002B544</code></td>
+</tr>
+<tr>
+<td>Partly cloudy 2</td>
+<td><code>0002B554</code></td>
+</tr>
+<tr>
+<td>Partly cloudy 3</td>
+<td><code>0002B565</code></td>
+</tr>
+<tr>
+<td>Cloudy 1</td>
+<td><code>0002B088</code></td>
+</tr>
+<tr>
+<td>Cloudy 2</td>
+<td><code>0002B4FB</code></td>
+</tr>
+<tr>
+<td>Overcast 1</td>
+<td><code>0002B53C</code></td>
+</tr>
+<tr>
+<td>Overcast 2</td>
+<td><code>0002B540</code></td>
+</tr>
+<tr>
+<td>Light fog</td>
+<td><code>0002B51F</code></td>
+</tr>
+<tr>
+<td>Medium fog</td>
+<td><code>0002B523</code></td>
+</tr>
+<tr>
+<td>Heavy fog</td>
+<td><code>0002B527</code></td>
+</tr>
+<tr>
+<td>Rain</td>
+<td><code>000C3048</code></td>
+</tr>
+<tr>
+<td>Heavy rain</td>
+<td><code>000C3049</code></td>
+</tr>
+<tr>
+<td>Thunderstorm</td>
+<td><code>000C304E</code></td>
+</tr>
+<tr>
+<td>Snow</td>
+<td><code>000C304C</code></td>
+</tr>
+<tr>
+<td>Heavy snow</td>
+<td><code>000C304D</code></td>
+</tr>
+<tr>
+<td>Sandstorm</td>
+<td><code>000E8325</code></td>
+</tr>
+<tr>
+<td>Heavy sandstorm</td>
+<td><code>000C304B</code></td>
+</tr>
+<tr>
+<td>Clear - frozen climate</td>
+<td><code>001411C3</code></td>
+</tr>
+<tr>
+<td>Partly cloudy - frozen climate</td>
+<td><code>001411BF</code></td>
+</tr>
+<tr>
+<td>Overcast - frozen climate</td>
+<td><code>0028A877</code></td>
+</tr>
+<tr>
+<td>Burning Haze</td>
+<td><code>000405FB</code></td>
+</tr>
+<tr>
+<td>Sandstorm (alternate)</td>
+<td><code>000C304A</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="section-21">Appendix C — Travel and crew catalogs</h2>
+<h3>Destinations</h3>
+<table>
+<thead>
+<tr>
+<th>Destination</th>
+<th>Cell EditorID</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>New Atlantis - Viewport</td>
+<td><code>NAViewport</code></td>
+</tr>
+<tr>
+<td>New Atlantis - Lodge</td>
+<td><code>CityNewAtlantisLodgeInt</code></td>
+</tr>
+<tr>
+<td>New Atlantis - The Well</td>
+<td><code>CityNewAtlantisWell</code></td>
+</tr>
+<tr>
+<td>Akila City - Coe Plaza</td>
+<td><code>CityAkilaCityCoePlaza01</code></td>
+</tr>
+<tr>
+<td>Akila City - Midtown Minerals</td>
+<td><code>CityAkilaCityMidtownMinerals</code></td>
+</tr>
+<tr>
+<td>Akila City - Trade Authority</td>
+<td><code>CityAkilaCityTradeAuthority</code></td>
+</tr>
+<tr>
+<td>Neon - Core</td>
+<td><code>CityNeonCore</code></td>
+</tr>
+<tr>
+<td>Cydonia - Central Hub</td>
+<td><code>CityCydoniaMainLevel</code></td>
+</tr>
+<tr>
+<td>Paradiso - Hotel</td>
+<td><code>SM008ParadisoHotel</code></td>
+</tr>
+<tr>
+<td>HopeTown</td>
+<td><code>SettleHopeTown01</code></td>
+</tr>
+<tr>
+<td>Gagarin Landing</td>
+<td><code>GagarinExt01</code></td>
+</tr>
+<tr>
+<td>The Den - Interior</td>
+<td><code>StationTheDen</code></td>
+</tr>
+<tr>
+<td>The Key - Interior</td>
+<td><code>StationTheKeyInterior</code></td>
+</tr>
+<tr>
+<td>Red Mile</td>
+<td><code>SettleRedMile01</code></td>
+</tr>
+<tr>
+<td>New Atlantis - Spaceport</td>
+<td><code>NewAtlantisSpaceport</code></td>
+</tr>
+<tr>
+<td>New Atlantis - Commercial District</td>
+<td><code>NACommercialDistrict</code></td>
+</tr>
+<tr>
+<td>New Atlantis - Residential District</td>
+<td><code>NAResidentialStart</code></td>
+</tr>
+<tr>
+<td>New Atlantis - MAST Transit</td>
+<td><code>NAMastStation01</code></td>
+</tr>
+<tr>
+<td>New Atlantis - Centaurian Arsenal</td>
+<td><code>CityNewAtlantisStoreCentaurianArsenal</code></td>
+</tr>
+<tr>
+<td>New Atlantis - CJ's</td>
+<td><code>CityNewAtlantisStoreCJs</code></td>
+</tr>
+<tr>
+<td>New Atlantis - Outland</td>
+<td><code>CityNewAtlantisStoreOutland</code></td>
+</tr>
+<tr>
+<td>New Atlantis - UC Distribution</td>
+<td><code>CityNewAtlantisStoreUCDistribution</code></td>
+</tr>
+<tr>
+<td>New Atlantis - EIT Clothiers</td>
+<td><code>CityNewAtlantisStoreEITClothiers</code></td>
+</tr>
+<tr>
+<td>New Atlantis - UC Security Office</td>
+<td><code>CityNewAtlantisUCSecurityOffice</code></td>
+</tr>
+<tr>
+<td>New Atlantis - Freestar Embassy</td>
+<td><code>CityNewAtlantisFreestarEmbassy</code></td>
+</tr>
+<tr>
+<td>Akila City - Spaceport</td>
+<td><code>CityAkilaSpaceport01</code></td>
+</tr>
+<tr>
+<td>Akila City - Laredo Firearms</td>
+<td><code>CityAkilaCityLaredoFirearms</code></td>
+</tr>
+<tr>
+<td>Akila City - The Rock</td>
+<td><code>CityAkilaCityTheRock</code></td>
+</tr>
+<tr>
+<td>Akila City - Enhance!</td>
+<td><code>CityAkilaCityEnhance</code></td>
+</tr>
+<tr>
+<td>Akila City - TerraBrew</td>
+<td><code>CityAkilaCityTerrabrew</code></td>
+</tr>
+<tr>
+<td>Akila City - Stoneroot Inn</td>
+<td><code>CityAkilaCityStonerootInn</code></td>
+</tr>
+<tr>
+<td>Akila City - GalBank</td>
+<td><code>CityAkilaCityGalBank</code></td>
+</tr>
+<tr>
+<td>Akila City - Core Residence</td>
+<td><code>CityAkilaCityPlayerHouseNice</code></td>
+</tr>
+<tr>
+<td>Akila City - Stretch Apartment</td>
+<td><code>CityAkilaCityPlayerHousePoor</code></td>
+</tr>
+<tr>
+<td>Neon - Spaceport</td>
+<td><code>NeonSpaceport</code></td>
+</tr>
+<tr>
+<td>Neon - Sieghart's Outfitters</td>
+<td><code>CityNeonSieghartsOutfitters</code></td>
+</tr>
+<tr>
+<td>Neon - Stroud-Eklund Showroom</td>
+<td><code>CityNeonStroudEklund</code></td>
+</tr>
+<tr>
+<td>Neon - Emporium</td>
+<td><code>CityNeonEmporium</code></td>
+</tr>
+<tr>
+<td>Neon - Astral Lounge</td>
+<td><code>CityNeonTradeTowerAstralLounge</code></td>
+</tr>
+<tr>
+<td>Neon - Kore Kinetics</td>
+<td><code>CityNeonTradeTowerKoreKinetics</code></td>
+</tr>
+<tr>
+<td>Neon - Enhance!</td>
+<td><code>CityNeonEnhance</code></td>
+</tr>
+<tr>
+<td>Neon - Reliant Medical</td>
+<td><code>CityNeonReliantMedical</code></td>
+</tr>
+<tr>
+<td>Neon - Volii Hotel</td>
+<td><code>CityNeonVoliiHotel</code></td>
+</tr>
+<tr>
+<td>Neon - Taiyo Astroneering</td>
+<td><code>SettleTaiyoStore</code></td>
+</tr>
+<tr>
+<td>Neon - Ryujin HQ</td>
+<td><code>LC044RyujinIndustriesHQ</code></td>
+</tr>
+<tr>
+<td>Neon - Sky Suite</td>
+<td><code>CityNeonTradeTowerPlayerHousing</code></td>
+</tr>
+<tr>
+<td>Cydonia - Spaceport</td>
+<td><code>CydoniaSpaceport01</code></td>
+</tr>
+<tr>
+<td>Cydonia - Residential</td>
+<td><code>CityCydoniaMainLevel02</code></td>
+</tr>
+<tr>
+<td>Cydonia - Exterior</td>
+<td><code>CydoniaExt01</code></td>
+</tr>
+<tr>
+<td>Paradiso - Exterior</td>
+<td><code>SettleParadiso</code></td>
+</tr>
+<tr>
+<td>HopeTown - HopeTech</td>
+<td><code>SettleHopeTech</code></td>
+</tr>
+<tr>
+<td>New Homestead</td>
+<td><code>SettleNewHomestead01</code></td>
+</tr>
+<tr>
+<td>Eleos Retreat</td>
+<td><code>SettleEleosRetreat</code></td>
+</tr>
+<tr>
+<td>The Eye - Interior</td>
+<td><code>ssTheEyeInt</code></td>
+</tr>
+<tr>
+<td>Deimos Staryard</td>
+<td><code>ssSettleDeimosStaryard</code></td>
+</tr>
+<tr>
+<td>Stroud-Eklund Staryard</td>
+<td><code>ssSettleStroudEklundStaryard</code></td>
+</tr>
+<tr>
+<td>The Clinic - Interior</td>
+<td><code>StationTheClinic01</code></td>
+</tr>
+<tr>
+<td>Dazra - Landing Pad (Shattered Space required)</td>
+<td><code>DazraCityLandingPad01</code></td>
+</tr>
+<tr>
+<td>Dazra - The Keep (Shattered Space required)</td>
+<td><code>SFBGS001DazraTheKeep</code></td>
+</tr>
+</tbody>
+</table>
+<h3>Named crew</h3>
+<table>
+<thead>
+<tr>
+<th>Crew member</th>
+<th>Placed reference ID</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Amelia Earhart</td>
+<td><code>00299F66</code></td>
+</tr>
+<tr>
+<td>Betty Howser</td>
+<td><code>0020DC69</code></td>
+</tr>
+<tr>
+<td>Erick Von Price</td>
+<td><code>0022198C</code></td>
+</tr>
+<tr>
+<td>Gideon Aker</td>
+<td><code>00015064</code></td>
+</tr>
+<tr>
+<td>Hadrian Sanon</td>
+<td><code>002B17C4</code></td>
+</tr>
+<tr>
+<td>Heller</td>
+<td><code>0000563C</code></td>
+</tr>
+<tr>
+<td>Marika Boros</td>
+<td><code>00015062</code></td>
+</tr>
+<tr>
+<td>Rafael Aguerro</td>
+<td><code>000C4632</code></td>
+</tr>
+<tr>
+<td>Simeon Bankowski</td>
+<td><code>00015063</code></td>
+</tr>
+<tr>
+<td>Supervisor Lin</td>
+<td><code>00005639</code></td>
+</tr>
+<tr>
+<td>Vasco</td>
+<td><code>000057BE</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="section-22">Appendix D — Skill catalog</h2>
+<table>
+<thead>
+<tr>
+<th>Skill</th>
+<th>Perk FormID</th>
+<th>Category</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Boxing</td>
+<td><code>002C59DF</code></td>
+<td>Physical</td>
+</tr>
+<tr>
+<td>Fitness</td>
+<td><code>002CE2DD</code></td>
+<td>Physical</td>
+</tr>
+<tr>
+<td>Stealth</td>
+<td><code>002CFCB2</code></td>
+<td>Physical</td>
+</tr>
+<tr>
+<td>Weight Lifting</td>
+<td><code>002C59D9</code></td>
+<td>Physical</td>
+</tr>
+<tr>
+<td>Wellness</td>
+<td><code>002CE2E1</code></td>
+<td>Physical</td>
+</tr>
+<tr>
+<td>Energy Weapon Dissipation</td>
+<td><code>002C59E2</code></td>
+<td>Physical</td>
+</tr>
+<tr>
+<td>Environmental Conditioning</td>
+<td><code>0028AE17</code></td>
+<td>Physical</td>
+</tr>
+<tr>
+<td>Gymnastics</td>
+<td><code>0028AE29</code></td>
+<td>Physical</td>
+</tr>
+<tr>
+<td>Nutrition</td>
+<td><code>002CFCAD</code></td>
+<td>Physical</td>
+</tr>
+<tr>
+<td>Pain Tolerance</td>
+<td><code>002CFCAE</code></td>
+<td>Physical</td>
+</tr>
+<tr>
+<td>Cellular Regeneration</td>
+<td><code>0028AE14</code></td>
+<td>Physical</td>
+</tr>
+<tr>
+<td>Decontamination</td>
+<td><code>002CE2A0</code></td>
+<td>Physical</td>
+</tr>
+<tr>
+<td>Martial Arts</td>
+<td><code>002C5554</code></td>
+<td>Physical</td>
+</tr>
+<tr>
+<td>Concealment</td>
+<td><code>002C555E</code></td>
+<td>Physical</td>
+</tr>
+<tr>
+<td>Neurostrikes</td>
+<td><code>002C53B4</code></td>
+<td>Physical</td>
+</tr>
+<tr>
+<td>Rejuvenation</td>
+<td><code>0028AE13</code></td>
+<td>Physical</td>
+</tr>
+<tr>
+<td>Commerce</td>
+<td><code>002C5A8E</code></td>
+<td>Social</td>
+</tr>
+<tr>
+<td>Gastronomy</td>
+<td><code>002C5A94</code></td>
+<td>Social</td>
+</tr>
+<tr>
+<td>Persuasion</td>
+<td><code>0022EC82</code></td>
+<td>Social</td>
+</tr>
+<tr>
+<td>Scavenging</td>
+<td><code>0028B853</code></td>
+<td>Social</td>
+</tr>
+<tr>
+<td>Theft</td>
+<td><code>002C555B</code></td>
+<td>Social</td>
+</tr>
+<tr>
+<td>Deception</td>
+<td><code>002CFCAF</code></td>
+<td>Social</td>
+</tr>
+<tr>
+<td>Diplomacy</td>
+<td><code>002C59E1</code></td>
+<td>Social</td>
+</tr>
+<tr>
+<td>Intimidation</td>
+<td><code>002C59DE</code></td>
+<td>Social</td>
+</tr>
+<tr>
+<td>Isolation</td>
+<td><code>002C53AE</code></td>
+<td>Social</td>
+</tr>
+<tr>
+<td>Negotiation</td>
+<td><code>002C555F</code></td>
+<td>Social</td>
+</tr>
+<tr>
+<td>Instigation</td>
+<td><code>002C555D</code></td>
+<td>Social</td>
+</tr>
+<tr>
+<td>Leadership</td>
+<td><code>002C890D</code></td>
+<td>Social</td>
+</tr>
+<tr>
+<td>Outpost Management</td>
+<td><code>0023826F</code></td>
+<td>Social</td>
+</tr>
+<tr>
+<td>Manipulation</td>
+<td><code>002C5555</code></td>
+<td>Social</td>
+</tr>
+<tr>
+<td>Ship Command</td>
+<td><code>002C53B3</code></td>
+<td>Social</td>
+</tr>
+<tr>
+<td>Xenosociology</td>
+<td><code>002C53B0</code></td>
+<td>Social</td>
+</tr>
+<tr>
+<td>Ballistics</td>
+<td><code>002CFCAB</code></td>
+<td>Combat</td>
+</tr>
+<tr>
+<td>Dueling</td>
+<td><code>002CFCB0</code></td>
+<td>Combat</td>
+</tr>
+<tr>
+<td>Lasers</td>
+<td><code>002C59DD</code></td>
+<td>Combat</td>
+</tr>
+<tr>
+<td>Pistol Certification</td>
+<td><code>002080FF</code></td>
+<td>Combat</td>
+</tr>
+<tr>
+<td>Shotgun Certification</td>
+<td><code>0027DF97</code></td>
+<td>Combat</td>
+</tr>
+<tr>
+<td>Demolitions</td>
+<td><code>002C5556</code></td>
+<td>Combat</td>
+</tr>
+<tr>
+<td>Heavy Weapons Certification</td>
+<td><code>00147E38</code></td>
+<td>Combat</td>
+</tr>
+<tr>
+<td>Incapacitation</td>
+<td><code>0027DF96</code></td>
+<td>Combat</td>
+</tr>
+<tr>
+<td>Particle Beams</td>
+<td><code>0027BAFD</code></td>
+<td>Combat</td>
+</tr>
+<tr>
+<td>Rifle Certification</td>
+<td><code>002CE2E0</code></td>
+<td>Combat</td>
+</tr>
+<tr>
+<td>Marksmanship</td>
+<td><code>002C890B</code></td>
+<td>Combat</td>
+</tr>
+<tr>
+<td>Rapid Reloading</td>
+<td><code>002C555A</code></td>
+<td>Combat</td>
+</tr>
+<tr>
+<td>Sniper Certification</td>
+<td><code>002C53B1</code></td>
+<td>Combat</td>
+</tr>
+<tr>
+<td>Targeting</td>
+<td><code>002C59DA</code></td>
+<td>Combat</td>
+</tr>
+<tr>
+<td>Armor Penetration</td>
+<td><code>0027DF94</code></td>
+<td>Combat</td>
+</tr>
+<tr>
+<td>Crippling</td>
+<td><code>0027CBBA</code></td>
+<td>Combat</td>
+</tr>
+<tr>
+<td>Sharpshooting</td>
+<td><code>002C53AF</code></td>
+<td>Combat</td>
+</tr>
+<tr>
+<td>Astrodynamics</td>
+<td><code>002C5560</code></td>
+<td>Science</td>
+</tr>
+<tr>
+<td>Geology</td>
+<td><code>002CE29F</code></td>
+<td>Science</td>
+</tr>
+<tr>
+<td>Medicine</td>
+<td><code>002CE2DF</code></td>
+<td>Science</td>
+</tr>
+<tr>
+<td>Research Methods</td>
+<td><code>002C555C</code></td>
+<td>Science</td>
+</tr>
+<tr>
+<td>Surveying</td>
+<td><code>0027CBC1</code></td>
+<td>Science</td>
+</tr>
+<tr>
+<td>Botany</td>
+<td><code>002C5557</code></td>
+<td>Science</td>
+</tr>
+<tr>
+<td>Scanning</td>
+<td><code>002CFCB1</code></td>
+<td>Science</td>
+</tr>
+<tr>
+<td>Spacesuit Design</td>
+<td><code>0027CBC3</code></td>
+<td>Science</td>
+</tr>
+<tr>
+<td>Weapon Engineering</td>
+<td><code>002C890C</code></td>
+<td>Science</td>
+</tr>
+<tr>
+<td>Zoology</td>
+<td><code>002C5552</code></td>
+<td>Science</td>
+</tr>
+<tr>
+<td>Astrophysics</td>
+<td><code>0027CBBB</code></td>
+<td>Science</td>
+</tr>
+<tr>
+<td>Chemistry</td>
+<td><code>002CE2C0</code></td>
+<td>Science</td>
+</tr>
+<tr>
+<td>Outpost Engineering</td>
+<td><code>002C59E0</code></td>
+<td>Science</td>
+</tr>
+<tr>
+<td>Aneutronic Fusion</td>
+<td><code>002C2C5A</code></td>
+<td>Science</td>
+</tr>
+<tr>
+<td>Planetary Habitation</td>
+<td><code>0027CBC2</code></td>
+<td>Science</td>
+</tr>
+<tr>
+<td>Special Projects</td>
+<td><code>0004CE2D</code></td>
+<td>Science</td>
+</tr>
+<tr>
+<td>Ballistic Weapon Systems</td>
+<td><code>002CE2C2</code></td>
+<td>Tech</td>
+</tr>
+<tr>
+<td>Boost Pack Training</td>
+<td><code>00146C2C</code></td>
+<td>Tech</td>
+</tr>
+<tr>
+<td>Piloting</td>
+<td><code>002CFCAC</code></td>
+<td>Tech</td>
+</tr>
+<tr>
+<td>Security</td>
+<td><code>002CE2E2</code></td>
+<td>Tech</td>
+</tr>
+<tr>
+<td>Targeting Control Systems</td>
+<td><code>002C5559</code></td>
+<td>Tech</td>
+</tr>
+<tr>
+<td>Energy Weapon Systems</td>
+<td><code>002C59DB</code></td>
+<td>Tech</td>
+</tr>
+<tr>
+<td>Engine Systems</td>
+<td><code>002CE2DE</code></td>
+<td>Tech</td>
+</tr>
+<tr>
+<td>Payloads</td>
+<td><code>00143B6B</code></td>
+<td>Tech</td>
+</tr>
+<tr>
+<td>Shield Systems</td>
+<td><code>002C2C59</code></td>
+<td>Tech</td>
+</tr>
+<tr>
+<td>Missile Weapon Systems</td>
+<td><code>002C5558</code></td>
+<td>Tech</td>
+</tr>
+<tr>
+<td>Particle Beam Weapon Systems</td>
+<td><code>002C2C5B</code></td>
+<td>Tech</td>
+</tr>
+<tr>
+<td>Robotics</td>
+<td><code>002C5553</code></td>
+<td>Tech</td>
+</tr>
+<tr>
+<td>Starship Design</td>
+<td><code>002C59DC</code></td>
+<td>Tech</td>
+</tr>
+<tr>
+<td>Starship Engineering</td>
+<td><code>002AC953</code></td>
+<td>Tech</td>
+</tr>
+<tr>
+<td>Automated Weapon Systems</td>
+<td><code>0027B9ED</code></td>
+<td>Tech</td>
+</tr>
+<tr>
+<td>Boost Assault Training</td>
+<td><code>0008C3EE</code></td>
+<td>Tech</td>
+</tr>
+<tr>
+<td>EM Weapon Systems</td>
+<td><code>002C53B2</code></td>
+<td>Tech</td>
+</tr>
+</tbody>
+</table>
+<h2 id="section-23">Appendix E — Starborn power catalog</h2>
+<table>
+<thead>
+<tr>
+<th>Power</th>
+<th>Spell FormID</th>
+<th>Perk FormID</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Alien Reanimation</td>
+<td><code>002C538F</code></td>
+<td><code>0025E19D</code></td>
+</tr>
+<tr>
+<td>Anti-Gravity Field</td>
+<td><code>002BACBA</code></td>
+<td><code>0025E19C</code></td>
+</tr>
+<tr>
+<td>Create Vacuum</td>
+<td><code>002C5390</code></td>
+<td><code>0025E19B</code></td>
+</tr>
+<tr>
+<td>Creator's Peace</td>
+<td><code>002C538D</code></td>
+<td><code>0025E19A</code></td>
+</tr>
+<tr>
+<td>Earthbound</td>
+<td><code>002BACB5</code></td>
+<td><code>0025E199</code></td>
+</tr>
+<tr>
+<td>Elemental Pull</td>
+<td><code>002C5391</code></td>
+<td><code>0025E198</code></td>
+</tr>
+<tr>
+<td>Eternal Harvest</td>
+<td><code>002BACB4</code></td>
+<td><code>0025E197</code></td>
+</tr>
+<tr>
+<td>Grav Dash</td>
+<td><code>002C538C</code></td>
+<td><code>0025E196</code></td>
+</tr>
+<tr>
+<td>Gravity Wave</td>
+<td><code>002BACB7</code></td>
+<td><code>0025E195</code></td>
+</tr>
+<tr>
+<td>Gravity Well</td>
+<td><code>002C5A62</code></td>
+<td><code>0025E193</code></td>
+</tr>
+<tr>
+<td>Inner Demon</td>
+<td><code>002C5399</code></td>
+<td><code>0025E192</code></td>
+</tr>
+<tr>
+<td>Life Forced</td>
+<td><code>002C538B</code></td>
+<td><code>0025E191</code></td>
+</tr>
+<tr>
+<td>Moon Form</td>
+<td><code>002C5A4E</code></td>
+<td><code>0025E190</code></td>
+</tr>
+<tr>
+<td>Parallel Self</td>
+<td><code>002C5A67</code></td>
+<td><code>0025E18E</code></td>
+</tr>
+<tr>
+<td>Particle Beam</td>
+<td><code>002C5A66</code></td>
+<td><code>0025E18D</code></td>
+</tr>
+<tr>
+<td>Personal Atmosphere</td>
+<td><code>002C5389</code></td>
+<td><code>0025E18C</code></td>
+</tr>
+<tr>
+<td>Phased Time</td>
+<td><code>002C5A63</code></td>
+<td><code>0025E18B</code></td>
+</tr>
+<tr>
+<td>Precognition</td>
+<td><code>002C538A</code></td>
+<td><code>0025E18F</code></td>
+</tr>
+<tr>
+<td>Reactive Shield</td>
+<td><code>002BACB6</code></td>
+<td><code>0025E19E</code></td>
+</tr>
+<tr>
+<td>Sense Star Stuff</td>
+<td><code>002C5A54</code></td>
+<td><code>0025E18A</code></td>
+</tr>
+<tr>
+<td>Solar Flare</td>
+<td><code>002C5A59</code></td>
+<td><code>0025E189</code></td>
+</tr>
+<tr>
+<td>Sunless Space</td>
+<td><code>002C5388</code></td>
+<td><code>0025E188</code></td>
+</tr>
+<tr>
+<td>Supernova</td>
+<td><code>002C5387</code></td>
+<td><code>0025E187</code></td>
+</tr>
+<tr>
+<td>Void Form</td>
+<td><code>002C5A53</code></td>
+<td><code>0025E186</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="section-24">Appendix F — Research catalog</h2>
+<table>
+<thead>
+<tr>
+<th>Project</th>
+<th>FormID</th>
+<th>Category</th>
+<th>Branch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Performance Enhancement 1</td>
+<td><code>00389EEF</code></td>
+<td>Pharmacology</td>
+<td>Performance Enhancement</td>
+</tr>
+<tr>
+<td>Performance Enhancement 2</td>
+<td><code>00389EF0</code></td>
+<td>Pharmacology</td>
+<td>Performance Enhancement</td>
+</tr>
+<tr>
+<td>Performance Enhancement 3</td>
+<td><code>00389EF1</code></td>
+<td>Pharmacology</td>
+<td>Performance Enhancement</td>
+</tr>
+<tr>
+<td>Performance Enhancement 4</td>
+<td><code>00389EF2</code></td>
+<td>Pharmacology</td>
+<td>Performance Enhancement</td>
+</tr>
+<tr>
+<td>Medical Treatment 1</td>
+<td><code>00389EEA</code></td>
+<td>Pharmacology</td>
+<td>Medical Treatment</td>
+</tr>
+<tr>
+<td>Medical Treatment 2</td>
+<td><code>00389EEB</code></td>
+<td>Pharmacology</td>
+<td>Medical Treatment</td>
+</tr>
+<tr>
+<td>Medical Treatment 3</td>
+<td><code>00389EEC</code></td>
+<td>Pharmacology</td>
+<td>Medical Treatment</td>
+</tr>
+<tr>
+<td>Medical Treatment 4</td>
+<td><code>00389EED</code></td>
+<td>Pharmacology</td>
+<td>Medical Treatment</td>
+</tr>
+<tr>
+<td>Innovative Synthesis 1</td>
+<td><code>00389EF4</code></td>
+<td>Pharmacology</td>
+<td>Innovative Synthesis</td>
+</tr>
+<tr>
+<td>Innovative Synthesis 2</td>
+<td><code>00389EF5</code></td>
+<td>Pharmacology</td>
+<td>Innovative Synthesis</td>
+</tr>
+<tr>
+<td>Innovative Synthesis 3</td>
+<td><code>00389EF6</code></td>
+<td>Pharmacology</td>
+<td>Innovative Synthesis</td>
+</tr>
+<tr>
+<td>Old Earth Cuisine 1</td>
+<td><code>00389F01</code></td>
+<td>Food &amp; Drink</td>
+<td>Old Earth Cuisine</td>
+</tr>
+<tr>
+<td>Old Earth Cuisine 2</td>
+<td><code>00389F02</code></td>
+<td>Food &amp; Drink</td>
+<td>Old Earth Cuisine</td>
+</tr>
+<tr>
+<td>Old Earth Cuisine 3</td>
+<td><code>00389F03</code></td>
+<td>Food &amp; Drink</td>
+<td>Old Earth Cuisine</td>
+</tr>
+<tr>
+<td>Old Earth Cuisine 4</td>
+<td><code>00389F04</code></td>
+<td>Food &amp; Drink</td>
+<td>Old Earth Cuisine</td>
+</tr>
+<tr>
+<td>Exotic Recipes 1</td>
+<td><code>00389F05</code></td>
+<td>Food &amp; Drink</td>
+<td>Exotic Recipes</td>
+</tr>
+<tr>
+<td>Exotic Recipes 2</td>
+<td><code>00389F06</code></td>
+<td>Food &amp; Drink</td>
+<td>Exotic Recipes</td>
+</tr>
+<tr>
+<td>Exotic Recipes 3</td>
+<td><code>00389F07</code></td>
+<td>Food &amp; Drink</td>
+<td>Exotic Recipes</td>
+</tr>
+<tr>
+<td>Exotic Recipes 4</td>
+<td><code>00389F08</code></td>
+<td>Food &amp; Drink</td>
+<td>Exotic Recipes</td>
+</tr>
+<tr>
+<td>Beverage Development 1</td>
+<td><code>00389EFD</code></td>
+<td>Food &amp; Drink</td>
+<td>Beverage Development</td>
+</tr>
+<tr>
+<td>Beverage Development 2</td>
+<td><code>00389EFE</code></td>
+<td>Food &amp; Drink</td>
+<td>Beverage Development</td>
+</tr>
+<tr>
+<td>Beverage Development 3</td>
+<td><code>00389EFF</code></td>
+<td>Food &amp; Drink</td>
+<td>Beverage Development</td>
+</tr>
+<tr>
+<td>Beverage Development 4</td>
+<td><code>00389F00</code></td>
+<td>Food &amp; Drink</td>
+<td>Beverage Development</td>
+</tr>
+<tr>
+<td>Mixology 1</td>
+<td><code>00389EF9</code></td>
+<td>Food &amp; Drink</td>
+<td>Mixology</td>
+</tr>
+<tr>
+<td>Mixology 2</td>
+<td><code>00389EFA</code></td>
+<td>Food &amp; Drink</td>
+<td>Mixology</td>
+</tr>
+<tr>
+<td>Mixology 3</td>
+<td><code>00389EFB</code></td>
+<td>Food &amp; Drink</td>
+<td>Mixology</td>
+</tr>
+<tr>
+<td>Mixology 4</td>
+<td><code>00389EFC</code></td>
+<td>Food &amp; Drink</td>
+<td>Mixology</td>
+</tr>
+<tr>
+<td>Manufacturing 1</td>
+<td><code>00389F11</code></td>
+<td>Outpost Development</td>
+<td>Manufacturing</td>
+</tr>
+<tr>
+<td>Manufacturing 2</td>
+<td><code>00389F12</code></td>
+<td>Outpost Development</td>
+<td>Manufacturing</td>
+</tr>
+<tr>
+<td>Manufacturing 3</td>
+<td><code>00389F13</code></td>
+<td>Outpost Development</td>
+<td>Manufacturing</td>
+</tr>
+<tr>
+<td>Resource Extraction 1</td>
+<td><code>00389F0B</code></td>
+<td>Outpost Development</td>
+<td>Resource Extraction</td>
+</tr>
+<tr>
+<td>Resource Extraction 2</td>
+<td><code>00389F0C</code></td>
+<td>Outpost Development</td>
+<td>Resource Extraction</td>
+</tr>
+<tr>
+<td>Decoration 1</td>
+<td><code>00100B8B</code></td>
+<td>Outpost Development</td>
+<td>Decoration</td>
+</tr>
+<tr>
+<td>Decoration 2</td>
+<td><code>00100B8A</code></td>
+<td>Outpost Development</td>
+<td>Decoration</td>
+</tr>
+<tr>
+<td>Decoration 3</td>
+<td><code>00100B8C</code></td>
+<td>Outpost Development</td>
+<td>Decoration</td>
+</tr>
+<tr>
+<td>Horticulture 1</td>
+<td><code>00389F09</code></td>
+<td>Outpost Development</td>
+<td>Horticulture</td>
+</tr>
+<tr>
+<td>Horticulture 2</td>
+<td><code>00389F0A</code></td>
+<td>Outpost Development</td>
+<td>Horticulture</td>
+</tr>
+<tr>
+<td>Domestication 1</td>
+<td><code>003E3D4D</code></td>
+<td>Outpost Development</td>
+<td>Domestication</td>
+</tr>
+<tr>
+<td>Domestication 2</td>
+<td><code>003E3D4E</code></td>
+<td>Outpost Development</td>
+<td>Domestication</td>
+</tr>
+<tr>
+<td>Power Generation 1</td>
+<td><code>00389F14</code></td>
+<td>Outpost Development</td>
+<td>Power Generation</td>
+</tr>
+<tr>
+<td>Power Generation 2</td>
+<td><code>00389F15</code></td>
+<td>Outpost Development</td>
+<td>Power Generation</td>
+</tr>
+<tr>
+<td>Power Generation 3</td>
+<td><code>00389F16</code></td>
+<td>Outpost Development</td>
+<td>Power Generation</td>
+</tr>
+<tr>
+<td>Power Generation 4</td>
+<td><code>00389F17</code></td>
+<td>Outpost Development</td>
+<td>Power Generation</td>
+</tr>
+<tr>
+<td>Robots 1</td>
+<td><code>00389F0F</code></td>
+<td>Outpost Development</td>
+<td>Robots</td>
+</tr>
+<tr>
+<td>Robots 2</td>
+<td><code>00389F10</code></td>
+<td>Outpost Development</td>
+<td>Robots</td>
+</tr>
+<tr>
+<td>Outpost Defense 1</td>
+<td><code>00389F0D</code></td>
+<td>Outpost Development</td>
+<td>Outpost Defense</td>
+</tr>
+<tr>
+<td>Outpost Defense 2</td>
+<td><code>00389F0E</code></td>
+<td>Outpost Development</td>
+<td>Outpost Defense</td>
+</tr>
+<tr>
+<td>Helmet Mods 1</td>
+<td><code>00178D1B</code></td>
+<td>Equipment</td>
+<td>Helmet Mods</td>
+</tr>
+<tr>
+<td>Helmet Mods 2</td>
+<td><code>00178D1C</code></td>
+<td>Equipment</td>
+<td>Helmet Mods</td>
+</tr>
+<tr>
+<td>Helmet Mods 3</td>
+<td><code>00178D1D</code></td>
+<td>Equipment</td>
+<td>Helmet Mods</td>
+</tr>
+<tr>
+<td>Spacesuit Mods 1</td>
+<td><code>001520B9</code></td>
+<td>Equipment</td>
+<td>Spacesuit Mods</td>
+</tr>
+<tr>
+<td>Spacesuit Mods 2</td>
+<td><code>00178D03</code></td>
+<td>Equipment</td>
+<td>Spacesuit Mods</td>
+</tr>
+<tr>
+<td>Spacesuit Mods 3</td>
+<td><code>00178D1A</code></td>
+<td>Equipment</td>
+<td>Spacesuit Mods</td>
+</tr>
+<tr>
+<td>Pack Mods 1</td>
+<td><code>000C11A5</code></td>
+<td>Equipment</td>
+<td>Pack Mods</td>
+</tr>
+<tr>
+<td>Pack Mods 2</td>
+<td><code>000C11A6</code></td>
+<td>Equipment</td>
+<td>Pack Mods</td>
+</tr>
+<tr>
+<td>Pack Mods 3</td>
+<td><code>000C11A7</code></td>
+<td>Equipment</td>
+<td>Pack Mods</td>
+</tr>
+<tr>
+<td>Barrel Mods 1</td>
+<td><code>00389F18</code></td>
+<td>Weaponry</td>
+<td>Barrel Mods</td>
+</tr>
+<tr>
+<td>Barrel Mods 2</td>
+<td><code>00389F19</code></td>
+<td>Weaponry</td>
+<td>Barrel Mods</td>
+</tr>
+<tr>
+<td>Grip and Stock Mods 1</td>
+<td><code>00389F22</code></td>
+<td>Weaponry</td>
+<td>Grip and Stock Mods</td>
+</tr>
+<tr>
+<td>Grip and Stock Mods 2</td>
+<td><code>00389F23</code></td>
+<td>Weaponry</td>
+<td>Grip and Stock Mods</td>
+</tr>
+<tr>
+<td>Grip and Stock Mods 3</td>
+<td><code>00389F24</code></td>
+<td>Weaponry</td>
+<td>Grip and Stock Mods</td>
+</tr>
+<tr>
+<td>Optic and Laser Mods 1</td>
+<td><code>00389F1C</code></td>
+<td>Weaponry</td>
+<td>Optic and Laser Mods</td>
+</tr>
+<tr>
+<td>Optic and Laser Mods 2</td>
+<td><code>00389F1D</code></td>
+<td>Weaponry</td>
+<td>Optic and Laser Mods</td>
+</tr>
+<tr>
+<td>Optic and Laser Mods 3</td>
+<td><code>00389F1E</code></td>
+<td>Weaponry</td>
+<td>Optic and Laser Mods</td>
+</tr>
+<tr>
+<td>Muzzle Mods 1</td>
+<td><code>00389F27</code></td>
+<td>Weaponry</td>
+<td>Muzzle Mods</td>
+</tr>
+<tr>
+<td>Muzzle Mods 2</td>
+<td><code>00389F28</code></td>
+<td>Weaponry</td>
+<td>Muzzle Mods</td>
+</tr>
+<tr>
+<td>Muzzle Mods 3</td>
+<td><code>00389F29</code></td>
+<td>Weaponry</td>
+<td>Muzzle Mods</td>
+</tr>
+<tr>
+<td>Magazine and Battery Mods 1</td>
+<td><code>00389F1A</code></td>
+<td>Weaponry</td>
+<td>Magazine and Battery Mods</td>
+</tr>
+<tr>
+<td>Magazine and Battery Mods 2</td>
+<td><code>00389F1B</code></td>
+<td>Weaponry</td>
+<td>Magazine and Battery Mods</td>
+</tr>
+<tr>
+<td>Magazine and Battery Mods 3</td>
+<td><code>00380C4D</code></td>
+<td>Weaponry</td>
+<td>Magazine and Battery Mods</td>
+</tr>
+<tr>
+<td>Internal Mods 1</td>
+<td><code>00389F1F</code></td>
+<td>Weaponry</td>
+<td>Internal Mods</td>
+</tr>
+<tr>
+<td>Internal Mods 2</td>
+<td><code>00389F20</code></td>
+<td>Weaponry</td>
+<td>Internal Mods</td>
+</tr>
+<tr>
+<td>Internal Mods 3</td>
+<td><code>00389F21</code></td>
+<td>Weaponry</td>
+<td>Internal Mods</td>
+</tr>
+<tr>
+<td>Receiver Mods 1</td>
+<td><code>00389F25</code></td>
+<td>Weaponry</td>
+<td>Receiver Mods</td>
+</tr>
+<tr>
+<td>Receiver Mods 2</td>
+<td><code>00389F26</code></td>
+<td>Weaponry</td>
+<td>Receiver Mods</td>
+</tr>
+<tr>
+<td>Blade Mods 1</td>
+<td><code>002FB457</code></td>
+<td>Weaponry</td>
+<td>Blade Mods</td>
+</tr>
+<tr>
+<td>Blade Mods 2</td>
+<td><code>002FB456</code></td>
+<td>Weaponry</td>
+<td>Blade Mods</td>
+</tr>
+<tr>
+<td>Handle Mods 1</td>
+<td><code>002FB459</code></td>
+<td>Weaponry</td>
+<td>Handle Mods</td>
+</tr>
+<tr>
+<td>Handle Mods 2</td>
+<td><code>002FB458</code></td>
+<td>Weaponry</td>
+<td>Handle Mods</td>
+</tr>
+<tr>
+<td>Ammunition 1</td>
+<td><code>002C0D72</code></td>
+<td>Weaponry</td>
+<td>Ammunition</td>
+</tr>
+<tr>
+<td>Ammunition 2</td>
+<td><code>002C0D73</code></td>
+<td>Weaponry</td>
+<td>Ammunition</td>
+</tr>
+<tr>
+<td>Ammunition 3</td>
+<td><code>002C0D75</code></td>
+<td>Weaponry</td>
+<td>Ammunition</td>
+</tr>
+</tbody>
+</table>
+<h2 id="section-25">Appendix G — Starter quest catalog (spoilers)</h2>
+<table>
+<thead>
+<tr>
+<th>Quest</th>
+<th>FormID</th>
+<th>Category</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One Small Step</td>
+<td><code>00003448</code></td>
+<td>Main quests</td>
+</tr>
+<tr>
+<td>The Old Neighborhood</td>
+<td><code>000114CD</code></td>
+<td>Main quests</td>
+</tr>
+<tr>
+<td>The Empty Nest</td>
+<td><code>000114C9</code></td>
+<td>Main quests</td>
+</tr>
+<tr>
+<td>Back to Vectera</td>
+<td><code>0001638D</code></td>
+<td>Main quests</td>
+</tr>
+<tr>
+<td>Into the Unknown</td>
+<td><code>000160A9</code></td>
+<td>Main quests</td>
+</tr>
+<tr>
+<td>All That Money Can Buy</td>
+<td><code>002C1C9B</code></td>
+<td>Main quests</td>
+</tr>
+<tr>
+<td>Starborn</td>
+<td><code>00021BEF</code></td>
+<td>Main quests</td>
+</tr>
+<tr>
+<td>Further Into the Unknown</td>
+<td><code>00017CE8</code></td>
+<td>Main quests</td>
+</tr>
+<tr>
+<td>Short Sighted</td>
+<td><code>001B41D1</code></td>
+<td>Main quests</td>
+</tr>
+<tr>
+<td>No Sudden Moves</td>
+<td><code>00017CE7</code></td>
+<td>Main quests</td>
+</tr>
+<tr>
+<td>High Price to Pay</td>
+<td><code>002C6D74</code></td>
+<td>Main quests</td>
+</tr>
+<tr>
+<td>Missed Beyond Measure</td>
+<td><code>002BACF9</code></td>
+<td>Main quests</td>
+</tr>
+<tr>
+<td>Unity</td>
+<td><code>002583F2</code></td>
+<td>Main quests</td>
+</tr>
+<tr>
+<td>In Their Footsteps</td>
+<td><code>002B1B8E</code></td>
+<td>Main quests</td>
+</tr>
+<tr>
+<td>Unearthed</td>
+<td><code>002A8001</code></td>
+<td>Main quests</td>
+</tr>
+<tr>
+<td>Final Glimpses</td>
+<td><code>00256B02</code></td>
+<td>Main quests</td>
+</tr>
+<tr>
+<td>Entangled</td>
+<td><code>00257DE1</code></td>
+<td>Main quests</td>
+</tr>
+<tr>
+<td>Revelation</td>
+<td><code>0018AE76</code></td>
+<td>Main quests</td>
+</tr>
+<tr>
+<td>One Giant Leap</td>
+<td><code>0024EF9C</code></td>
+<td>Main quests</td>
+</tr>
+<tr>
+<td>Mantis</td>
+<td><code>001CD001</code></td>
+<td>Side and companion quests</td>
+</tr>
+<tr>
+<td>First Contact</td>
+<td><code>00258694</code></td>
+<td>Side and companion quests</td>
+</tr>
+<tr>
+<td>Juno's Gambit</td>
+<td><code>001A03D4</code></td>
+<td>Side and companion quests</td>
+</tr>
+<tr>
+<td>Groundpounder</td>
+<td><code>001F3A36</code></td>
+<td>Side and companion quests</td>
+</tr>
+<tr>
+<td>Operation Starseed</td>
+<td><code>0029A00C</code></td>
+<td>Side and companion quests</td>
+</tr>
+<tr>
+<td>In Memoriam</td>
+<td><code>002C7C11</code></td>
+<td>Side and companion quests</td>
+</tr>
+<tr>
+<td>Divided Loyalties</td>
+<td><code>0021ECD0</code></td>
+<td>Side and companion quests</td>
+</tr>
+<tr>
+<td>Matters of the Hart</td>
+<td><code>00263262</code></td>
+<td>Side and companion quests</td>
+</tr>
+<tr>
+<td>Breach of Contract</td>
+<td><code>000369AB</code></td>
+<td>Side and companion quests</td>
+</tr>
+<tr>
+<td>Overdesigned</td>
+<td><code>00299E79</code></td>
+<td>Side and companion quests</td>
+</tr>
+<tr>
+<td>Alternating Currents</td>
+<td><code>00270716</code></td>
+<td>Side and companion quests</td>
+</tr>
+<tr>
+<td>Tapping the Grid</td>
+<td><code>0027071C</code></td>
+<td>Side and companion quests</td>
+</tr>
+</tbody>
+</table>
+<h2 id="section-26">Legal notice</h2>
+<p>Console Commander for Starfield is an independent third-party utility and is not affiliated with or endorsed by Bethesda Softworks or ZeniMax Media. Starfield is a trademark of its respective owner and is used to identify game compatibility.</p>
+<p>Support: commandfoundrysupport@gmail.com | https://commandfoundrysupport.github.io/console-commander-starfield/</p>
+</article></main><footer>Console Commander for Starfield is an independent third-party utility and is not affiliated with or endorsed by Bethesda Softworks or ZeniMax Media. Starfield is a trademark of its respective owner and is used to identify game compatibility.</footer></body></html>
