@@ -1,0 +1,834 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>User guide | CommandFoundry</title><link rel="stylesheet" href="style.css"></head><body><header><nav aria-label="Main navigation"><strong>CommandFoundry</strong><a href="index.html">Support home</a><a href="user-guide.html">User guide</a><a href="THIRD-PARTY-NOTICES.txt">Licenses</a></nav></header><main><article class="guide"><h1 id="console-commander-for-starfield">Console Commander for
+Starfield</h1>
+<p><strong>User guide | CommandFoundry | Version 1.0.0.2 | Windows
+PC</strong></p>
+<p>Console Commander lets you configure Starfield console commands as
+Stream Deck keys. Choose from built-in catalogs and presets, or enter
+your own console commands. Each key retains its own configuration, so
+you can build a layout tailored to your character, outposts, ships,
+exploration or mod development.</p>
+<h2 id="contents">Contents</h2>
+<ol type="1">
+<li><a href="#1-requirements-and-installation">Requirements and
+installation</a></li>
+<li><a href="#2-your-first-three-keys">Your first three keys</a></li>
+<li><a href="#3-common-settings-and-safe-operation">Common settings and
+safe operation</a></li>
+<li><a href="#4-all-29-actions">All 29 actions</a></li>
+<li><a href="#5-inventory-and-resource-delivery">Inventory and resource
+delivery</a></li>
+<li><a href="#6-travel-exploration-and-outposts">Travel, exploration and
+outposts</a></li>
+<li><a href="#7-actor-object-and-advanced-commands">Actor, object and
+advanced commands</a></li>
+<li><a href="#8-character-progression-and-research">Character
+progression and research</a></li>
+<li><a href="#9-game-management-and-named-saves">Game management and
+named saves</a></li>
+<li><a href="#10-custom-commands-and-existing-bat-files">Custom commands
+and existing BAT files</a></li>
+<li><a href="#11-troubleshooting">Troubleshooting</a></li>
+<li><a href="#12-security-privacy-and-support">Security, privacy and
+support</a></li>
+</ol>
+<h2 id="1-requirements-and-installation">1. Requirements and
+installation</h2>
+<ul>
+<li>Windows 10 or later, 64-bit PC.</li>
+<li>Elgato Stream Deck software 7.1 or later, as specified by the plugin
+manifest.</li>
+<li>A running PC copy of Starfield for game commands. System Check can
+run before launching the game.</li>
+<li>Launch Stream Deck, Starfield and any mod manager normally, without
+administrator privileges.</li>
+<li>No SFSE, Address Library, separate .NET runtime installation or
+in-game Creation is required by Console Commander. Expansion-specific
+content requires the appropriate expansion.</li>
+</ul>
+<p>Install the product through Elgato Marketplace using its normal
+plugin installation workflow. In the Stream Deck application, locate the
+<strong>Console Commander for Starfield</strong> category in the Actions
+list. Drag an action onto a key, then select that key to configure it in
+the Property Inspector (the settings panel below the key layout).</p>
+<p>You can place multiple copies of the same action on different keys,
+each with different commands, parameters and titles. Use Stream Deck's
+normal Title field to distinguish them. Organize keys into folders or
+pages as desired. This is a configurable plugin, not a fixed
+profile.</p>
+<p><strong>Before changing the game:</strong> make a separate named
+save. Console commands can alter progression, quests, inventory,
+settings and achievement eligibility. Some effects persist in saves or
+configuration files. Console Commander cannot undo game changes or
+guarantee compatibility with every game version, mod, expansion or save
+state. Do not use commands you do not understand on an important
+save.</p>
+<h2 id="2-your-first-three-keys">2. Your first three keys</h2>
+<h3 id="system-check">System Check</h3>
+<ol type="1">
+<li>Drag <strong>System Check</strong> onto an empty Stream Deck
+key.</li>
+<li>Press it, or select <strong>Run System Check</strong> in its
+settings panel.</li>
+<li>Review the result. <code>NO FLAGS</code> means no known conflict was
+detected. <code>CHECK</code> indicates an application needs review.
+<code>ADMIN</code> indicates confirmed elevation.</li>
+<li>If elevation is reported, restart the affected application normally.
+Do not turn off UAC or run Stream Deck as administrator to work around
+the warning.</li>
+</ol>
+<p>System Check is read-only. It does not send game commands, change
+Windows settings or request administrator authorization.</p>
+<h3 id="add-credits">Add credits</h3>
+<ol type="1">
+<li>Add a <strong>Currency &amp; Utility</strong> key.</li>
+<li>Choose <strong>Single Item</strong>, then select Credits. Enter a
+small test quantity, such as 1000.</li>
+<li>Leave <strong>Console is already open (skip opening)</strong>
+unchecked if the Starfield console is closed. Enable automatic
+closing.</li>
+<li>Return to Starfield and press the key once. Inspect your credits
+balance to confirm the result.</li>
+</ol>
+<h3 id="enhanced-star-map-zoom">Enhanced Star Map Zoom</h3>
+<ol type="1">
+<li>Add a <strong>Travel &amp; Exploration</strong> key and choose
+<strong>Enhanced Star Map Zoom</strong>.</li>
+<li>Configure a second key for <strong>Restore Default Star Map
+Zoom</strong> if you want to return to the built-in default preset.</li>
+<li>With Starfield in the foreground and the console state matching your
+key settings, press the enhanced zoom key once. Inspect the Star Map;
+reopen the map if necessary.</li>
+</ol>
+<p>This preset submits several game settings as a batch. It changes the
+zoom range; it does not reveal every undiscovered destination or
+automatically unlock fast travel.</p>
+<h2 id="3-common-settings-and-safe-operation">3. Common settings and
+safe operation</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Setting / behavior</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Console is already open (skip opening)</td>
+<td>Check only if you have manually opened the console and it will still
+be open when the key is pressed.</td>
+</tr>
+<tr class="even">
+<td>Automatically close console</td>
+<td>Requests closing after submission where supported. Some inspection,
+loading and exit operations deliberately leave the console open or do
+not use automatic closing.</td>
+</tr>
+<tr class="odd">
+<td>Command preview</td>
+<td>Shows the command(s) the plugin is configured to submit, not their
+game-side result. Some long previews are abbreviated.</td>
+</tr>
+<tr class="even">
+<td>Check mark</td>
+<td>Command input was submitted; it does not prove that Starfield
+accepted the command or applied the requested effect.</td>
+</tr>
+<tr class="odd">
+<td>Alert / question-mark indicator</td>
+<td>Configuration, focus, privilege, execution or other submission
+issue. Inspect the console and settings before retrying.</td>
+</tr>
+<tr class="even">
+<td>PRESS AGAIN</td>
+<td>Confirmation for certain consequential actions. Press the same key
+within five seconds, without changing its target or configuration.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The console-state setting is manual: Console Commander does not
+automatically detect whether the game console is open. Match the setting
+to the actual state each time. For commands that inspect game state,
+leave the console open so you can read the result. Select a reference
+manually in the console before using a selected-reference operation.</p>
+<p>The game must remain in the foreground during command input. Do not
+Alt+Tab, type or press multiple command keys while an operation is
+running. Concurrent submissions are not queued; additional presses can
+be ignored with an alert. If a command is interrupted, inspect what
+reached the console before attempting another command. There is no
+automatic replay.</p>
+<p>Toggles such as God Mode, collision, AI and HUD do not track game
+state. Repeated presses change the current state rather than enforcing a
+known on/off value. A preset described as restoring defaults restores
+specified preset values, not a snapshot of your previous customized
+settings.</p>
+<h2 id="4-all-29-actions">4. All 29 actions</h2>
+<p>The product registers 29 Stream Deck action types. An action is a
+configurable key template, not a single console command. Several actions
+contain overlapping catalogs or offer different ways to access related
+commands.</p>
+<h3 id="core-and-inventory-actions">Core and inventory actions</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">#</th>
+<th>Action</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td>Custom Command</td>
+<td>Enter one or more Starfield console commands directly.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td>Console Command</td>
+<td>Choose from the general command library, with relevant parameter
+fields.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td>Resources</td>
+<td>Solids, liquids, gases and organic resources.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td>Manufactured Components</td>
+<td>Standard manufactured items and ammunition components.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td>Ammo &amp; Explosives</td>
+<td>Combined ammunition and throwables catalog.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">6</td>
+<td>Ammunition</td>
+<td>Ammunition-only catalog.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">7</td>
+<td>Meds &amp; Chems</td>
+<td>Combined medications and chems catalog.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">8</td>
+<td>Medications</td>
+<td>Medications-only catalog.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">9</td>
+<td>Chems</td>
+<td>Chems-only catalog.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">10</td>
+<td>Food &amp; Drink</td>
+<td>Meals, beverages, ingredients, commercial foods and Chunks.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">11</td>
+<td>Throwables</td>
+<td>Throwable items, including grenades and mines.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">12</td>
+<td>Magazines</td>
+<td>Spawn a single skill magazine for pickup.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">13</td>
+<td>Currency &amp; Utility</td>
+<td>Credits and other currency or utility items.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">14</td>
+<td>Contraband</td>
+<td>Selected contraband items.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="gameplay-exploration-and-progression">Gameplay, exploration and
+progression</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">#</th>
+<th>Action</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">15</td>
+<td>Camera &amp; Visuals</td>
+<td>Free camera, camera speed, HUD, pause, game speed and clearing
+screen blood.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">16</td>
+<td>Gameplay</td>
+<td>God Mode, Immortal Mode, nearby hostiles, AI, detection and
+collision toggles.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">17</td>
+<td>Character</td>
+<td>Experience, level, carry weight, health, movement speed, size and
+appearance.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">18</td>
+<td>Environment</td>
+<td>Weather, local time, interior gravity and waiting-speed
+presets.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">19</td>
+<td>Travel &amp; Exploration</td>
+<td>Locations, references, crew travel, map markers, Star Map zoom and
+resource exploration presets.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">20</td>
+<td>Ships &amp; Shipbuilding</td>
+<td>Owned ship limits, shipbuilder and landing dimensions, and
+interaction distances.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">21</td>
+<td>Skills</td>
+<td>Skill points, individual ranks and category-wide or all-skill rank
+commands.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">22</td>
+<td>Starborn Powers</td>
+<td>Unlock powers, add ranks, change capacity and recharge rate.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="advanced-and-utility-actions">Advanced and utility actions</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">#</th>
+<th>Action</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">23</td>
+<td>Advanced Commands</td>
+<td>Game/INI/global settings, actor values, quests, Papyrus calls and
+diagnostics.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">24</td>
+<td>Native BAT File</td>
+<td>Execute a trusted existing Starfield console text file beside
+Starfield.exe.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">25</td>
+<td>System Check</td>
+<td>Read-only Windows privilege and compatibility diagnostics.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">26</td>
+<td>Actors &amp; Objects</td>
+<td>Target references; lock, unlock, enable, disable, spawn, summon or
+recruit.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">27</td>
+<td>Quest Management</td>
+<td>Inspect or alter quest stages and progression.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">28</td>
+<td>Game Management</td>
+<td>Named saves, loading, quick saves/loads and exit.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">29</td>
+<td>Research</td>
+<td>Check or complete individual projects, branches, categories or all
+cataloged research.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="camera-gameplay-environment-and-shipbuilding-tips">Camera,
+gameplay, environment and shipbuilding tips</h3>
+<ul>
+<li><strong>Camera &amp; Visuals:</strong> use free camera for
+screenshots; free camera with freeze, HUD and pause are stateful game
+commands. Restore the appropriate mode manually when finished. Set
+camera and game speed back to your intended values.</li>
+<li><strong>Gameplay:</strong> use a separate test save for actor or AI
+changes. Kill Nearby Hostiles and Kill All Actors are different
+operations; the latter can affect friendly NPCs.</li>
+<li><strong>Character:</strong> distinguish adjustment (adds a delta)
+from setting a base value. Large experience, size or speed changes can
+have unintended effects. Appearance editors may require closing the
+console or finishing in-game menus.</li>
+<li><strong>Environment:</strong> select a weather preset and optionally
+maintain it until released. Release Weather Override permits normal
+transitions but does not guarantee an immediate change. Interior gravity
+and time changes are location-dependent. Fast Wait and Normal Wait use
+predefined game settings.</li>
+<li><strong>Ships &amp; Shipbuilding:</strong> apply limit changes
+before entering the shipbuilder. The permitted input ranges are not
+guarantees that a ship is valid or usable. Changes may be
+session-dependent or conflict with mods; preserve the original values
+before changing them.</li>
+</ul>
+<h2 id="5-inventory-and-resource-delivery">5. Inventory and resource
+delivery</h2>
+<p>Most inventory actions offer three delivery modes:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Mode</th>
+<th>How to use it</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Single Item</td>
+<td>Filter/search the catalog, choose one item and set its
+quantity.</td>
+</tr>
+<tr class="even">
+<td>Custom Item Selection</td>
+<td>Choose an item, click Add selected item, and repeat. Edit quantities
+in the selected list. Add All Filtered Items adds items matching the
+current filter/search. Clear Selection removes the configured
+selection.</td>
+</tr>
+<tr class="odd">
+<td>All Items in Selected Group</td>
+<td>Choose a group (or All groups) and a quantity per item. This is a
+quantity for each entry, not a total shared across the group.</td>
+</tr>
+</tbody>
+</table></div>
+<p>New custom-selection items normally start at 100 each; existing
+selected quantities are preserved when adding more items. Review every
+quantity and the preview before pressing a bulk key. Use modest amounts
+to avoid encumbrance, excessive inventory or long-running commands.</p>
+<h3 id="catalog-coverage-in-version-1002">Catalog coverage in version
+1.0.0.2</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Underlying catalog</th>
+<th style="text-align: right;">Entries</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Resources</td>
+<td style="text-align: right;">80</td>
+</tr>
+<tr class="even">
+<td>Manufactured components</td>
+<td style="text-align: right;">36</td>
+</tr>
+<tr class="odd">
+<td>Ammunition</td>
+<td style="text-align: right;">22</td>
+</tr>
+<tr class="even">
+<td>Medications</td>
+<td style="text-align: right;">22</td>
+</tr>
+<tr class="odd">
+<td>Chems</td>
+<td style="text-align: right;">29</td>
+</tr>
+<tr class="even">
+<td>Food &amp; Drink</td>
+<td style="text-align: right;">280</td>
+</tr>
+<tr class="odd">
+<td>Throwables</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr class="even">
+<td>Magazines</td>
+<td style="text-align: right;">104</td>
+</tr>
+<tr class="odd">
+<td>Currency and utility</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr class="even">
+<td>Contraband</td>
+<td style="text-align: right;">16</td>
+</tr>
+</tbody>
+</table></div>
+<p>Counts are catalog entries, not unique tested console commands.
+Combined categories reuse these catalogs; the general Console Command
+library contains 16 command templates. Some records require additional
+game content or a particular load order. The game decides whether an ID
+resolves. Check the entry's description and game result.</p>
+<h3 id="magazines-are-different">Magazines are different</h3>
+<p>Magazines are spawned individually at the player rather than
+delivered as a bulk inventory grant. Select one magazine, press the key,
+then pick up the spawned item in the game to receive its effect where
+applicable. Repeated spawning may leave persistent objects. Do not
+assume every repeated pickup grants another bonus.</p>
+<h3 id="example-an-outpost-supply-key">Example: an outpost supply
+key</h3>
+<p>Choose Resources → Custom Item Selection, add Aluminum and Iron, set
+100 of each, and review the preview. Name the key "Outpost Metals".
+Create another key for Manufactured Components and select the components
+your build requires. This allows repeatable supplies without typing
+individual FormIDs.</p>
+<h2 id="6-travel-exploration-and-outposts">6. Travel, exploration and
+outposts</h2>
+<p>Travel &amp; Exploration includes 59 built-in locations, searchable
+by name, plus custom cell and placed-reference travel. Use
+<strong>Teleport to Location</strong> for a cataloged destination; use
+<strong>Teleport to Custom Cell</strong> for a known cell EditorID; use
+<strong>Teleport to Reference</strong> for a valid placed reference ID.
+Some destinations require Shattered Space or specific quest progress.
+Teleporting is not ordinary fast travel: it can bypass game transitions
+and leave quests or ship state in unexpected conditions. Save first.</p>
+<p><strong>Reveal Planet Map Markers</strong> reveals map markers
+through the game command. It does not guarantee that undiscovered
+markers become valid fast-travel destinations.</p>
+<p><strong>Enhanced Star Map Zoom</strong> and <strong>Restore Default
+Star Map Zoom</strong> apply the supplied zoom presets. Resource
+Explorer offers Enhanced (ON), Restore Defaults (OFF), and Extended
+Visibility (Optional). These modify scanner, resource visibility,
+movement or related game settings. They are not a new planetary map or
+automated resource-seam finder. In particular, the Enhanced and Restore
+Defaults presets include a God Mode <em>toggle</em>; they do not know
+whether God Mode is active. Check game state before and after using
+either preset. The restore preset is not a backup of previous modded or
+custom settings, and does not necessarily restore every effect such as
+forced weather.</p>
+<h3 id="using-crew-members-as-outpost-travel-anchors">Using crew members
+as outpost travel anchors</h3>
+<p>You can travel to an existing named crew member assigned to a remote
+outpost. This workflow follows the NPC's actual reference, not a stored
+outpost coordinate.</p>
+<ol type="1">
+<li>Make a save. Visit the destination outpost and build a Crew Station
+with available capacity.</li>
+<li>Recruit an eligible crew member normally, or use <strong>Actors
+&amp; Objects → Summon Crew Member</strong>, followed by <strong>Recruit
+Crew Member</strong> if appropriate. Recruitment requires confirmation.
+Confirm the character appears in the game's Crew menu.</li>
+<li>Assign that NPC to the outpost using the vanilla Crew menu. The
+plugin does not automatically assign crew to an outpost.</li>
+<li>While at the outpost, if necessary use Summon Crew Member to bring
+the already-assigned NPC to you. Verify the NPC is physically present
+and remains assigned. Leaving/re-entering or reloading the save may be
+necessary.</li>
+<li>Configure <strong>Travel &amp; Exploration → Travel to Crew
+Member</strong> for that same NPC. Save, leave the outpost and test the
+travel key. Verify the destination in the game.</li>
+</ol>
+<p>The built-in crew list includes Amelia Earhart, Betty Howser, Erick
+Von Price, Gideon Aker, Hadrian Sanon, Heller, Marika Boros, Rafael
+Aguerro, Simeon Bankowski, Supervisor Lin and Vasco.</p>
+<p>NPC availability depends on quests, recruitment status and the
+current universe, including New Game Plus. Some characters cannot be
+recruited until their game conditions are met. Enable Crew Member is
+restricted to Hadrian and Rafael and can disrupt quest state; prefer
+completing their relevant quests first. Vasco and other ship-associated
+crew may move as a result of normal game behavior. Verify availability
+and location rather than assuming an anchor is permanent. Summoning the
+NPC later from another location may move your travel destination. An
+outpost list that is empty or incomplete must be resolved in the game;
+revisit the outpost and check the Crew menu.</p>
+<h2 id="7-actor-object-and-advanced-commands">7. Actor, object and
+advanced commands</h2>
+<h3 id="targeting-references">Targeting references</h3>
+<p>A base FormID identifies a type of item or actor; a placed reference
+ID identifies a particular instance in the world. They are not
+interchangeable. Mod and expansion IDs may vary with load order; use
+current runtime IDs.</p>
+<ul>
+<li><strong>Selected Reference:</strong> manually open the console,
+click the intended object or NPC and verify the displayed target.
+Configure the key for Selected Reference and leave the console open at
+the start. No typed reference ID is needed.</li>
+<li><strong>Specific Reference ID:</strong> enter the current placed
+reference ID; the plugin selects the reference before submitting a
+targeted command where needed.</li>
+<li><strong>Place At Me:</strong> enter a base FormID and a count from 1
+to 100. Use small counts and a disposable save. Spawning creates new
+instances rather than moving an existing NPC.</li>
+</ul>
+<p>Actors &amp; Objects includes Select Reference, Kill Actor, Kill All
+Actors, Resurrect Actor, Unlock Object, Lock Object, Enable Reference,
+Disable Reference, Place At Me, Summon Crew Member, Recruit Crew Member,
+Enable Crew Member and Delete Permanently. Choose lock difficulty where
+applicable. Disable can affect quests and scripts; Delete Permanently
+disables and marks a reference for deletion and is potentially
+irreversible. Do not use those actions on essential or unidentified
+references. The plugin cannot verify which reference the game currently
+has selected.</p>
+<h3 id="quest-management-and-advanced-commands">Quest Management and
+Advanced Commands</h3>
+<p>Start with inspection: List Quests, Show Quest Stages, Show Quest
+Objectives, Show Current Quest Targets or Read Current Quest Stage.
+Advanced Commands also exposes Get Quest Running. Some outputs appear in
+game logs rather than on screen. Use a catalog entry or a current quest
+FormID/exact EditorID; the starter catalog is not exhaustive and may
+contain spoilers.</p>
+<p>Quest mutations can bypass required stage scripts or invalidate
+progression. Confirm the target and stage from the game before using Set
+Quest Stage, Start/Stop/Reset/Complete Quest or Complete All Quest
+Objectives. Confirmation prompts reduce accidental activation but do not
+establish correctness.</p>
+<p>Advanced Commands is intended for experienced modders. It includes
+Game Settings, Actor &amp; Reference Values, Quest Management, and
+Papyrus &amp; Diagnostics. Read and record original values before
+setting game settings, INI values, globals or actor values. Reset NPC /
+Object is in Advanced Commands. Papyrus function calls execute game-side
+scripts; confirm the target, function and arguments. Stack/timer
+diagnostics can write to game logs, which Console Commander does not
+read. Some settings persist and may conflict with other mods. Always
+work on a test save.</p>
+<h2 id="8-character-progression-and-research">8. Character progression
+and research</h2>
+<p><strong>Skills:</strong> choose Add Skill Points, Add One Skill Rank,
+Maximize Individual Skill, Maximize Skill Category, Maximize All Skills,
+or experimental Remove Individual Skill. Skill points accept 1–10,000.
+Rank presets send repeated add-perk commands intended to reach Rank 4,
+not an independent rank calculation. Removing a perk may affect
+dependent abilities or remove multiple ranks. Verify the skill screen
+afterward.</p>
+<p><strong>Starborn Powers:</strong> unlock one or all 24 cataloged
+powers, or submit the repeated rank commands intended for Rank X.
+Unlocking an already-owned power may add another rank. Capacity and
+recharge rate are separate actor-value settings; recharge rate is not an
+instant refill. These presets do not verify resulting ranks or recharge
+behavior. Save first.</p>
+<p><strong>Research:</strong> select Check Research Status, Complete
+Individual Project, Complete Research Branch, Complete Research Category
+or Complete All Research. The built-in catalog contains 82 base-game
+projects. The all-research operation requires a second press. Check
+status leaves the console available for the result; completion
+operations should be verified in the game's research interface.
+Expansion or mod projects outside the catalog are not included.</p>
+<h2 id="9-game-management-and-named-saves">9. Game management and named
+saves</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Named Save</td>
+<td>Enter a custom name and submit a save command.</td>
+</tr>
+<tr class="even">
+<td>Load Named Save</td>
+<td>Type a name or select an existing compatible named save from the
+refreshed list.</td>
+</tr>
+<tr class="odd">
+<td>Load Latest Named Save</td>
+<td>Resolves the newest compatible named save by modification time.</td>
+</tr>
+<tr class="even">
+<td>Quick Save</td>
+<td>Submit a quick-save command.</td>
+</tr>
+<tr class="odd">
+<td>Quick Load</td>
+<td>Submit a quick-load command after confirmation.</td>
+</tr>
+<tr class="even">
+<td>Exit Starfield</td>
+<td>Submit the game exit command after confirmation.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Save names may contain 1–80 letters, digits, spaces, underscores and
+hyphens; the first character must be a letter or digit. Do not include
+<code>.sfs</code> or leading/trailing spaces. Automatic save names and
+reserved Windows names are excluded from the custom named-save list.</p>
+<p>Leave Save folder blank for automatic detection of the Windows
+Documents folder (including redirected Documents). If the list is
+missing, enter the full local path to the active Starfield Saves folder
+and click Refresh Save List. The list reads compatible nonempty regular
+<code>.sfs</code> files and sorts newest first. It does not change where
+Starfield itself saves or loads games. A custom folder must correspond
+to the active game save location.</p>
+<p>Loading and exiting require a second press within five seconds. For
+Load Latest Named Save the same save must still be the latest at
+confirmation. Check the game result rather than relying on the Stream
+Deck check mark. Preserve important saves separately.</p>
+<h2 id="10-custom-commands-and-existing-bat-files">10. Custom commands
+and existing BAT files</h2>
+<h3 id="custom-command">Custom Command</h3>
+<p>Enter a valid Starfield console command, or one command per line for
+a batch. For a harmless first example, use
+<code>player.getav health</code> and leave the console open to inspect
+the result. Blank lines are ignored. Commands execute in order. The
+plugin accepts 1–500 nonblank commands within its command-text and
+safety-time limits; long sequences may need splitting. Control
+characters are rejected. This is a Starfield console interface, not a
+Windows shell or PowerShell interface.</p>
+<h3 id="native-bat-file">Native BAT File</h3>
+<p>This action is for an existing trusted Starfield console batch text
+file. It is separate from automatically generated batches.</p>
+<ol type="1">
+<li>Create a nonempty <code>.txt</code> file directly beside the running
+<code>Starfield.exe</code>, using your normal permissions. For example,
+<code>MyCommands.txt</code> containing
+<code>player.getav health</code>.</li>
+<li>Add a Native BAT File key. Browse for the text file or enter its
+full local Windows path.</li>
+<li>Use a filename of 1–80 letters, numbers, underscores or hyphens
+before <code>.txt</code>. Reserved Windows names and the plugin's own
+generated filenames are not accepted. Links and files outside the actual
+game directory are rejected.</li>
+<li>Match the console-state setting and press the key. The console stays
+open by default.</li>
+</ol>
+<p>The action executes the file as it exists at the time of the press.
+It does not edit, copy or delete your file. Windows <code>.bat</code>
+and <code>.cmd</code> scripts are not supported. Only run files whose
+contents you trust. If your game directory is not writable, use Custom
+Command for your own command list rather than changing Windows security
+settings.</p>
+<h3 id="automatically-generated-batches">Automatically generated
+batches</h3>
+<p>For supported multi-command actions the engine creates temporary
+command text in:</p>
+<p><code>%LOCALAPPDATA%\CommandFoundry\ConsoleCommander\Batch</code></p>
+<p>The engine submits a quoted absolute file path to Starfield and
+normally removes the temporary file and ownership record after use. This
+is independent of the Starfield installation drive. It does not
+automatically generate BAT files in Documents or the game installation
+directory. If the private batch folder is unavailable, supported batches
+can fall back to slower direct input within the safety deadline. No
+folder permission changes should be required for normal use.</p>
+<h2 id="11-troubleshooting">11. Troubleshooting</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Symptom</th>
+<th>Recommended check</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Alert / question mark</td>
+<td>Confirm a command and all required parameters are selected; check
+foreground game, privileges and actual console state. Inspect the
+console before retrying.</td>
+</tr>
+<tr class="even">
+<td>First press opens the console but does not apply the effect</td>
+<td>Stop and inspect the console; verify whether input was submitted.
+Match the console-state option to the current console state. Do not
+repeatedly press blindly.</td>
+</tr>
+<tr class="odd">
+<td>System Check reports ADMIN or CHECK</td>
+<td>Read the report in the Property Inspector. Close and relaunch
+affected applications normally, including the mod manager if
+applicable.</td>
+</tr>
+<tr class="even">
+<td>No visible result despite a check mark</td>
+<td>Game-side command may be invalid, blocked by game conditions or may
+have produced console output rather than a visible effect. Check IDs and
+in-game output.</td>
+</tr>
+<tr class="odd">
+<td>Batch runs slowly</td>
+<td>Wait for completion. Direct typing fallback may be slower; long
+command lists take time. Do not switch foreground windows during
+submission.</td>
+</tr>
+<tr class="even">
+<td>Second key is ignored</td>
+<td>A command is still running. Wait for completion; presses are not
+queued.</td>
+</tr>
+<tr class="odd">
+<td>Cannot select or unlock an object</td>
+<td>Open the console, select and verify the actual reference; check
+Selected Reference mode and console-already-open setting.</td>
+</tr>
+<tr class="even">
+<td>Crew destination does not work</td>
+<td>Verify NPC availability, recruitment, manual outpost assignment and
+physical location. Revisit or reload if needed.</td>
+</tr>
+<tr class="odd">
+<td>Save list is empty</td>
+<td>Check active save directory, refresh the list and ensure the files
+use compatible custom names.</td>
+</tr>
+<tr class="even">
+<td>Native BAT file rejected</td>
+<td>Confirm the trusted file is nonempty, has an allowed
+<code>.txt</code> name, and resides directly beside the running
+executable.</td>
+</tr>
+<tr class="odd">
+<td>Windows security warning</td>
+<td>Do not disable UAC or ransomware protection. Check the installed
+version and exact warning; contact support before granting a security
+exception.</td>
+</tr>
+<tr class="even">
+<td>Settings panel does not connect</td>
+<td>Re-select the key and, if necessary, exit and restart Stream Deck.
+Confirm the required Stream Deck software version.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="12-security-privacy-and-support">12. Security, privacy and
+support</h2>
+<p>Console Commander includes a native Windows helper,
+<code>ConsoleEngine.exe</code>, to detect the game and submit console
+input with focus and privilege checks. It runs at the caller's privilege
+level and does not request elevation. The game decides the outcome of
+commands. It is not an in-game mod or memory editor.</p>
+<p>The main plugin communicates with the Stream Deck application through
+the SDK's local WebSocket connection. The custom engine has no intended
+external network communication. Game Management reads the active
+named-save directory, and Native BAT File identifies the running game
+directory; both use local system queries. The plugin does not require an
+AI service or API key for its operation.</p>
+<p>Keep Microsoft Defender, Controlled Folder Access and UAC enabled.
+Local testing of this release found no new Controlled Folder Access
+blocks for generated batches, but security software and customized
+Windows configurations can behave differently. The helper is unsigned in
+this release; do not treat a digital-signature warning as proof of
+either safety or malware.</p>
+<p>For support, include the plugin version, Windows and Stream Deck
+versions, the action name, selected command, console-state settings,
+exact error or sanitized diagnostic text, and steps to reproduce. Do not
+include API keys, passwords, complete environment-variable dumps,
+unrelated process-monitor captures or personal save files unless
+specifically necessary and safely sanitized. Runtime diagnostics may
+include submitted command text and local paths. Refer to the support
+link in the Marketplace listing when available.</p>
+<p>Third-party software is distributed under the applicable notices in
+<code>THIRD-PARTY-NOTICES.txt</code>. These notices do not imply
+endorsement by the third-party publishers.</p>
+<p>Console Commander for Starfield is an independent third-party utility
+and is not affiliated with or endorsed by Bethesda Softworks or ZeniMax
+Media. Starfield is a trademark of its respective owner and is used to
+identify game compatibility.</p>
+</article></main><footer>Console Commander for Starfield is an independent third-party utility and is not affiliated with or endorsed by Bethesda Softworks or ZeniMax Media. Starfield is a trademark of its respective owner and is used to identify game compatibility.</footer></body></html>
