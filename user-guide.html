@@ -165,8 +165,8 @@ state. Repeated presses change the current state rather than enforcing a
 known on/off value. A preset described as restoring defaults restores
 specified preset values, not a snapshot of your previous customized
 settings.</p>
-<h2 id="4-all-29-actions">4. All 29 actions</h2>
-<p>The product registers 29 Stream Deck action types. An action is a
+<h2 id="4-all-29-categories">4. All 29 categories</h2>
+<p>The product registers 29 Stream Deck categories which contain over<strong> 100 </strong> Command actions. An action is a
 configurable key template, not a single console command. Several actions
 contain overlapping catalogs or offer different ways to access related
 commands.</p>
@@ -722,6 +722,58 @@ automatically generate BAT files in Documents or the game installation
 directory. If the private batch folder is unavailable, supported batches
 can fall back to slower direct input within the safety deadline. No
 folder permission changes should be required for normal use.</p>
+
+<h3 id="multi-actions">Combining Actions with Stream Deck Multi Actions</h3>
+
+<p>Console Commander supports Stream Deck's built-in Multi Action
+feature, allowing multiple command operations from different categories
+to be combined into reusable, personalized workflows executed with a
+single key press.</p>
+
+<h4>Creating a Multi Action</h4>
+
+<ol>
+    <li>Drag a Stream Deck Multi Action onto an available key.</li>
+    <li>Add the desired Console Commander actions to the sequence.</li>
+    <li>Configure each action independently.</li>
+    <li>Insert a Stream Deck Delay action between each Console Commander action.</li>
+    <li>Return to Starfield and press the programmed Multi Action key.</li>
+</ol>
+
+<h4>Recommended delay settings</h4>
+
+<ul>
+    <li><strong>Individual commands:</strong> 3,000 ms (3 seconds).</li>
+    <li><strong>Large inventory batches:</strong> 6,000 ms (6 seconds)
+    as a starting point.</li>
+    <li><strong>Complex command sequences, teleportation and save loading:</strong>
+    Longer delays may be necessary.</li>
+</ul>
+
+<p>If the delay is insufficient, subsequent commands may not execute.
+Adjust the delay according to the complexity of the preceding action.
+Test each sequence before relying on it.</p>
+
+<p>Multi Actions retain their configured settings and can be used
+repeatedly. Keep Starfield in the foreground throughout execution.</p>
+
+<p>If administrator authorization is required, complete Admin Start
+before executing the Multi Action.</p>
+
+<h4>Suggested Multi Action applications</h4>
+
+<ul>
+    <li>Outpost construction and resource resupply.</li>
+    <li>Shipbuilding preparation.</li>
+    <li>Photography and cinematic camera settings.</li>
+    <li>Character progression and equipment preparation.</li>
+    <li>Mod development and testing workflows.</li>
+</ul>
+
+<p>Multi Actions are a native Stream Deck feature and require no
+additional software.</p>
+
+
 <h2 id="11-troubleshooting">11. Troubleshooting</h2>
 <div class="table-wrap"><table>
 <thead>
