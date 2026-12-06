@@ -33,10 +33,12 @@ Console Commander for Starfield is an independent third-party utility and is not
 
 CommandFoundry is an independent software development enterprise focused on creating innovative, practical applications for gaming, content creation and productivity.
 
-Built on hands-on experience in game development and modification, CommandFoundry combines human creativity, technical expertise and AI-assisted application development to transform complex tasks into intuitive, accessible tools.
+Built on hands-on experience in game development and modification, the CommandFoundry team combines human creativity and technical expertise to transform complex tasks into intuitive, accessible tools.
 
 Our development philosophy emphasizes functionality, reliability, ease of use and comprehensive product documentation. Every application is developed under human direction, with careful attention to design, security, testing and the end-user experience.
 
 Console Commander for Starfield represents the first in a planned collection of specialized software utilities developed under the CommandFoundry brand.
+
+Human ingenuity. Practical innovation. More enjoyment.
 
 
