@@ -1355,3 +1355,34 @@ Use the FormID column with the shared inventory command in actions 3–14. The c
 Console Commander for Starfield is an independent third-party utility and is not affiliated with or endorsed by Bethesda Softworks or ZeniMax Media. Starfield is a trademark of its respective owner and is used to identify game compatibility.
 
 Support: commandfoundrysupport@gmail.com | https://commandfoundrysupport.github.io/console-commander-starfield/
+
+---
+## Custom Command Execution Methods
+Introduced in version 1.1.0.1.
+Custom Command supports three selectable execution methods:
+### Automatic (default)
+Preserves the existing execution behavior. Eligible command
+sequences use native BAT processing automatically.
+### Direct Keyboard
+Submits each console command individually, bypassing automatic
+native BAT selection.
+### Temporary Native BAT
+Submits supported multi-command sequences through Starfield's
+native batch processing.
+- Enter one command per line.
+- Blank lines are ignored.
+- Supports 2 to 500 commands, subject to command length limits.
+- Temporary batch files are automatically managed.
+- Nested BAT commands and semicolons are not permitted.
+- Printable ASCII commands are required.
+- Existing Windows privilege protections remain enabled.
+- If batch preparation fails, no commands are submitted.
+- No automatic direct keyboard fallback is performed.
+Use Direct Keyboard or Stream Deck Multi Actions with delays
+when commands require additional processing time between them.
+Console Commander verifies command submission, not the
+resulting game state. Save your game before executing commands
+that alter gameplay or quest progression.
+Existing Custom Command keys without an execution method
+setting continue to use Automatic.
+The separate Native BAT File action remains unchanged.
