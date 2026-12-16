@@ -1,9 +1,51 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Complete command reference | CommandFoundry</title><link rel="stylesheet" href="style.css"></head><body><header><nav aria-label="Main navigation"><strong>CommandFoundry</strong><a href="index.html">Support home</a><a href="user-guide.html">User guide</a><a href="command-reference.html">Command reference</a><a href="THIRD-PARTY-NOTICES.txt">Licenses</a></nav></header><main><article class="guide"><h1>Console Commander for Starfield — Complete Command Reference</h1>
-<p><strong>CommandFoundry | Windows PC | Release 1.0.0.3 staging (same command functionality as validated 1.0.0.2)</strong></p>
+<p><strong>CommandFoundry | Windows PC | Release 1.1.0.1)</strong></p>
 <p>This reference documents every built-in operation in the 29 registered Stream Deck actions. It is not a list of every command supported by Starfield. Braces denote parameters supplied by the user or a catalog, not literal console text; <code>[optional]</code> indicates optional syntax. Batch commands are issued in the order shown. Repeated operations are described rather than expanded hundreds of times. The appendices include the actual catalog names and identifiers, including all inventory entries, for searching.</p>
 <p><strong>Safety:</strong> Make a separate save before changing game state. Some commands toggle existing state, affect quests, persist in saves or configuration, or affect achievements. The plugin reports input submission, not verified game results. Catalog presence does not establish that every record has been individually tested. Use current runtime IDs for mods and expansions. Base FormIDs and placed reference IDs are not interchangeable. See the user guide for confirmation, foreground and console-state requirements.</p>
 <details open=""><summary><strong>Contents</strong></summary><ul><li><a href="#section-1">1. Custom Command</a></li><li><a href="#section-2">2. Console Command — general library</a></li><li><a href="#section-3">3–14. Inventory and resource actions</a></li><li><a href="#section-4">15. Camera &amp; Visuals</a></li><li><a href="#section-5">16. Gameplay</a></li><li><a href="#section-6">17. Character</a></li><li><a href="#section-7">18. Environment</a></li><li><a href="#section-8">19. Travel &amp; Exploration</a></li><li><a href="#section-9">20. Ships &amp; Shipbuilding</a></li><li><a href="#section-10">21. Skills</a></li><li><a href="#section-11">22. Starborn Powers</a></li><li><a href="#section-12">23. Advanced Commands</a></li><li><a href="#section-13">24. Native BAT File</a></li><li><a href="#section-14">25. System Check</a></li><li><a href="#section-15">26. Actors &amp; Objects</a></li><li><a href="#section-16">27. Quest Management</a></li><li><a href="#section-17">28. Game Management</a></li><li><a href="#section-18">29. Research</a></li><li><a href="#section-19">Appendix A — Inventory catalog (all entries)</a></li><li><a href="#section-20">Appendix B — Weather catalog</a></li><li><a href="#section-21">Appendix C — Travel and crew catalogs</a></li><li><a href="#section-22">Appendix D — Skill catalog</a></li><li><a href="#section-23">Appendix E — Starborn power catalog</a></li><li><a href="#section-24">Appendix F — Research catalog</a></li><li><a href="#section-25">Appendix G — Starter quest catalog (spoilers)</a></li><li><a href="#section-26">Legal notice</a></li></ul></details><p><a href="CommandFoundry-Complete-Command-Reference.md">Download the reference (Markdown)</a></p><h2 id="section-1">1. Custom Command</h2>
 <p>Submits one or more user-entered console commands (one per line). There is no finite list of user-defined commands. Only use syntax supported by the running game.</p>
+  <h3>Execution Methods</h3>
+
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Automatic (default)</td>
+<td>Automatically selects the supported execution method.</td>
+</tr>
+<tr>
+<td>Direct Keyboard</td>
+<td>Submits console commands individually.</td>
+</tr>
+<tr>
+<td>Temporary Native BAT</td>
+<td>Executes supported sequences of 2 to 500 commands
+through Starfield's native batch processing.</td>
+</tr>
+</tbody>
+</table>
+
+<h3>Temporary Native BAT Example</h3>
+
+<pre><code>player.additem 0000000F 100
+player.additem 0000000F 200
+player.additem 0000000F 300</code></pre>
+
+<p>Select Temporary Native BAT and execute the key.
+Console Commander automatically manages the temporary
+batch file.</p>
+
+<p>Explicit native execution does not fall back to
+Direct Keyboard if batch preparation fails.</p>
+
+<p>For detailed requirements and restrictions, see
+<a href="user-guide.html#custom-command">Custom Command
+in the User Guide</a>.</p>
 <h2 id="section-2">2. Console Command — general library</h2>
 <table>
 <thead>
