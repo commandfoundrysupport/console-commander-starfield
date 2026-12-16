@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>User guide | CommandFoundry</title><link rel="stylesheet" href="style.css"></head><body><header><nav aria-label="Main navigation"><strong>CommandFoundry</strong><a href="index.html">Support home</a><a href="user-guide.html">User guide</a><a href="command-reference.html">Command reference</a><a href="THIRD-PARTY-NOTICES.txt">Licenses</a></nav></header><main><p><a href="command-reference.html">Complete command reference: console syntax, presets and catalog IDs</a></p><article class="guide"><h1 id="console-commander-for-starfield">Console Commander for
 Starfield</h1>
-<p><strong>User guide | CommandFoundry | Version 1.0.0.2 | Windows
+<p><strong>User guide | CommandFoundry | Version 1.1.0.1 | Windows
 PC</strong></p>
 <p>Console Commander lets you configure Starfield console commands as
 Stream Deck keys. Choose from built-in catalogs and presets, or enter
@@ -687,6 +687,51 @@ plugin accepts 1–500 nonblank commands within its command-text and
 safety-time limits; long sequences may need splitting. Control
 characters are rejected. This is a Starfield console interface, not a
 Windows shell or PowerShell interface.</p>
+<h4>Execution Methods</h4>
+
+<p>Beginning with version 1.1.0.1, Custom Command
+offers three selectable execution methods:</p>
+
+<ul>
+    <li><strong>Automatic (default):</strong>
+        Preserves existing behavior, including
+        automatic native BAT processing for
+        eligible command sequences.</li>
+
+    <li><strong>Direct Keyboard:</strong>
+        Submits each command individually,
+        bypassing automatic BAT processing.</li>
+
+    <li><strong>Temporary Native BAT:</strong>
+        Submits supported multi-command sequences
+        through Starfield's native batch processing.
+        Temporary files are automatically managed.</li>
+</ul>
+
+<h4>Temporary Native BAT Requirements</h4>
+
+<ul>
+    <li>Enter one command per line.</li>
+    <li>Use 2 to 500 commands, subject to text limits.</li>
+    <li>Use printable ASCII characters.</li>
+    <li>Nested BAT commands and semicolons are not permitted.</li>
+    <li>Existing Windows privilege protections apply.</li>
+    <li>If batch preparation fails, no commands
+        are submitted.</li>
+</ul>
+
+<p>Use Direct Keyboard or Stream Deck Multi Actions
+with delays when commands require additional
+processing time between them.</p>
+
+<p>Existing keys without an execution method setting
+continue to use Automatic. The separate Native BAT
+File action remains unchanged.</p>
+
+<p><strong>Important:</strong> Console Commander
+reports command submission, not verified game
+results. Save your game before executing commands
+that modify gameplay or quest progression.</p>
 <h3 id="native-bat-file">Native BAT File</h3>
 <p>This action is for an existing trusted Starfield console batch text
 file. It is separate from automatically generated batches.</p>
