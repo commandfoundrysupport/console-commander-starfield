@@ -1,14 +1,46 @@
 # Console Commander for Starfield — Complete Command Reference
 
-**CommandFoundry | Windows PC | Release 1.0.0.3 staging (same command functionality as validated 1.0.0.2)**
+**CommandFoundry | Windows PC | Release 1.1.0.1**
 
-This reference documents every built-in operation in the 29 registered Stream Deck actions. It is not a list of every command supported by Starfield. Braces denote parameters supplied by the user or a catalog, not literal console text; `[optional]` indicates optional syntax. Batch commands are issued in the order shown. Repeated operations are described rather than expanded hundreds of times. The appendices include the actual catalog names and identifiers, including all inventory entries, for searching.
+This reference documents the built-in operations in the 24 Command Categories visible in the Stream Deck Actions list, plus five hidden legacy actions retained for existing keys. It is not a list of every command supported by Starfield. Braces denote parameters supplied by the user or a catalog, not literal console text; `[optional]` indicates optional syntax. Batch commands are issued in the order shown. Repeated operations are described rather than expanded hundreds of times. The appendices include 920 catalog entries with names and identifiers, including 605 inventory entries, 59 named destinations and a starter quest catalog that is not an exhaustive list of quests.
 
 **Safety:** Make a separate save before changing game state. Some commands toggle existing state, affect quests, persist in saves or configuration, or affect achievements. The plugin reports input submission, not verified game results. Catalog presence does not establish that every record has been individually tested. Use current runtime IDs for mods and expansions. Base FormIDs and placed reference IDs are not interchangeable. See the user guide for confirmation, foreground and console-state requirements.
 
 ## 1. Custom Command
 
 Submits one or more user-entered console commands (one per line). There is no finite list of user-defined commands. Only use syntax supported by the running game.
+
+### Custom Command Execution Methods
+
+Introduced in version 1.1.0.1.
+
+| Method | Behavior |
+| --- | --- |
+| Automatic (default) | Preserves existing behavior, including automatic native BAT for eligible sequences. |
+| Direct Keyboard | Submits commands individually, bypassing automatic native BAT processing. |
+| Temporary Native BAT | Submits supported sequences of 2–500 commands through Starfield's native batch processing. |
+
+**Temporary Native BAT requirements:**
+
+- Enter one command per line; blank lines are ignored.
+- Use 2–500 commands, subject to command text limits. For one command, use Automatic or Direct Keyboard.
+- Use printable ASCII characters. Nested BAT commands, command names beginning with `bat`, and semicolons are not permitted.
+- Temporary files are managed automatically, and existing Windows privilege protections remain enabled.
+- If batch preparation fails, no commands are submitted and there is no automatic Direct Keyboard fallback in Temporary Native BAT mode.
+
+Very long or non-ASCII temporary file paths may not be interpreted correctly by Starfield. Use Direct Keyboard if needed; very long Direct Keyboard sequences may need to be split to stay within the input safety deadline. For commands requiring additional processing time, use Stream Deck Multi Actions with appropriate delays.
+
+Existing Custom Command keys without an execution method setting continue to use Automatic. The separate Native BAT File category is unchanged. Console Commander reports command submission, not the resulting game state. Save first.
+
+#### Temporary Native BAT example
+
+```text
+player.additem 0000000F 100
+player.additem 0000000F 200
+player.additem 0000000F 300
+```
+
+Select Temporary Native BAT and press the configured key. Console Commander automatically manages the temporary file. See [Custom Command in the User Guide](https://commandfoundrysupport.github.io/console-commander-starfield/user-guide.html#custom-command) for detailed instructions.
 
 ## 2. Console Command — general library
 
@@ -31,26 +63,22 @@ Submits one or more user-entered console commands (one per line). There is no fi
 | Add Currency | `player.additem {item} {amount}` |
 | Add Utility Item | `player.additem {item} {amount}` |
 
-## 3–14. Inventory and resource actions
+## 3–10. Inventory and resource categories
 
 Single item, custom selection and entire group use the same add-item syntax; selections and groups submit one line per item. Magazines are single-item spawns, not inventory grants. Example: `player.additem 0000000F 1000` (credits). All catalog IDs are in Appendix A.
 
-| Operation | Console syntax / behavior |
+| Command Category | Console syntax / behavior |
 | --- | --- |
 | Resources | `player.additem {itemFormID} {quantity}` |
 | Manufactured Components | `player.additem {itemFormID} {quantity}` |
 | Ammo & Explosives | `player.additem {itemFormID} {quantity}` |
-| Ammunition | `player.additem {itemFormID} {quantity}` |
 | Meds & Chems | `player.additem {itemFormID} {quantity}` |
-| Medications | `player.additem {itemFormID} {quantity}` |
-| Chems | `player.additem {itemFormID} {quantity}` |
 | Food & Drink | `player.additem {itemFormID} {quantity}` |
-| Throwables | `player.additem {itemFormID} {quantity}` |
 | Magazines | `player.placeatme {magazineFormID}` |
 | Currency & Utility | `player.additem {itemFormID} {quantity}` |
 | Contraband | `player.additem {itemFormID} {quantity}` |
 
-## 15. Camera & Visuals
+## 11. Camera & Visuals
 
 | Operation | Console syntax / behavior |
 | --- | --- |
@@ -63,7 +91,7 @@ Single item, custom selection and entire group use the same add-item syntax; sel
 | Toggle Game Pause | `tgp` |
 | Set Game Speed | `sgtm {value}` |
 
-## 16. Gameplay
+## 12. Gameplay
 
 | Operation | Console syntax / behavior |
 | --- | --- |
@@ -75,7 +103,7 @@ Single item, custom selection and entire group use the same add-item syntax; sel
 | Toggle Combat AI | `tcai` |
 | Toggle Detection | `tdetect` |
 
-## 17. Character
+## 13. Character
 
 | Operation | Console syntax / behavior |
 | --- | --- |
@@ -90,7 +118,7 @@ Single item, custom selection and entire group use the same add-item syntax; sel
 | Open Appearance Editor | `slm player 2` |
 | Open Full Character Creator | `slm player 1` |
 
-## 18. Environment
+## 14. Environment
 
 Optional `1` holds forced weather. Hour is 0 to less than 24; gravity scale is 0 to 3. See Appendix B for the weather catalog.
 
@@ -103,7 +131,7 @@ Optional `1` holds forced weather. Hour is 0 to less than 24; gravity scale is 0
 | Faster Sleep / Wait | `setgs iSecondsToSleepPerUpdate 3599` |
 | Restore Vanilla Wait Speed | `setgs iSecondsToSleepPerUpdate 1800` |
 
-## 19. Travel & Exploration
+## 15. Travel & Exploration
 
 Revealing markers does not guarantee unlocked fast travel. See Appendix C for destination and crew IDs. The five additional presets below are exact ordered batches.
 
@@ -169,7 +197,7 @@ setgs fHandScannerBaseRange 200
 
 Enhanced and Restore Defaults both include `tgm`, which **toggles** God Mode rather than setting a known state. Restore Defaults is a predefined preset, not a backup of your previous settings.
 
-## 20. Ships & Shipbuilding
+## 16. Ships & Shipbuilding
 
 | Operation | Console syntax / behavior |
 | --- | --- |
@@ -184,7 +212,7 @@ Enhanced and Restore Defaults both include `tgm`, which **toggles** God Mode rat
 | Maximum Docking Distance | `setgs fSpaceshipMaxDockingDistance {value}` |
 | Base Looting Distance | `setgs fSpaceshipLootingDistanceDefault {value}` |
 
-## 21. Skills
+## 17. Skills
 
 Maximize operations repeat addperk four times per chosen skill. They do not calculate current rank. Category and all select multiple skills from Appendix D.
 
@@ -197,7 +225,7 @@ Maximize operations repeat addperk four times per chosen skill. They do not calc
 | Maximize All Skills | `player.addperk {perkID}` |
 | Remove Individual Skill (Experimental) | `player.removeperk {perkID}` |
 
-## 22. Starborn Powers
+## 18. Starborn Powers
 
 Every unlock or maximize operation also sends `player.addperk {powerPerkID}` after addspell: once for unlock, ten times for maximize, per power selected. See Appendix E for paired spell and perk IDs.
 
@@ -210,7 +238,7 @@ Every unlock or maximize operation also sends `player.addperk {powerPerkID}` aft
 | Set Starborn Power Capacity | `player.setav starpower {value}` |
 | Set Starborn Power Recharge Rate | `player.setav starpowerrecoverrate {value}` |
 
-## 23. Advanced Commands
+## 19. Advanced Commands
 
 For actor values, target defaults to player, or a placed reference ID. For Reset NPC / Object, use a selected reference or `{referenceID}.recycleactor`; confirm before resetting. Record original values before changing settings.
 
@@ -259,7 +287,7 @@ For actor values, target defaults to player, or a placed reference ID. For Reset
 
 Reference Papyrus operations can use selected reference (no prefix), `player.` or a placed reference ID followed by a period. Function arguments are entered one per line; nonnumeric arguments are quoted automatically. Diagnostic output may appear only in game logs.
 
-## 24. Native BAT File
+## 20. Native BAT File
 
 Select an existing nonempty .txt file located directly beside the running Starfield.exe. Automatically generated internal batches use a separate quoted absolute path under LocalAppData; the user-selected BAT action is not the same storage mechanism.
 
@@ -267,11 +295,11 @@ Select an existing nonempty .txt file located directly beside the running Starfi
 | --- | --- |
 | Run existing console text file | `bat {filenameWithoutExtension}` |
 
-## 25. System Check
+## 21. System Check
 
 Read-only Windows diagnostics; sends no Starfield console command.
 
-## 26. Actors & Objects
+## 22. Actors & Objects
 
 The optional `[referenceID.]` prefix is omitted when using the manually selected console reference. Delete Permanently is two separate lines, not a semicolon command. Recruit, Enable Crew Member, Kill All and Delete Permanently require a second press. Enable Crew Member is restricted to Rafael and Hadrian.
 
@@ -291,9 +319,47 @@ The optional `[referenceID.]` prefix is omitted when using the manually selected
 | Enable Crew Member | `{crewReferenceID}.enable 1` |
 | Delete Permanently | `[referenceID.]disable; then [referenceID.]markfordelete` |
 
-## 27. Quest Management
+## 23. Game Management
 
-Quest identifiers may be valid FormIDs or exact EditorIDs. The same operations also appear in Advanced Commands (which adds Get Quest Running and uses an additional confirmation for Start Quest). Quest changes can break progression.
+Names containing spaces are quoted automatically. Load Latest selects the most recently modified compatible named save from the active save directory. Load, Load Latest, Quick Load and Exit require confirmation.
+
+| Operation | Console syntax / behavior |
+| --- | --- |
+| Named Save | `save {name}` |
+| Load Named Save | `load {name}` |
+| Load Latest Named Save | `load {latestNamedSave}` |
+| Quick Save | `qsave` |
+| Quick Load | `qload` |
+| Exit Starfield | `qqq` |
+
+## 24. Research
+
+Branch, category and all operations submit one command per matching project. Complete All requires confirmation. See Appendix F.
+
+| Operation | Console syntax / behavior |
+| --- | --- |
+| Check Research Status | `isresearchcomplete {projectID}` |
+| Complete Individual Project | `completeresearch {projectID}` |
+| Complete Research Branch | `completeresearch {projectID}` |
+| Complete Research Category | `completeresearch {projectID}` |
+| Complete All Research | `completeresearch {projectID}` |
+
+## Legacy compatibility keys
+
+Five legacy Stream Deck actions remain registered to preserve existing configured keys, but are hidden from the Actions list and are not counted among the 24 Command Categories. For new inventory keys, use Ammo & Explosives or Meds & Chems; for quests, use Advanced Commands.
+
+### Legacy inventory keys
+
+| Legacy action | Console syntax / behavior |
+| --- | --- |
+| Ammunition | `player.additem {itemFormID} {quantity}` |
+| Medications | `player.additem {itemFormID} {quantity}` |
+| Chems | `player.additem {itemFormID} {quantity}` |
+| Throwables | `player.additem {itemFormID} {quantity}` |
+
+### Legacy Quest Management
+
+Quest identifiers may be valid FormIDs or exact EditorIDs. For new keys, use Advanced Commands → Quest Management (which adds Get Quest Running and uses an additional confirmation for Start Quest). Quest changes can break progression.
 
 | Operation | Console syntax | Second press |
 | --- | --- | --- |
@@ -308,31 +374,6 @@ Quest identifiers may be valid FormIDs or exact EditorIDs. The same operations a
 | Reset Quest | `resetquest {questID}` | Yes |
 | Complete Quest | `completequest {questID}` | Yes |
 | Complete All Quest Objectives | `completeallobjectives {questID}` | Yes |
-
-## 28. Game Management
-
-Names containing spaces are quoted automatically. Load Latest selects the most recently modified compatible named save from the active save directory. Load, Load Latest, Quick Load and Exit require confirmation.
-
-| Operation | Console syntax / behavior |
-| --- | --- |
-| Named Save | `save {name}` |
-| Load Named Save | `load {name}` |
-| Load Latest Named Save | `load {latestNamedSave}` |
-| Quick Save | `qsave` |
-| Quick Load | `qload` |
-| Exit Starfield | `qqq` |
-
-## 29. Research
-
-Branch, category and all operations submit one command per matching project. Complete All requires confirmation. See Appendix F.
-
-| Operation | Console syntax / behavior |
-| --- | --- |
-| Check Research Status | `isresearchcomplete {projectID}` |
-| Complete Individual Project | `completeresearch {projectID}` |
-| Complete Research Branch | `completeresearch {projectID}` |
-| Complete Research Category | `completeresearch {projectID}` |
-| Complete All Research | `completeresearch {projectID}` |
 
 ## Appendix A — Inventory catalog (all entries)
 
@@ -1356,33 +1397,3 @@ Console Commander for Starfield is an independent third-party utility and is not
 
 Support: commandfoundrysupport@gmail.com | https://commandfoundrysupport.github.io/console-commander-starfield/
 
----
-## Custom Command Execution Methods
-Introduced in version 1.1.0.1.
-Custom Command supports three selectable execution methods:
-### Automatic (default)
-Preserves the existing execution behavior. Eligible command
-sequences use native BAT processing automatically.
-### Direct Keyboard
-Submits each console command individually, bypassing automatic
-native BAT selection.
-### Temporary Native BAT
-Submits supported multi-command sequences through Starfield's
-native batch processing.
-- Enter one command per line.
-- Blank lines are ignored.
-- Supports 2 to 500 commands, subject to command length limits.
-- Temporary batch files are automatically managed.
-- Nested BAT commands and semicolons are not permitted.
-- Printable ASCII commands are required.
-- Existing Windows privilege protections remain enabled.
-- If batch preparation fails, no commands are submitted.
-- No automatic direct keyboard fallback is performed.
-Use Direct Keyboard or Stream Deck Multi Actions with delays
-when commands require additional processing time between them.
-Console Commander verifies command submission, not the
-resulting game state. Save your game before executing commands
-that alter gameplay or quest progression.
-Existing Custom Command keys without an execution method
-setting continue to use Automatic.
-The separate Native BAT File action remains unchanged.
