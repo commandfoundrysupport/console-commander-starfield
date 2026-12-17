@@ -1,22 +1,34 @@
 
 <h1>Console Commander for Starfield</h1>
 
-<p><strong>Developed by CommandFoundry</strong></p>
+<p><strong>Developed by CommandFoundry | Version 1.1.0.1 | Windows PC</strong></p>
 
-<p>Transform your Stream Deck into a powerful Starfield command center
-with over 100 built-in command operations, 920 catalog entries and
-support for custom console commands.</p>
+<p>Console Commander for Starfield provides 24 Command Categories,
+over 100 built-in command operations, 920 searchable catalog entries
+and support for custom console commands.</p>
 
 <h2>Build Your Own Command Sequences</h2>
 
 <p>Go beyond conventional hotkeys. Combine independently configured
-Console Commander actions using Stream Deck's built-in Multi Action
+Console Commander keys using Stream Deck's built-in Multi Action
 feature. Create reusable, personalized workflows that execute
 multiple command operations with a single key press.</p>
 
 <p>Configure your commands once and use them repeatedly for outpost
 construction, shipbuilding, character progression, photography
 and mod development.</p>
+
+<h2>Custom Command Execution</h2>
+
+<p>Choose Automatic (default), Direct Keyboard or Temporary Native BAT
+when configuring a Custom Command key. Automatic preserves existing
+behavior, Direct Keyboard submits commands individually, and Temporary
+Native BAT uses Starfield's native batch processing for supported
+sequences of two or more commands. Temporary files are managed automatically.
+If temporary batch preparation fails, no commands are submitted and
+there is no automatic Direct Keyboard fallback.</p>
+
+<p><a href="https://commandfoundrysupport.github.io/console-commander-starfield/user-guide.html#custom-command">Learn more about execution methods.</a></p>
 
 <h2>Control Your Game</h2>
 
@@ -42,6 +54,16 @@ key press.</p>
 <p>Manage quests, actor values, game settings, INI settings, global
 variables and Papyrus functions. Execute custom commands, command
 sequences and native BAT files.</p>
+
+<h2>Optional AI Integration</h2>
+
+<p>With Stream Deck 8.0 and a compatible connected AI assistant, use
+CC AI Direct or CC AI Multi for natural-language command requests and
+multi-step workflows. The AI keys are available as a separate download
+and are not included in the Marketplace plugin package. All 24 Command
+Categories are available without AI integration.</p>
+
+<p><a href="Console_Commander_AI_Keys.zip">Download Console Commander AI Keys</a> (see the support website for installation instructions).</p>
 
 <h2>System Requirements</h2>
 
