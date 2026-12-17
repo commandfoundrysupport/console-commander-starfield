@@ -1,8 +1,8 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Complete command reference | CommandFoundry</title><link rel="stylesheet" href="style.css"></head><body><header><nav aria-label="Main navigation"><strong>CommandFoundry</strong><a href="index.html">Support home</a><a href="user-guide.html">User guide</a><a href="command-reference.html">Command reference</a><a href="THIRD-PARTY-NOTICES.txt">Licenses</a></nav></header><main><article class="guide"><h1>Console Commander for Starfield — Complete Command Reference</h1>
-<p><strong>CommandFoundry | Windows PC | Release 1.1.0.1)</strong></p>
-<p>This reference documents every built-in operation in the 29 registered Stream Deck actions. It is not a list of every command supported by Starfield. Braces denote parameters supplied by the user or a catalog, not literal console text; <code>[optional]</code> indicates optional syntax. Batch commands are issued in the order shown. Repeated operations are described rather than expanded hundreds of times. The appendices include the actual catalog names and identifiers, including all inventory entries, for searching.</p>
+<p><strong>CommandFoundry | Windows PC | Release 1.1.0.1</strong></p>
+<p>This reference documents the built-in operations in the 24 Command Categories visible in the Stream Deck Actions list, plus five hidden legacy actions retained for existing keys. It is not a list of every command supported by Starfield. Braces denote parameters supplied by the user or a catalog, not literal console text; <code>[optional]</code> indicates optional syntax. Batch commands are issued in the order shown. Repeated operations are described rather than expanded hundreds of times. The appendices include 920 catalog entries with names and identifiers, including 605 inventory entries, 59 named destinations and a starter quest catalog that is not an exhaustive list of quests.</p>
 <p><strong>Safety:</strong> Make a separate save before changing game state. Some commands toggle existing state, affect quests, persist in saves or configuration, or affect achievements. The plugin reports input submission, not verified game results. Catalog presence does not establish that every record has been individually tested. Use current runtime IDs for mods and expansions. Base FormIDs and placed reference IDs are not interchangeable. See the user guide for confirmation, foreground and console-state requirements.</p>
-<details open=""><summary><strong>Contents</strong></summary><ul><li><a href="#section-1">1. Custom Command</a></li><li><a href="#section-2">2. Console Command — general library</a></li><li><a href="#section-3">3–14. Inventory and resource actions</a></li><li><a href="#section-4">15. Camera &amp; Visuals</a></li><li><a href="#section-5">16. Gameplay</a></li><li><a href="#section-6">17. Character</a></li><li><a href="#section-7">18. Environment</a></li><li><a href="#section-8">19. Travel &amp; Exploration</a></li><li><a href="#section-9">20. Ships &amp; Shipbuilding</a></li><li><a href="#section-10">21. Skills</a></li><li><a href="#section-11">22. Starborn Powers</a></li><li><a href="#section-12">23. Advanced Commands</a></li><li><a href="#section-13">24. Native BAT File</a></li><li><a href="#section-14">25. System Check</a></li><li><a href="#section-15">26. Actors &amp; Objects</a></li><li><a href="#section-16">27. Quest Management</a></li><li><a href="#section-17">28. Game Management</a></li><li><a href="#section-18">29. Research</a></li><li><a href="#section-19">Appendix A — Inventory catalog (all entries)</a></li><li><a href="#section-20">Appendix B — Weather catalog</a></li><li><a href="#section-21">Appendix C — Travel and crew catalogs</a></li><li><a href="#section-22">Appendix D — Skill catalog</a></li><li><a href="#section-23">Appendix E — Starborn power catalog</a></li><li><a href="#section-24">Appendix F — Research catalog</a></li><li><a href="#section-25">Appendix G — Starter quest catalog (spoilers)</a></li><li><a href="#section-26">Legal notice</a></li></ul></details><p><a href="CommandFoundry-Complete-Command-Reference.md">Download the reference (Markdown)</a></p><h2 id="section-1">1. Custom Command</h2>
+<details open=""><summary><strong>Contents</strong></summary><ul><li><a href="#section-1">1. Custom Command</a></li><li><a href="#section-2">2. Console Command — general library</a></li><li><a href="#section-3">3–10. Inventory and resource categories</a></li><li><a href="#section-4">11. Camera &amp; Visuals</a></li><li><a href="#section-5">12. Gameplay</a></li><li><a href="#section-6">13. Character</a></li><li><a href="#section-7">14. Environment</a></li><li><a href="#section-8">15. Travel &amp; Exploration</a></li><li><a href="#section-9">16. Ships &amp; Shipbuilding</a></li><li><a href="#section-10">17. Skills</a></li><li><a href="#section-11">18. Starborn Powers</a></li><li><a href="#section-12">19. Advanced Commands</a></li><li><a href="#section-13">20. Native BAT File</a></li><li><a href="#section-14">21. System Check</a></li><li><a href="#section-15">22. Actors &amp; Objects</a></li><li><a href="#section-17">23. Game Management</a></li><li><a href="#section-18">24. Research</a></li><li><a href="#legacy-compatibility-keys">Legacy compatibility keys</a></li><li><a href="#section-19">Appendix A — Inventory catalog (all entries)</a></li><li><a href="#section-20">Appendix B — Weather catalog</a></li><li><a href="#section-21">Appendix C — Travel and crew catalogs</a></li><li><a href="#section-22">Appendix D — Skill catalog</a></li><li><a href="#section-23">Appendix E — Starborn power catalog</a></li><li><a href="#section-24">Appendix F — Research catalog</a></li><li><a href="#section-25">Appendix G — Starter quest catalog (spoilers)</a></li><li><a href="#section-26">Legal notice</a></li></ul></details><p><a href="CommandFoundry-Complete-Command-Reference.md">Download the reference (Markdown)</a></p><h2 id="section-1">1. Custom Command</h2>
 <p>Submits one or more user-entered console commands (one per line). There is no finite list of user-defined commands. Only use syntax supported by the running game.</p>
   <h3>Execution Methods</h3>
 
@@ -16,11 +16,11 @@
 <tbody>
 <tr>
 <td>Automatic (default)</td>
-<td>Automatically selects the supported execution method.</td>
+<td>Preserves existing behavior, including automatic native BAT for eligible sequences.</td>
 </tr>
 <tr>
 <td>Direct Keyboard</td>
-<td>Submits console commands individually.</td>
+<td>Submits commands individually, bypassing automatic native BAT processing.</td>
 </tr>
 <tr>
 <td>Temporary Native BAT</td>
@@ -30,6 +30,16 @@ through Starfield's native batch processing.</td>
 </tbody>
 </table>
 
+<h4>Temporary Native BAT requirements</h4>
+<ul>
+<li>Enter one command per line; blank lines are ignored.</li>
+<li>Use 2–500 commands, subject to command text limits. For one command, use Automatic or Direct Keyboard.</li>
+<li>Use printable ASCII characters. Nested BAT commands, command names beginning with <code>bat</code>, and semicolons are not permitted.</li>
+<li>Temporary files are managed automatically, and existing Windows privilege protections remain enabled.</li>
+<li>If batch preparation fails, no commands are submitted and there is no automatic Direct Keyboard fallback in Temporary Native BAT mode.</li>
+</ul>
+<p>Very long or non-ASCII temporary file paths may not be interpreted correctly by Starfield. Use Direct Keyboard if needed; very long Direct Keyboard sequences may need to be split to stay within the input safety deadline. For commands requiring additional processing time, use Stream Deck Multi Actions with appropriate delays.</p>
+<p>Existing Custom Command keys without an execution method setting continue to use Automatic. The separate Native BAT File category is unchanged. Console Commander reports command submission, not the resulting game state. Save first.</p>
 <h3>Temporary Native BAT Example</h3>
 
 <pre><code>player.additem 0000000F 100
@@ -39,9 +49,6 @@ player.additem 0000000F 300</code></pre>
 <p>Select Temporary Native BAT and execute the key.
 Console Commander automatically manages the temporary
 batch file.</p>
-
-<p>Explicit native execution does not fall back to
-Direct Keyboard if batch preparation fails.</p>
 
 <p>For detailed requirements and restrictions, see
 <a href="user-guide.html#custom-command">Custom Command
@@ -121,12 +128,12 @@ in the User Guide</a>.</p>
 </tr>
 </tbody>
 </table>
-<h2 id="section-3">3–14. Inventory and resource actions</h2>
+<h2 id="section-3">3–10. Inventory and resource categories</h2>
 <p>Single item, custom selection and entire group use the same add-item syntax; selections and groups submit one line per item. Magazines are single-item spawns, not inventory grants. Example: <code>player.additem 0000000F 1000</code> (credits). All catalog IDs are in Appendix A.</p>
 <table>
 <thead>
 <tr>
-<th>Operation</th>
+<th>Command Category</th>
 <th>Console syntax / behavior</th>
 </tr>
 </thead>
@@ -144,27 +151,11 @@ in the User Guide</a>.</p>
 <td><code>player.additem {itemFormID} {quantity}</code></td>
 </tr>
 <tr>
-<td>Ammunition</td>
-<td><code>player.additem {itemFormID} {quantity}</code></td>
-</tr>
-<tr>
 <td>Meds &amp; Chems</td>
 <td><code>player.additem {itemFormID} {quantity}</code></td>
 </tr>
 <tr>
-<td>Medications</td>
-<td><code>player.additem {itemFormID} {quantity}</code></td>
-</tr>
-<tr>
-<td>Chems</td>
-<td><code>player.additem {itemFormID} {quantity}</code></td>
-</tr>
-<tr>
 <td>Food &amp; Drink</td>
-<td><code>player.additem {itemFormID} {quantity}</code></td>
-</tr>
-<tr>
-<td>Throwables</td>
 <td><code>player.additem {itemFormID} {quantity}</code></td>
 </tr>
 <tr>
@@ -181,7 +172,7 @@ in the User Guide</a>.</p>
 </tr>
 </tbody>
 </table>
-<h2 id="section-4">15. Camera &amp; Visuals</h2>
+<h2 id="section-4">11. Camera &amp; Visuals</h2>
 <table>
 <thead>
 <tr>
@@ -224,7 +215,7 @@ in the User Guide</a>.</p>
 </tr>
 </tbody>
 </table>
-<h2 id="section-5">16. Gameplay</h2>
+<h2 id="section-5">12. Gameplay</h2>
 <table>
 <thead>
 <tr>
@@ -263,7 +254,7 @@ in the User Guide</a>.</p>
 </tr>
 </tbody>
 </table>
-<h2 id="section-6">17. Character</h2>
+<h2 id="section-6">13. Character</h2>
 <table>
 <thead>
 <tr>
@@ -314,7 +305,7 @@ in the User Guide</a>.</p>
 </tr>
 </tbody>
 </table>
-<h2 id="section-7">18. Environment</h2>
+<h2 id="section-7">14. Environment</h2>
 <p>Optional <code>1</code> holds forced weather. Hour is 0 to less than 24; gravity scale is 0 to 3. See Appendix B for the weather catalog.</p>
 <table>
 <thead>
@@ -350,7 +341,7 @@ in the User Guide</a>.</p>
 </tr>
 </tbody>
 </table>
-<h2 id="section-8">19. Travel &amp; Exploration</h2>
+<h2 id="section-8">15. Travel &amp; Exploration</h2>
 <p>Revealing markers does not guarantee unlocked fast travel. See Appendix C for destination and crew IDs. The five additional presets below are exact ordered batches.</p>
 <table>
 <thead>
@@ -420,7 +411,7 @@ player.setav speedmult 120
 setgs fHandScannerBaseRange 200
 </code></pre>
 <p>Enhanced and Restore Defaults both include <code>tgm</code>, which <strong>toggles</strong> God Mode rather than setting a known state. Restore Defaults is a predefined preset, not a backup of your previous settings.</p>
-<h2 id="section-9">20. Ships &amp; Shipbuilding</h2>
+<h2 id="section-9">16. Ships &amp; Shipbuilding</h2>
 <table>
 <thead>
 <tr>
@@ -471,7 +462,7 @@ setgs fHandScannerBaseRange 200
 </tr>
 </tbody>
 </table>
-<h2 id="section-10">21. Skills</h2>
+<h2 id="section-10">17. Skills</h2>
 <p>Maximize operations repeat addperk four times per chosen skill. They do not calculate current rank. Category and all select multiple skills from Appendix D.</p>
 <table>
 <thead>
@@ -507,7 +498,7 @@ setgs fHandScannerBaseRange 200
 </tr>
 </tbody>
 </table>
-<h2 id="section-11">22. Starborn Powers</h2>
+<h2 id="section-11">18. Starborn Powers</h2>
 <p>Every unlock or maximize operation also sends <code>player.addperk {powerPerkID}</code> after addspell: once for unlock, ten times for maximize, per power selected. See Appendix E for paired spell and perk IDs.</p>
 <table>
 <thead>
@@ -543,7 +534,7 @@ setgs fHandScannerBaseRange 200
 </tr>
 </tbody>
 </table>
-<h2 id="section-12">23. Advanced Commands</h2>
+<h2 id="section-12">19. Advanced Commands</h2>
 <p>For actor values, target defaults to player, or a placed reference ID. For Reset NPC / Object, use a selected reference or <code>{referenceID}.recycleactor</code>; confirm before resetting. Record original values before changing settings.</p>
 <table>
 <thead>
@@ -711,7 +702,7 @@ setgs fHandScannerBaseRange 200
 </tbody>
 </table>
 <p>Reference Papyrus operations can use selected reference (no prefix), <code>player.</code> or a placed reference ID followed by a period. Function arguments are entered one per line; nonnumeric arguments are quoted automatically. Diagnostic output may appear only in game logs.</p>
-<h2 id="section-13">24. Native BAT File</h2>
+<h2 id="section-13">20. Native BAT File</h2>
 <p>Select an existing nonempty .txt file located directly beside the running Starfield.exe. Automatically generated internal batches use a separate quoted absolute path under LocalAppData; the user-selected BAT action is not the same storage mechanism.</p>
 <table>
 <thead>
@@ -727,9 +718,9 @@ setgs fHandScannerBaseRange 200
 </tr>
 </tbody>
 </table>
-<h2 id="section-14">25. System Check</h2>
+<h2 id="section-14">21. System Check</h2>
 <p>Read-only Windows diagnostics; sends no Starfield console command.</p>
-<h2 id="section-15">26. Actors &amp; Objects</h2>
+<h2 id="section-15">22. Actors &amp; Objects</h2>
 <p>The optional <code>[referenceID.]</code> prefix is omitted when using the manually selected console reference. Delete Permanently is two separate lines, not a semicolon command. Recruit, Enable Crew Member, Kill All and Delete Permanently require a second press. Enable Crew Member is restricted to Rafael and Hadrian.</p>
 <table>
 <thead>
@@ -793,8 +784,105 @@ setgs fHandScannerBaseRange 200
 </tr>
 </tbody>
 </table>
-<h2 id="section-16">27. Quest Management</h2>
-<p>Quest identifiers may be valid FormIDs or exact EditorIDs. The same operations also appear in Advanced Commands (which adds Get Quest Running and uses an additional confirmation for Start Quest). Quest changes can break progression.</p>
+<h2 id="section-17">23. Game Management</h2>
+<p>Names containing spaces are quoted automatically. Load Latest selects the most recently modified compatible named save from the active save directory. Load, Load Latest, Quick Load and Exit require confirmation.</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Console syntax / behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Named Save</td>
+<td><code>save {name}</code></td>
+</tr>
+<tr>
+<td>Load Named Save</td>
+<td><code>load {name}</code></td>
+</tr>
+<tr>
+<td>Load Latest Named Save</td>
+<td><code>load {latestNamedSave}</code></td>
+</tr>
+<tr>
+<td>Quick Save</td>
+<td><code>qsave</code></td>
+</tr>
+<tr>
+<td>Quick Load</td>
+<td><code>qload</code></td>
+</tr>
+<tr>
+<td>Exit Starfield</td>
+<td><code>qqq</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="section-18">24. Research</h2>
+<p>Branch, category and all operations submit one command per matching project. Complete All requires confirmation. See Appendix F.</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Console syntax / behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Check Research Status</td>
+<td><code>isresearchcomplete {projectID}</code></td>
+</tr>
+<tr>
+<td>Complete Individual Project</td>
+<td><code>completeresearch {projectID}</code></td>
+</tr>
+<tr>
+<td>Complete Research Branch</td>
+<td><code>completeresearch {projectID}</code></td>
+</tr>
+<tr>
+<td>Complete Research Category</td>
+<td><code>completeresearch {projectID}</code></td>
+</tr>
+<tr>
+<td>Complete All Research</td>
+<td><code>completeresearch {projectID}</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="legacy-compatibility-keys">Legacy compatibility keys</h2>
+<p>Five legacy Stream Deck actions remain registered to preserve existing configured keys, but are hidden from the Actions list and are not counted among the 24 Command Categories. For new inventory keys, use Ammo &amp; Explosives or Meds &amp; Chems; for quests, use Advanced Commands.</p>
+<h3>Legacy inventory keys</h3>
+<table>
+<thead>
+<tr>
+<th>Legacy action</th>
+<th>Console syntax / behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ammunition</td>
+<td><code>player.additem {itemFormID} {quantity}</code></td>
+</tr>
+<tr>
+<td>Medications</td>
+<td><code>player.additem {itemFormID} {quantity}</code></td>
+</tr>
+<tr>
+<td>Chems</td>
+<td><code>player.additem {itemFormID} {quantity}</code></td>
+</tr>
+<tr>
+<td>Throwables</td>
+<td><code>player.additem {itemFormID} {quantity}</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="section-16">Legacy Quest Management</h3>
+<p>Quest identifiers may be valid FormIDs or exact EditorIDs. For new keys, use Advanced Commands → Quest Management (which adds Get Quest Running and uses an additional confirmation for Start Quest). Quest changes can break progression.</p>
 <table>
 <thead>
 <tr>
@@ -858,74 +946,6 @@ setgs fHandScannerBaseRange 200
 <td>Complete All Quest Objectives</td>
 <td><code>completeallobjectives {questID}</code></td>
 <td>Yes</td>
-</tr>
-</tbody>
-</table>
-<h2 id="section-17">28. Game Management</h2>
-<p>Names containing spaces are quoted automatically. Load Latest selects the most recently modified compatible named save from the active save directory. Load, Load Latest, Quick Load and Exit require confirmation.</p>
-<table>
-<thead>
-<tr>
-<th>Operation</th>
-<th>Console syntax / behavior</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Named Save</td>
-<td><code>save {name}</code></td>
-</tr>
-<tr>
-<td>Load Named Save</td>
-<td><code>load {name}</code></td>
-</tr>
-<tr>
-<td>Load Latest Named Save</td>
-<td><code>load {latestNamedSave}</code></td>
-</tr>
-<tr>
-<td>Quick Save</td>
-<td><code>qsave</code></td>
-</tr>
-<tr>
-<td>Quick Load</td>
-<td><code>qload</code></td>
-</tr>
-<tr>
-<td>Exit Starfield</td>
-<td><code>qqq</code></td>
-</tr>
-</tbody>
-</table>
-<h2 id="section-18">29. Research</h2>
-<p>Branch, category and all operations submit one command per matching project. Complete All requires confirmation. See Appendix F.</p>
-<table>
-<thead>
-<tr>
-<th>Operation</th>
-<th>Console syntax / behavior</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Check Research Status</td>
-<td><code>isresearchcomplete {projectID}</code></td>
-</tr>
-<tr>
-<td>Complete Individual Project</td>
-<td><code>completeresearch {projectID}</code></td>
-</tr>
-<tr>
-<td>Complete Research Branch</td>
-<td><code>completeresearch {projectID}</code></td>
-</tr>
-<tr>
-<td>Complete Research Category</td>
-<td><code>completeresearch {projectID}</code></td>
-</tr>
-<tr>
-<td>Complete All Research</td>
-<td><code>completeresearch {projectID}</code></td>
 </tr>
 </tbody>
 </table>
